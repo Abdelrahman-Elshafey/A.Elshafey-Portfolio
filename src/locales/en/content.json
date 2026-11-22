@@ -62,26 +62,26 @@
         "showcaseCaption": "DESKTOP / MOBILE BOOKING / ADMIN · REAL SCREENS & ILLUSTRATIVE UI"
       }
     },
-    "practical-tasks": {
-      "title": "Practical Tasks — Task Manager",
-      "category": "FRONTEND / TASK MANAGEMENT",
-      "summary": "Dynamic task management app built using JavaScript and Tailwind CSS with local storage persistence.",
+    "freutransfer": {
+      "title": "FreuTransfer — Transfer Cost Comparer",
+      "category": "FULL-STACK / FINTECH",
+      "summary": "Shows what really arrives when you send money between Switzerland and the euro area, and how much of the cost hides in the exchange rate. A TypeScript monorepo with Express, PostgreSQL and React, live on my own VPS.",
       "caseStudy": {
-        "title": "Practical Tasks — Task Manager",
-        "intro": "A dynamic, framework-free task management solution focused on performance and local storage persistence.",
-        "role": "Frontend Developer",
+        "title": "FreuTransfer — Money Transfer Cost Comparer",
+        "intro": "A transfer with a small or no visible fee can still cost a lot, because the provider converts at a worse rate than the market’s. FreuTransfer ranks Wise, Revolut, Yuh, PostFinance and Western Union by what actually arrives, for CHF → EUR and EUR → CHF, and splits each cost into what you see and what you don’t. In English, German, French and Italian.",
+        "role": "Full-Stack Developer",
         "overviewTitle": "Project Overview & Technical Highlights",
         "overview": [
           {
-            "heading": "Immediate feedback, without a framework",
-            "body": "Practical Tasks is a client-side task manager built with Vanilla JavaScript, Tailwind CSS and HTML5/CSS3. DOM manipulation keeps the task list responsive to user actions: adding a task or changing its completion state updates the visible interface immediately. Task filters help separate work in progress from completed items. This direct connection between an action and its on-screen result keeps everyday task management clear and focused."
+            "heading": "One formula, exact to the cent",
+            "body": "Every provider is measured against the same fair rate: the European Central Bank’s reference rate, collected every hour from Frankfurter and stored unchanged before it is read. The total cost is what you pay minus what arrives, valued at that rate; the hidden cost is the part no receipt shows. Money is never a JavaScript number: Money and Rate value objects on decimal.js keep every amount exact and round once, half-even, at the end. The cost engine is a pure domain package with no I/O, checked by golden tests against real provider calculators and by property tests with fast-check. Every price shows its source link and the day it was checked, and guards keep stale or implausible data off the ranking."
           },
           {
-            "heading": "Persistence that carries across sessions",
-            "body": "Local storage retains tasks in the browser, allowing the list to remain available when the user returns in a later session. The technical challenge is keeping stored task data and the current DOM view aligned as changes happen, rather than leaving the interface in an outdated state. Responsive layout design keeps task inputs, filters and list items readable across screen sizes, while the framework-free approach stays focused on client-side interaction."
+            "heading": "Built and run like a production service",
+            "body": "The Express 5 API validates with Zod schemas that also generate the TypeScript types the page imports and an OpenAPI 3.1 description. PostgreSQL through Prisma keeps the history append-only: database triggers block updates and deletes, so a correction is always a new row. About 490 Vitest tests run, including against real Postgres and nginx containers via Testcontainers. The React 19 and Tailwind v4 page draws its charts as plain SVG, with no cookies, no analytics and a strict Content Security Policy. It runs in Docker Compose on a VPS reached only through a Cloudflare Tunnel, with hardened non-root containers, approved deploys from GitHub Actions, daily backups copied off-site to Cloudflare R2, and a daily outside check that e-mails on any failure. Each major decision is recorded in an Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DASHBOARD / DARK UI / FILTERS · ILLUSTRATIVE UI VIEWS"
+        "showcaseCaption": "DESKTOP / MOBILE / COST FORMULA · REAL SCREENS"
       }
     },
     "personal-portfolio": {
@@ -109,7 +109,8 @@
   },
   "previews": {
     "urconnection": "UrConnections landing page",
-    "harmonysmiles": "HarmonySmiles clinic home page"
+    "harmonysmiles": "HarmonySmiles clinic home page",
+    "freutransfer": "FreuTransfer comparison page"
   },
   "showcase": {
     "urconnection": {
@@ -127,13 +128,15 @@
       "statusLabel": "ADMIN",
       "statusNote": "Completed and no-show can only be set once the visit time has passed."
     },
-    "practicalTasks": {
-      "filterTitle": "A clearer view",
-      "filterLabel": "FILTER STUDY",
-      "filterNote": "Only completed tasks in view.",
-      "storageTitle": "Pick up where you left off.",
-      "storageText": "Tasks stay in this browser between sessions, using local storage.",
-      "storageLabel": "CLIENT-SIDE / FRAMEWORK-FREE"
+    "freutransfer": {
+      "desktopAlt": "FreuTransfer comparison for 1,000 CHF to EUR on desktop, providers ranked by total cost",
+      "mobileAlt": "FreuTransfer comparison in German on a phone, in dark mode",
+      "formulaTitle": "How the cost is measured",
+      "formulaLabel": "ECB REFERENCE RATE",
+      "formulaNote": "Exact decimals, rounded once, half-even to the cent.",
+      "sourcesTitle": "Every price shows its source",
+      "sourcesText": "The reference rate is collected every hour; provider prices are checked by hand, each with its link and date.",
+      "sourcesLabel": "NO SCRAPING · NO COOKIES · NO ANALYTICS"
     },
     "portfolio": {
       "desktopAlt": "Portfolio home page on desktop",

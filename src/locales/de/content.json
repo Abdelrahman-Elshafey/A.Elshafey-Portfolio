@@ -62,26 +62,26 @@
         "showcaseCaption": "DESKTOP / MOBILE BUCHUNG / ADMIN · ECHTE ANSICHTEN & ILLUSTRATIVE UI"
       }
     },
-    "practical-tasks": {
-      "title": "Practical Tasks — Aufgabenverwaltung",
-      "category": "FRONTEND / AUFGABENVERWALTUNG",
-      "summary": "Dynamische Aufgabenverwaltung mit JavaScript und Tailwind CSS, die Aufgaben im Local Storage speichert.",
+    "freutransfer": {
+      "title": "FreuTransfer — Überweisungskosten-Vergleich",
+      "category": "FULL-STACK / FINTECH",
+      "summary": "Zeigt, was bei einer Überweisung zwischen der Schweiz und dem Euroraum wirklich ankommt und wie viel der Kosten im Wechselkurs versteckt ist. Ein TypeScript-Monorepo mit Express, PostgreSQL und React, live auf meinem eigenen VPS.",
       "caseStudy": {
-        "title": "Practical Tasks — Aufgabenverwaltung",
-        "intro": "Eine dynamische Aufgabenverwaltung ohne Framework, mit Fokus auf Performance und dauerhafter Speicherung im Local Storage.",
-        "role": "Frontend-Entwickler",
+        "title": "FreuTransfer — Vergleich von Überweisungskosten",
+        "intro": "Auch eine Überweisung mit kleiner oder gar keiner sichtbaren Gebühr kann teuer sein, weil der Anbieter zu einem schlechteren Kurs als dem Marktkurs umrechnet. FreuTransfer reiht Wise, Revolut, Yuh, PostFinance und Western Union danach, was wirklich ankommt, für CHF → EUR und EUR → CHF, und teilt die Kosten in das, was man sieht, und das, was man nicht sieht. Auf Englisch, Deutsch, Französisch und Italienisch.",
+        "role": "Full-Stack-Entwickler",
         "overviewTitle": "Projektüberblick & technische Highlights",
         "overview": [
           {
-            "heading": "Sofortiges Feedback, ganz ohne Framework",
-            "body": "Practical Tasks ist eine clientseitige Aufgabenverwaltung, gebaut mit Vanilla JavaScript, Tailwind CSS und HTML5/CSS3. DOM-Manipulation hält die Aufgabenliste reaktionsschnell: Wird eine Aufgabe hinzugefügt oder als erledigt markiert, aktualisiert sich die Oberfläche sofort. Filter trennen laufende von erledigten Aufgaben. Diese direkte Verbindung zwischen Aktion und sichtbarem Ergebnis hält die tägliche Aufgabenverwaltung klar und fokussiert."
+            "heading": "Eine Formel, genau auf den Rappen",
+            "body": "Jeder Anbieter wird am selben fairen Kurs gemessen: dem Referenzkurs der Europäischen Zentralbank, der stündlich von Frankfurter abgerufen und unverändert gespeichert wird, bevor er gelesen wird. Die Gesamtkosten sind der bezahlte Betrag minus das, was ankommt, bewertet zu diesem Kurs; die versteckten Kosten sind der Teil, der auf keiner Quittung steht. Geld ist nie eine JavaScript-Zahl: Die Wertobjekte Money und Rate auf decimal.js halten jeden Betrag exakt und runden nur einmal, am Ende, kaufmännisch-gerade. Die Kostenberechnung ist ein reines Domain-Paket ohne I/O, geprüft mit Golden-Tests gegen echte Anbieter-Rechner und mit Property-Tests in fast-check. Jeder Preis zeigt seine Quelle und das Datum der Prüfung, und Schutzregeln halten veraltete oder unplausible Daten aus der Rangliste."
           },
           {
-            "heading": "Gespeichert über Sitzungen hinweg",
-            "body": "Der Local Storage behält die Aufgaben im Browser, sodass die Liste beim nächsten Besuch wieder verfügbar ist. Die technische Herausforderung besteht darin, die gespeicherten Daten und die aktuelle DOM-Ansicht bei jeder Änderung synchron zu halten, statt die Oberfläche in einem veralteten Zustand zu lassen. Ein responsives Layout hält Eingaben, Filter und Listeneinträge auf allen Bildschirmgrössen gut lesbar, während der Verzicht auf ein Framework den Fokus auf die clientseitige Interaktion legt."
+            "heading": "Gebaut und betrieben wie ein Produktivdienst",
+            "body": "Die Express-5-API validiert mit Zod-Schemas, aus denen auch die TypeScript-Typen der Seite und eine OpenAPI-3.1-Beschreibung entstehen. PostgreSQL mit Prisma führt die Historie nur anfügend: Datenbank-Trigger verhindern Änderungen und Löschungen, eine Korrektur ist immer eine neue Zeile. Rund 490 Vitest-Tests laufen, auch gegen echte Postgres- und nginx-Container über Testcontainers. Die Seite mit React 19 und Tailwind v4 zeichnet ihre Diagramme als reines SVG, ohne Cookies, ohne Analytics und mit strikter Content Security Policy. Sie läuft mit Docker Compose auf einem VPS, der nur über einen Cloudflare Tunnel erreichbar ist, mit gehärteten Containern ohne Root-Rechte, freigegebenen Deployments aus GitHub Actions, täglichen Backups mit Kopie in Cloudflare R2 und einer täglichen Prüfung von aussen, die bei jedem Fehler eine E-Mail sendet. Jede wichtige Entscheidung ist in einem Architecture Decision Record festgehalten."
           }
         ],
-        "showcaseCaption": "DASHBOARD / DARK UI / FILTER · ILLUSTRATIVE UI-ANSICHTEN"
+        "showcaseCaption": "DESKTOP / MOBIL / KOSTENFORMEL · ECHTE ANSICHTEN"
       }
     },
     "personal-portfolio": {
@@ -109,7 +109,8 @@
   },
   "previews": {
     "urconnection": "Startseite von UrConnections",
-    "harmonysmiles": "Startseite der Praxis HarmonySmiles"
+    "harmonysmiles": "Startseite der Praxis HarmonySmiles",
+    "freutransfer": "FreuTransfer Vergleichsseite"
   },
   "showcase": {
     "urconnection": {
@@ -127,13 +128,15 @@
       "statusLabel": "ADMIN",
       "statusNote": "«Erledigt» und «Nicht erschienen» lassen sich erst nach dem Termin setzen."
     },
-    "practicalTasks": {
-      "filterTitle": "Ein klarerer Überblick",
-      "filterLabel": "FILTER-STUDIE",
-      "filterNote": "Nur erledigte Aufgaben sichtbar.",
-      "storageTitle": "Genau dort weitermachen, wo Sie aufgehört haben.",
-      "storageText": "Aufgaben bleiben zwischen Sitzungen in diesem Browser gespeichert – im Local Storage.",
-      "storageLabel": "CLIENTSEITIG / OHNE FRAMEWORK"
+    "freutransfer": {
+      "desktopAlt": "FreuTransfer-Vergleich für 1’000 CHF nach EUR auf dem Desktop, Anbieter nach Gesamtkosten gereiht",
+      "mobileAlt": "FreuTransfer-Vergleich auf Deutsch auf einem Smartphone, im dunklen Modus",
+      "formulaTitle": "So werden die Kosten gemessen",
+      "formulaLabel": "EZB-REFERENZKURS",
+      "formulaNote": "Exakte Dezimalzahlen, einmal auf den Rappen gerundet.",
+      "sourcesTitle": "Jeder Preis zeigt seine Quelle",
+      "sourcesText": "Der Referenzkurs wird stündlich abgerufen; Anbieterpreise werden von Hand geprüft, jeweils mit Link und Datum.",
+      "sourcesLabel": "KEIN SCRAPING · KEINE COOKIES · KEINE ANALYTICS"
     },
     "portfolio": {
       "desktopAlt": "Startseite des Portfolios auf dem Desktop",

@@ -3,13 +3,12 @@ import urconnectionDesktop from '../assets/images/urconnection-desktop.webp';
 import urconnectionMobile from '../assets/images/urconnection-mobile.webp';
 import harmonySmilesDesktop from '../assets/images/harmonysmiles-desktop.webp';
 import harmonySmilesMobile from '../assets/images/harmonysmiles-mobile.webp';
+import freutransferDesktop from '../assets/images/freutransfer-desktop.webp';
+import freutransferMobile from '../assets/images/freutransfer-mobile.webp';
 import portfolioDesktop from '../assets/images/portfolio-desktop.webp';
 import portfolioMobile from '../assets/images/portfolio-mobile.webp';
 import uploadIcon from '../assets/icons/upload.svg';
 import syncDot from '../assets/icons/sync-dot.svg';
-import moonIcon from '../assets/icons/moon.svg';
-import savedDot from '../assets/icons/saved-dot.svg';
-import hardDriveIcon from '../assets/icons/hard-drive.svg';
 
 const frame = 'flex flex-wrap gap-4 rounded-2xl border border-line p-3 sm:p-5';
 const aside = 'flex min-w-0 flex-[1_1_220px] flex-col gap-3';
@@ -184,100 +183,53 @@ function PortfolioShowcase() {
   );
 }
 
-function TaskRow({ label, done }) {
-  return (
-    <div className="flex h-[30px] items-center gap-2.5 border-b border-line text-[11px] text-soft transition-colors hover:bg-white/[0.02]">
-      <span
-        className={`inline-flex size-3 shrink-0 items-center justify-center rounded-[3px] border text-[9px] text-white ${done ? 'border-accent bg-accent' : 'border-faint'}`}
-      >
-        {done && '✓'}
-      </span>
-      <p className={`min-w-0 flex-1 ${done ? 'text-muted line-through' : ''}`}>{label}</p>
-      <span className="text-[12px] text-muted">×</span>
-    </div>
-  );
-}
-
-function FilterChips({ items, active }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <span
-          key={item}
-          className={`rounded-[5px] border px-2.5 py-1.5 text-[9px] transition-colors ${
-            item === active
-              ? 'border-accent/30 bg-accent/10 text-white'
-              : 'border-line text-muted hover:border-line-strong hover:text-white'
-          }`}
-        >
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function PracticalTasksShowcase() {
-  const { t } = useTranslation('content', { keyPrefix: 'showcase.practicalTasks' });
+function FreuTransferShowcase() {
+  const example = [
+    ['You pay', '1,000.00 CHF'],
+    ['Arrives', '1,044.75 EUR'],
+    ['Total cost', '23.60 CHF · 2.36%'],
+  ];
+  const { t } = useTranslation('content', { keyPrefix: 'showcase.freutransfer' });
 
   return (
     <div className={`${frame} bg-sunken`}>
-      <div className="flex min-h-[272px] min-w-0 flex-[3_1_460px] overflow-hidden rounded-lg border border-[#333] bg-surface">
-        <div className="hidden w-[118px] shrink-0 flex-col gap-[22px] border-r border-line p-4 sm:flex">
-          <p className="flex items-center gap-1.5 text-[16px] font-semibold">
-            <span className="size-[7px] rounded-[2px] bg-accent" />
-            tasks
-          </p>
-          <div className="flex flex-col gap-[18px] text-[10px] text-muted">
-            <p className="font-medium text-white">All tasks</p>
-            <p>In progress</p>
-            <p>Completed</p>
-          </div>
-          <div className="flex flex-col gap-1.5 pt-[42px] text-[8px] text-muted">
-            <img src={moonIcon} alt="" width="14" height="14" />
-            <p>Dark interface</p>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-[18px]">
-          <div className={panelHeader}>
-            <p className="text-[18px] font-medium">Your tasks, in focus.</p>
-            <p className={panelLabel}>SAMPLE TASKS</p>
-          </div>
-          <div className="flex h-8 items-center justify-between gap-2 rounded-[5px] border border-line bg-sunken px-2.5 text-[10px] text-muted">
-            <p>What needs to get done?</p>
-            <span className="whitespace-nowrap rounded-[4px] bg-accent px-[9px] py-1 text-[9px] text-white">
-              + Add task
-            </span>
-          </div>
-          <FilterChips items={['All tasks', 'In progress', 'Completed']} active="All tasks" />
-          <div>
-            <TaskRow label="Review the interface" done />
-            <TaskRow label="Build the task manager" />
-            <TaskRow label="Save tasks locally" />
-          </div>
-          <p className="flex items-center gap-1.5 text-[9px] text-muted">
-            <img src={savedDot} alt="" width="4" height="4" />
-            Saved in local storage · Ready for your next session
-          </p>
-        </div>
+      <div className="group/shot aspect-[16/10] w-full overflow-hidden rounded-lg sm:aspect-auto sm:h-[272px] sm:w-auto sm:flex-[3_1_400px]">
+        <img className={`${zoomImage} object-top`} src={freutransferDesktop} alt={t('desktopAlt')} loading="lazy" />
+      </div>
+      <div className="group/shot mx-auto h-[272px] flex-[0_0_156px] overflow-hidden rounded-[20px] border-[3px] border-[#b7b6ae] bg-black sm:mx-0">
+        <img className={`${zoomImage} object-top`} src={freutransferMobile} alt={t('mobileAlt')} loading="lazy" />
       </div>
       <div className={aside}>
         <div className={panel}>
           <div className={panelHeader}>
-            <p className={panelTitle}>{t('filterTitle')}</p>
-            <p className={panelLabel}>{t('filterLabel')}</p>
+            <p className={panelTitle}>{t('formulaTitle')}</p>
+            <p className={panelLabel}>{t('formulaLabel')}</p>
           </div>
-          <FilterChips items={['All', 'In progress', 'Completed']} active="Completed" />
-          <TaskRow label="Review the interface" done />
-          <p className="text-[9px] text-muted">{t('filterNote')}</p>
+          <div className="flex flex-col gap-1 rounded-[6px] border border-line bg-sunken p-2.5 text-[9px] leading-[14px] text-soft">
+            <p>total = paid − arrived ÷ reference rate</p>
+            <p>hidden = total − visible fee</p>
+          </div>
+          <ul className="flex flex-col gap-1.5">
+            {example.map(([label, value]) => (
+              <li key={label} className="flex justify-between gap-2 text-[9px]">
+                <span className="text-muted">{label}</span>
+                <span className="text-right text-soft">{value}</span>
+              </li>
+            ))}
+            <li className="flex justify-between gap-2 border-t border-line pt-1.5 text-[9px]">
+              <span className="text-muted">Hidden in the rate</span>
+              <span className="text-right text-white transition-colors group-hover:text-accent">18.60 CHF</span>
+            </li>
+          </ul>
+          <p className={panelNote}>{t('formulaNote')}</p>
         </div>
         <div className={panel}>
           <p className={status}>
-            <img src={hardDriveIcon} alt="" width="15" height="15" />
-            {t('storageTitle')}
+            <img src={syncDot} alt="" width="5" height="5" />
+            {t('sourcesTitle')}
           </p>
-          <p className={panelText}>{t('storageText')}</p>
-          <p className={panelNote}>{t('storageLabel')}</p>
+          <p className={panelText}>{t('sourcesText')}</p>
+          <p className={panelNote}>{t('sourcesLabel')}</p>
         </div>
       </div>
     </div>
@@ -287,7 +239,7 @@ function PracticalTasksShowcase() {
 const showcases = {
   urconnection: UrConnectionShowcase,
   harmonysmiles: HarmonySmilesShowcase,
-  'practical-tasks': PracticalTasksShowcase,
+  freutransfer: FreuTransferShowcase,
   portfolio: PortfolioShowcase,
 };
 

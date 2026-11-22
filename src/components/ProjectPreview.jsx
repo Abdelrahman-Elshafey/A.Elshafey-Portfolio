@@ -1,12 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import urconnectionDesktop from '../assets/images/urconnection-desktop.webp';
 import harmonySmilesDesktop from '../assets/images/harmonysmiles-desktop.webp';
+import freutransferDesktop from '../assets/images/freutransfer-desktop.webp';
 import logo from '../assets/images/logo.webp';
-
-const mockFrame = 'flex h-[208px] shrink-0 bg-sunken p-3 sm:p-4';
-const appWindow =
-  'flex min-w-0 flex-1 overflow-hidden whitespace-nowrap rounded-[4px] border border-line bg-surface text-[6px] text-muted';
-const appSidebar = 'flex w-16 shrink-0 flex-col gap-[15px] border-r border-line p-2.5 sm:w-[82px] sm:p-3';
 
 function ScreenshotPreview({ src, alt }) {
   return (
@@ -26,54 +22,9 @@ function HarmonySmilesPreview() {
   return <ScreenshotPreview src={harmonySmilesDesktop} alt={t('previews.harmonysmiles')} />;
 }
 
-function TasksDashboardPreview() {
-  const stats = [
-    ['Tasks', 12],
-    ['Due soon', 3],
-    ['Completed', 8],
-  ];
-  const rows = [
-    ['Review design', '10:00'],
-    ['Ship build', '11:30'],
-    ['Sync notes', '14:00'],
-  ];
-
-  return (
-    <div className={mockFrame} aria-hidden="true">
-      <div className={appWindow}>
-        <div className={appSidebar}>
-          <p className="text-[10px] font-semibold text-white">tasks</p>
-          <p className="text-white">All tasks</p>
-          <p>In progress</p>
-          <p>Completed</p>
-          <p>Settings</p>
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-3 p-3.5">
-          <div className="flex items-start justify-between">
-            <p className="text-[10px] font-medium text-white">Task list</p>
-            <p>Today ↓</p>
-          </div>
-          <div className="flex gap-2">
-            {stats.map(([label, value]) => (
-              <div key={label} className="flex flex-1 flex-col gap-[5px] rounded-[4px] border border-line p-2">
-                <p>{label}</p>
-                <p className="text-[12px] text-white">{value}</p>
-              </div>
-            ))}
-          </div>
-          <p className="-mb-1">TASKS</p>
-          <div className="flex flex-col gap-2 border-t border-line pt-1.5">
-            {rows.map(([task, time]) => (
-              <div key={task} className="flex justify-between">
-                <p className="text-white">{task}</p>
-                <p>{time}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+function FreuTransferPreview() {
+  const { t } = useTranslation('content');
+  return <ScreenshotPreview src={freutransferDesktop} alt={t('previews.freutransfer')} />;
 }
 
 function PortfolioPreview() {
@@ -116,7 +67,7 @@ function PortfolioPreview() {
 const previews = {
   urconnection: UrConnectionPreview,
   harmonysmiles: HarmonySmilesPreview,
-  'tasks-dashboard': TasksDashboardPreview,
+  freutransfer: FreuTransferPreview,
   portfolio: PortfolioPreview,
 };
 

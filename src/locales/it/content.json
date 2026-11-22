@@ -62,26 +62,26 @@
         "showcaseCaption": "DESKTOP / PRENOTAZIONE DA MOBILE / ADMIN · SCHERMATE REALI & INTERFACCIA ILLUSTRATIVA"
       }
     },
-    "practical-tasks": {
-      "title": "Practical Tasks — Gestione attività",
-      "category": "FRONT-END / GESTIONE ATTIVITÀ",
-      "summary": "App dinamica per la gestione delle attività realizzata con JavaScript e Tailwind CSS, con salvataggio nel local storage.",
+    "freutransfer": {
+      "title": "FreuTransfer — Confronto costi di trasferimento",
+      "category": "FULL-STACK / FINTECH",
+      "summary": "Mostra cosa arriva davvero quando si invia denaro tra la Svizzera e l’area euro, e quanto del costo si nasconde nel tasso di cambio. Un monorepo TypeScript con Express, PostgreSQL e React, online sul mio VPS.",
       "caseStudy": {
-        "title": "Practical Tasks — Gestione attività",
-        "intro": "Una soluzione dinamica per la gestione delle attività, senza framework, incentrata sulle prestazioni e sul salvataggio nel local storage.",
-        "role": "Sviluppatore front-end",
-        "overviewTitle": "Panoramica del progetto & aspetti tecnici",
+        "title": "FreuTransfer — Confronto dei costi dei trasferimenti di denaro",
+        "intro": "Un trasferimento con una commissione visibile bassa o nulla può comunque costare caro, perché il fornitore converte a un tasso peggiore di quello di mercato. FreuTransfer ordina Wise, Revolut, Yuh, PostFinance e Western Union in base a ciò che arriva davvero, per CHF → EUR ed EUR → CHF, e divide ogni costo tra ciò che si vede e ciò che non si vede. In inglese, tedesco, francese e italiano.",
+        "role": "Sviluppatore Full-Stack",
+        "overviewTitle": "Panoramica del progetto & punti tecnici",
         "overview": [
           {
-            "heading": "Riscontro immediato, senza framework",
-            "body": "Practical Tasks è un gestore di attività lato client realizzato con JavaScript puro, Tailwind CSS e HTML5/CSS3. La manipolazione del DOM mantiene l’elenco reattivo alle azioni dell’utente: aggiungere un’attività o cambiarne lo stato aggiorna subito l’interfaccia. I filtri separano le attività in corso da quelle completate. Questo legame diretto tra un’azione e il suo risultato sullo schermo rende la gestione quotidiana delle attività chiara e mirata."
+            "heading": "Una sola formula, esatta al centesimo",
+            "body": "Ogni fornitore è misurato rispetto allo stesso tasso equo: il tasso di riferimento della Banca centrale europea, raccolto ogni ora da Frankfurter e salvato invariato prima di essere letto. Il costo totale è quanto si paga meno ciò che arriva, valutato a quel tasso; il costo nascosto è la parte che nessuna ricevuta mostra. Il denaro non è mai un numero JavaScript: gli oggetti valore Money e Rate su decimal.js mantengono ogni importo esatto e arrotondano una sola volta, alla fine, al pari più vicino. Il motore di calcolo è un pacchetto di dominio puro, senza I/O, verificato con test di riferimento sui veri calcolatori dei fornitori e con test di proprietà in fast-check. Ogni prezzo mostra la sua fonte e la data del controllo, e alcune regole tengono fuori dalla classifica i dati vecchi o non plausibili."
           },
           {
-            "heading": "Dati che restano tra una sessione e l’altra",
-            "body": "Il local storage conserva le attività nel browser, così l’elenco resta disponibile quando si torna in un secondo momento. La sfida tecnica è mantenere sincronizzati i dati salvati e la vista del DOM a ogni modifica, invece di lasciare l’interfaccia in uno stato non aggiornato. Un layout responsive mantiene leggibili campi, filtri ed elementi dell’elenco su ogni dimensione di schermo, mentre l’approccio senza framework resta concentrato sull’interazione lato client."
+            "heading": "Costruito e gestito come un servizio in produzione",
+            "body": "L’API Express 5 valida con schemi Zod, da cui derivano anche i tipi TypeScript usati dalla pagina e una descrizione OpenAPI 3.1. PostgreSQL con Prisma mantiene uno storico solo in aggiunta: i trigger del database bloccano modifiche e cancellazioni, quindi una correzione è sempre una nuova riga. Circa 490 test Vitest vengono eseguiti, anche su veri container Postgres e nginx tramite Testcontainers. La pagina in React 19 e Tailwind v4 disegna i grafici in SVG semplice, senza cookie, senza analytics e con una Content Security Policy rigorosa. Gira con Docker Compose su un VPS raggiungibile solo tramite un tunnel Cloudflare, con container irrobustiti senza root, deploy approvati da GitHub Actions, backup giornalieri copiati su Cloudflare R2 e un controllo esterno quotidiano che invia un’e-mail in caso di problemi. Ogni decisione importante è registrata in un Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DASHBOARD / INTERFACCIA SCURA / FILTRI · VISTE ILLUSTRATIVE DELL’INTERFACCIA"
+        "showcaseCaption": "DESKTOP / MOBILE / FORMULA DEL COSTO · SCHERMATE REALI"
       }
     },
     "personal-portfolio": {
@@ -109,7 +109,8 @@
   },
   "previews": {
     "urconnection": "Pagina iniziale di UrConnections",
-    "harmonysmiles": "Pagina iniziale dello studio HarmonySmiles"
+    "harmonysmiles": "Pagina iniziale dello studio HarmonySmiles",
+    "freutransfer": "Pagina di confronto FreuTransfer"
   },
   "showcase": {
     "urconnection": {
@@ -127,13 +128,15 @@
       "statusLabel": "ADMIN",
       "statusNote": "«Completato» e «mancata presentazione» si possono impostare solo dopo l’orario della visita."
     },
-    "practicalTasks": {
-      "filterTitle": "Una vista più chiara",
-      "filterLabel": "STUDIO DEI FILTRI",
-      "filterNote": "Sono visibili solo le attività completate.",
-      "storageTitle": "Si riprende da dove ci si era fermati.",
-      "storageText": "Le attività restano in questo browser tra una sessione e l’altra, grazie al local storage.",
-      "storageLabel": "LATO CLIENT / SENZA FRAMEWORK"
+    "freutransfer": {
+      "desktopAlt": "Confronto FreuTransfer per 1’000 CHF in EUR su desktop, fornitori ordinati per costo totale",
+      "mobileAlt": "Confronto FreuTransfer in tedesco su uno smartphone, in modalità scura",
+      "formulaTitle": "Come si misura il costo",
+      "formulaLabel": "TASSO DI RIFERIMENTO BCE",
+      "formulaNote": "Decimali esatti, un solo arrotondamento al centesimo.",
+      "sourcesTitle": "Ogni prezzo mostra la sua fonte",
+      "sourcesText": "Il tasso di riferimento è raccolto ogni ora; i prezzi dei fornitori sono controllati a mano, ognuno con link e data.",
+      "sourcesLabel": "NIENTE SCRAPING · NIENTE COOKIE · NIENTE ANALYTICS"
     },
     "portfolio": {
       "desktopAlt": "Home del portfolio su desktop",
