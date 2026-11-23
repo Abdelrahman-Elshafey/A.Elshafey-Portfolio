@@ -51,36 +51,48 @@ export default function CaseStudy() {
       <Card
         as="section"
         aria-label={t('caseStudy.keyDetails')}
-        className="flex flex-wrap items-center gap-6 p-5 xl:min-h-[100px] xl:flex-nowrap"
+        className="flex flex-wrap items-center gap-6 p-5 md:min-h-[100px] md:flex-nowrap"
       >
         <div className="flex w-full flex-col gap-3 md:w-[182px] md:shrink-0">
           <p className={label}>{t('caseStudy.role')}</p>
           <p className="text-[14px] font-medium">{text('caseStudy.role')}</p>
         </div>
-        <div aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-line xl:block" />
-        <div className="flex min-w-0 flex-1 basis-[260px] flex-col gap-2.5 xl:basis-auto">
+        <div aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-line md:block" />
+        <div className="flex min-w-0 flex-1 basis-[260px] flex-col gap-2.5 md:basis-auto">
           <p className={label}>{t('caseStudy.stack')}</p>
           <TagList items={project.caseStudy.stack} large className="gap-1.5" />
         </div>
-        <div className="flex w-full gap-2 xl:w-auto xl:shrink-0">
-          {project.live && (
-            <PillLink className="flex-1 justify-center sm:flex-none" href={project.live} target="_blank" rel="noreferrer">
-              {t('caseStudy.liveApp')} <span className={buttonArrow}>↗</span>
-            </PillLink>
-          )}
-          {project.github && (
-            <PillLink
-              variant="outline"
-              className="flex-1 justify-center sm:flex-none"
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('caseStudy.repo')} <span className={buttonArrow}>↗</span>
-            </PillLink>
-          )}
-        </div>
       </Card>
+
+      <section className="flex flex-col gap-3" aria-labelledby="showcase-title">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <h2 id="showcase-title" className="font-serif text-[24px] leading-[30px] sm:text-[28px]">
+            {t('caseStudy.showcase')}
+          </h2>
+          <p className={label}>{text('caseStudy.showcaseCaption')}</p>
+        </div>
+        <CaseStudyShowcase type={project.caseStudy.showcase} />
+        {(project.live || project.github) && (
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            {project.live && (
+              <PillLink className="min-w-[150px] justify-center" href={project.live} target="_blank" rel="noreferrer">
+                {t('caseStudy.liveApp')} <span className={buttonArrow}>↗</span>
+              </PillLink>
+            )}
+            {project.github && (
+              <PillLink
+                variant="outline"
+                className="min-w-[150px] justify-center"
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('caseStudy.repo')} <span className={buttonArrow}>↗</span>
+              </PillLink>
+            )}
+          </div>
+        )}
+      </section>
 
       <Card as="section" aria-labelledby="overview-title" className="flex flex-col gap-4 p-5 sm:p-6">
         <h2
@@ -99,16 +111,6 @@ export default function CaseStudy() {
           ))}
         </div>
       </Card>
-
-      <section className="flex flex-col gap-3" aria-labelledby="showcase-title">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <h2 id="showcase-title" className="font-serif text-[24px] leading-[30px] sm:text-[28px]">
-            {t('caseStudy.showcase')}
-          </h2>
-          <p className={label}>{text('caseStudy.showcaseCaption')}</p>
-        </div>
-        <CaseStudyShowcase type={project.caseStudy.showcase} />
-      </section>
 
       {next && (
         <Link

@@ -37,7 +37,7 @@
             "body": "La sicurezza risiede nell’API: hashing delle password con argon2id, token di sessione hashati in cookie httpOnly, controlli CSRF, limiti di richieste, OAuth di Google con PKCE e verifica della proprietà in ogni query SQL, il tutto coperto da test con Vitest e Supertest. L’app gira in Docker su un VPS Linux protetto, dietro Caddy, con HTTPS automatico e una Content Security Policy rigorosa. GitHub Actions esegue lint, controllo dei tipi, test e build a ogni push, poi distribuisce ogni release sul server. I backup notturni del database e le foto profilo vengono copiati fuori sede su Cloudflare R2, e il ripristino di entrambi è stato verificato."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / COMPONENTI · VISTE ILLUSTRATIVE DELL’INTERFACCIA"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
       }
     },
     "harmonysmiles": {
@@ -59,7 +59,7 @@
             "body": "Il personale accede con password hashate tramite bcrypt e token JWT. Ogni rotta di amministrazione è protetta per impostazione predefinita, e un nome utente errato viene respinto con la stessa rapidità di una password errata, così gli account non possono essere individuati dai tempi di risposta. Dalla dashboard il personale conferma o annulla gli appuntamenti, li segna come completati o come mancata presentazione una volta trascorso l’orario, filtra per stato o periodo e apre il profilo di ogni paziente con le visite future e passate. Numeri di cartella ed età vengono calcolati automaticamente. Ho inoltre pubblicato l’API, il database PostgreSQL e il sito su Render."
           }
         ],
-        "showcaseCaption": "DESKTOP / PRENOTAZIONE DA MOBILE / ADMIN · SCHERMATE REALI & INTERFACCIA ILLUSTRATIVA"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
       }
     },
     "freutransfer": {
@@ -81,7 +81,7 @@
             "body": "L’API Express 5 valida con schemi Zod, da cui derivano anche i tipi TypeScript usati dalla pagina e una descrizione OpenAPI 3.1. PostgreSQL con Prisma mantiene uno storico solo in aggiunta: i trigger del database bloccano modifiche e cancellazioni, quindi una correzione è sempre una nuova riga. Circa 490 test Vitest vengono eseguiti, anche su veri container Postgres e nginx tramite Testcontainers. La pagina in React 19 e Tailwind v4 disegna i grafici in SVG semplice, senza cookie, senza analytics e con una Content Security Policy rigorosa. Gira con Docker Compose su un VPS raggiungibile solo tramite un tunnel Cloudflare, con container irrobustiti senza root, deploy approvati da GitHub Actions, backup giornalieri copiati su Cloudflare R2 e un controllo esterno quotidiano che invia un’e-mail in caso di problemi. Ogni decisione importante è registrata in un Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / FORMULA DEL COSTO · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
       }
     },
     "personal-portfolio": {
@@ -103,7 +103,7 @@
             "body": "Su smartphone la barra laterale fissa diventa una barra superiore con menu a schermo intero, e ogni pagina è stata verificata dagli smartphone più piccoli ai monitor più ampi. Le immagini vengono ridimensionate e servite in WebP, riducendone il peso da circa 1,5 MB a 130 KB, e i file di build memorizzati a lungo nella cache rendono istantanee le visite successive. Il sito rispetta il focus da tastiera e l’impostazione di riduzione del movimento, è servito con una Content Security Policy rigorosa e con header di sicurezza, e offre titoli per ogni pagina e anteprime dei link per la condivisione. Disponibile in italiano, tedesco, francese e inglese, è pubblicato su Vercel con il mio dominio, con DNS su Cloudflare."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / DESIGN TOKEN · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
       }
     }
   },
@@ -115,44 +115,19 @@
   "showcase": {
     "urconnection": {
       "desktopAlt": "Pagina iniziale di UrConnections su desktop",
-      "mobileAlt": "Schermata di accesso di UrConnections su smartphone",
-      "syncTitle": "Un profilo sempre coerente",
-      "syncText": "I dati dell’account e le modifiche al profilo restano sincronizzati in tutta l’interfaccia."
+      "mobileAlt": "Schermata di accesso di UrConnections su smartphone"
     },
     "harmonysmiles": {
       "desktopAlt": "Pagina iniziale di HarmonySmiles su desktop",
-      "mobileAlt": "Modulo di prenotazione di HarmonySmiles su smartphone",
-      "slotsLabel": "DISPONIBILITÀ IN TEMPO REALE",
-      "slotsNote": "FASCE DA 30 MIN · ORA DI ZURIGO · NESSUNA DOPPIA PRENOTAZIONE",
-      "statusTitle": "Stato dell’appuntamento",
-      "statusLabel": "ADMIN",
-      "statusNote": "«Completato» e «mancata presentazione» si possono impostare solo dopo l’orario della visita."
+      "mobileAlt": "Modulo di prenotazione di HarmonySmiles su smartphone"
     },
     "freutransfer": {
       "desktopAlt": "Confronto FreuTransfer per 1’000 CHF in EUR su desktop, fornitori ordinati per costo totale",
-      "mobileAlt": "Confronto FreuTransfer in tedesco su uno smartphone, in modalità scura",
-      "formulaTitle": "Come si misura il costo",
-      "formulaLabel": "TASSO DI RIFERIMENTO BCE",
-      "formulaNote": "Decimali esatti, un solo arrotondamento al centesimo.",
-      "sourcesTitle": "Ogni prezzo mostra la sua fonte",
-      "sourcesText": "Il tasso di riferimento è raccolto ogni ora; i prezzi dei fornitori sono controllati a mano, ognuno con link e data.",
-      "sourcesLabel": "NIENTE SCRAPING · NIENTE COOKIE · NIENTE ANALYTICS"
+      "mobileAlt": "Confronto FreuTransfer in tedesco su uno smartphone, in modalità scura"
     },
     "portfolio": {
       "desktopAlt": "Home del portfolio su desktop",
-      "mobileAlt": "Home del portfolio su smartphone",
-      "tokensTitle": "Design token",
-      "tokensLabel": "FIGMA → TAILWIND",
-      "screensTitle": "Un design, ogni schermo",
-      "screensLabel": "RESPONSIVE",
-      "phone": "Smartphone",
-      "phoneText": "barra superiore + menu",
-      "tablet": "Tablet",
-      "tabletText": "griglie a 2 colonne",
-      "desktop": "Desktop",
-      "desktopText": "barra laterale fissa",
-      "wide": "Schermo ampio",
-      "wideText": "contenuto centrato"
+      "mobileAlt": "Home del portfolio su smartphone"
     }
   }
 }

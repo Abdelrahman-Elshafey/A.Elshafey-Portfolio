@@ -37,7 +37,7 @@
             "body": "Die Sicherheit liegt in der API: Passwort-Hashing mit argon2id, gehashte Session-Tokens in httpOnly-Cookies, CSRF-Prüfungen, Rate Limits, Google-OAuth mit PKCE und Eigentumsprüfungen direkt in jeder SQL-Abfrage – alles mit Tests in Vitest und Supertest abgedeckt. Die App läuft in Docker auf einem gehärteten Linux-VPS hinter Caddy, mit automatischem HTTPS und einer strikten Content Security Policy. GitHub Actions führt bei jedem Push Linting, Typprüfung, Tests und Build aus und stellt jedes Release auf dem Server bereit. Nächtliche Datenbank-Backups und Profilfotos werden extern in Cloudflare R2 gesichert, und die Wiederherstellung beider wurde getestet."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBIL / KOMPONENTEN · ILLUSTRATIVE UI-ANSICHTEN"
+        "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN"
       }
     },
     "harmonysmiles": {
@@ -59,7 +59,7 @@
             "body": "Das Team meldet sich mit bcrypt-gehashten Passwörtern und JWT-Tokens an. Jede Admin-Route ist standardmässig geschützt, und ein falscher Benutzername wird gleich schnell abgelehnt wie ein falsches Passwort, sodass sich Konten nicht über die Antwortzeit ermitteln lassen. Im Dashboard bestätigt oder storniert das Team Termine, markiert sie nach dem Termin als erledigt oder nicht erschienen, filtert nach Status oder Zeitraum und öffnet das Profil jeder Patientin und jedes Patienten mit kommenden und vergangenen Besuchen. Patientennummern und Alter werden automatisch berechnet. Zudem habe ich die API, die PostgreSQL-Datenbank und die Website auf Render bereitgestellt."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE BUCHUNG / ADMIN · ECHTE ANSICHTEN & ILLUSTRATIVE UI"
+        "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN"
       }
     },
     "freutransfer": {
@@ -81,7 +81,7 @@
             "body": "Die Express-5-API validiert mit Zod-Schemas, aus denen auch die TypeScript-Typen der Seite und eine OpenAPI-3.1-Beschreibung entstehen. PostgreSQL mit Prisma führt die Historie nur anfügend: Datenbank-Trigger verhindern Änderungen und Löschungen, eine Korrektur ist immer eine neue Zeile. Rund 490 Vitest-Tests laufen, auch gegen echte Postgres- und nginx-Container über Testcontainers. Die Seite mit React 19 und Tailwind v4 zeichnet ihre Diagramme als reines SVG, ohne Cookies, ohne Analytics und mit strikter Content Security Policy. Sie läuft mit Docker Compose auf einem VPS, der nur über einen Cloudflare Tunnel erreichbar ist, mit gehärteten Containern ohne Root-Rechte, freigegebenen Deployments aus GitHub Actions, täglichen Backups mit Kopie in Cloudflare R2 und einer täglichen Prüfung von aussen, die bei jedem Fehler eine E-Mail sendet. Jede wichtige Entscheidung ist in einem Architecture Decision Record festgehalten."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBIL / KOSTENFORMEL · ECHTE ANSICHTEN"
+        "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN"
       }
     },
     "personal-portfolio": {
@@ -103,7 +103,7 @@
             "body": "Die feste Seitenleiste wird auf Smartphones zu einer oberen Leiste mit Vollbildmenü, und jede Seite wurde vom kleinen Smartphone bis zum breiten Monitor geprüft. Bilder werden verkleinert und als WebP ausgeliefert, wodurch ihr Gewicht von etwa 1,5 MB auf 130 KB sinkt; lange zwischengespeicherte Build-Dateien machen wiederholte Besuche sofort schnell. Die Website berücksichtigt Tastaturfokus und die Einstellung für reduzierte Bewegung, wird mit einer strikten Content Security Policy und Sicherheits-Headern ausgeliefert und hat für jede Seite eigene Titel sowie Linkvorschauen zum Teilen. Sie ist auf Deutsch, Französisch, Italienisch und Englisch verfügbar und läuft auf Vercel unter meiner eigenen Domain, mit DNS bei Cloudflare."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBIL / DESIGN-TOKENS · ECHTE ANSICHTEN"
+        "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN"
       }
     }
   },
@@ -115,44 +115,19 @@
   "showcase": {
     "urconnection": {
       "desktopAlt": "Startseite von UrConnections auf dem Desktop",
-      "mobileAlt": "Anmeldung bei UrConnections auf dem Smartphone",
-      "syncTitle": "Ein einheitliches Profil",
-      "syncText": "Kontodaten und Profiländerungen bleiben in der gesamten Oberfläche synchron."
+      "mobileAlt": "Anmeldung bei UrConnections auf dem Smartphone"
     },
     "harmonysmiles": {
       "desktopAlt": "Startseite von HarmonySmiles auf dem Desktop",
-      "mobileAlt": "Buchungsformular von HarmonySmiles auf dem Smartphone",
-      "slotsLabel": "LIVE-VERFÜGBARKEIT",
-      "slotsNote": "30-MIN-ZEITFENSTER · ZÜRCHER ZEIT · KEINE DOPPELBUCHUNG",
-      "statusTitle": "Terminstatus",
-      "statusLabel": "ADMIN",
-      "statusNote": "«Erledigt» und «Nicht erschienen» lassen sich erst nach dem Termin setzen."
+      "mobileAlt": "Buchungsformular von HarmonySmiles auf dem Smartphone"
     },
     "freutransfer": {
       "desktopAlt": "FreuTransfer-Vergleich für 1’000 CHF nach EUR auf dem Desktop, Anbieter nach Gesamtkosten gereiht",
-      "mobileAlt": "FreuTransfer-Vergleich auf Deutsch auf einem Smartphone, im dunklen Modus",
-      "formulaTitle": "So werden die Kosten gemessen",
-      "formulaLabel": "EZB-REFERENZKURS",
-      "formulaNote": "Exakte Dezimalzahlen, einmal auf den Rappen gerundet.",
-      "sourcesTitle": "Jeder Preis zeigt seine Quelle",
-      "sourcesText": "Der Referenzkurs wird stündlich abgerufen; Anbieterpreise werden von Hand geprüft, jeweils mit Link und Datum.",
-      "sourcesLabel": "KEIN SCRAPING · KEINE COOKIES · KEINE ANALYTICS"
+      "mobileAlt": "FreuTransfer-Vergleich auf Deutsch auf einem Smartphone, im dunklen Modus"
     },
     "portfolio": {
       "desktopAlt": "Startseite des Portfolios auf dem Desktop",
-      "mobileAlt": "Startseite des Portfolios auf dem Smartphone",
-      "tokensTitle": "Design-Tokens",
-      "tokensLabel": "FIGMA → TAILWIND",
-      "screensTitle": "Ein Design, jeder Bildschirm",
-      "screensLabel": "RESPONSIV",
-      "phone": "Smartphone",
-      "phoneText": "obere Leiste + Menü",
-      "tablet": "Tablet",
-      "tabletText": "zweispaltige Raster",
-      "desktop": "Desktop",
-      "desktopText": "feste Seitenleiste",
-      "wide": "Breitbild",
-      "wideText": "zentrierter Inhalt"
+      "mobileAlt": "Startseite des Portfolios auf dem Smartphone"
     }
   }
 }

@@ -37,7 +37,7 @@
             "body": "Security lives in the API: argon2id password hashing, hashed session tokens in httpOnly cookies, CSRF checks, rate limits, Google OAuth with PKCE, and ownership enforced inside every SQL query, all covered by Vitest and Supertest tests. The app runs in Docker on a hardened Linux VPS behind Caddy with automatic HTTPS and a strict Content Security Policy. GitHub Actions lints, type-checks, tests and builds every push, then deploys each release to the server. Nightly database backups and profile photos are copied off-site to Cloudflare R2, and both have been restored in drills."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / COMPONENTS · ILLUSTRATIVE UI VIEWS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
       }
     },
     "harmonysmiles": {
@@ -59,7 +59,7 @@
             "body": "Staff sign in with bcrypt-hashed passwords and JWT tokens. Every admin route is protected by default, and a wrong username takes as long to reject as a wrong password, so accounts can’t be discovered by timing. From the dashboard, staff confirm or cancel appointments, mark them completed or no-show once their time has passed, filter by status or date range, and open each patient’s profile with upcoming and past visits. Medical record numbers and ages are derived automatically. I also deployed the API, the PostgreSQL database and the website on Render."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE BOOKING / ADMIN · REAL SCREENS & ILLUSTRATIVE UI"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
       }
     },
     "freutransfer": {
@@ -81,7 +81,7 @@
             "body": "The Express 5 API validates with Zod schemas that also generate the TypeScript types the page imports and an OpenAPI 3.1 description. PostgreSQL through Prisma keeps the history append-only: database triggers block updates and deletes, so a correction is always a new row. About 490 Vitest tests run, including against real Postgres and nginx containers via Testcontainers. The React 19 and Tailwind v4 page draws its charts as plain SVG, with no cookies, no analytics and a strict Content Security Policy. It runs in Docker Compose on a VPS reached only through a Cloudflare Tunnel, with hardened non-root containers, approved deploys from GitHub Actions, daily backups copied off-site to Cloudflare R2, and a daily outside check that e-mails on any failure. Each major decision is recorded in an Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / COST FORMULA · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
       }
     },
     "personal-portfolio": {
@@ -103,7 +103,7 @@
             "body": "The fixed sidebar becomes a top bar with a full-screen menu on phones, and every page was checked from small phones to wide monitors. Images are resized and served as WebP, cutting their weight from about 1.5 MB to 130 KB, and long-cached build files keep repeat visits instant. The site respects keyboard focus and reduced-motion settings, ships with a strict Content Security Policy and security headers, and has per-page titles and link previews for sharing. It is available in English, German, French and Italian, and deployed on Vercel under my own domain, with DNS on Cloudflare."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE / DESIGN TOKENS · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
       }
     }
   },
@@ -115,44 +115,19 @@
   "showcase": {
     "urconnection": {
       "desktopAlt": "UrConnections desktop landing page",
-      "mobileAlt": "UrConnections mobile sign-in screen",
-      "syncTitle": "One consistent profile",
-      "syncText": "Account details and profile changes stay in sync across the interface."
+      "mobileAlt": "UrConnections mobile sign-in screen"
     },
     "harmonysmiles": {
       "desktopAlt": "HarmonySmiles clinic home page on desktop",
-      "mobileAlt": "HarmonySmiles booking form on a phone",
-      "slotsLabel": "LIVE AVAILABILITY",
-      "slotsNote": "30-MIN SLOTS · ZURICH TIME · NO DOUBLE BOOKING",
-      "statusTitle": "Appointment status",
-      "statusLabel": "ADMIN",
-      "statusNote": "Completed and no-show can only be set once the visit time has passed."
+      "mobileAlt": "HarmonySmiles booking form on a phone"
     },
     "freutransfer": {
       "desktopAlt": "FreuTransfer comparison for 1,000 CHF to EUR on desktop, providers ranked by total cost",
-      "mobileAlt": "FreuTransfer comparison in German on a phone, in dark mode",
-      "formulaTitle": "How the cost is measured",
-      "formulaLabel": "ECB REFERENCE RATE",
-      "formulaNote": "Exact decimals, rounded once, half-even to the cent.",
-      "sourcesTitle": "Every price shows its source",
-      "sourcesText": "The reference rate is collected every hour; provider prices are checked by hand, each with its link and date.",
-      "sourcesLabel": "NO SCRAPING · NO COOKIES · NO ANALYTICS"
+      "mobileAlt": "FreuTransfer comparison in German on a phone, in dark mode"
     },
     "portfolio": {
       "desktopAlt": "Portfolio home page on desktop",
-      "mobileAlt": "Portfolio home page on a phone",
-      "tokensTitle": "Design tokens",
-      "tokensLabel": "FIGMA → TAILWIND",
-      "screensTitle": "One design, every screen",
-      "screensLabel": "RESPONSIVE",
-      "phone": "Phone",
-      "phoneText": "top bar + menu",
-      "tablet": "Tablet",
-      "tabletText": "2-column grids",
-      "desktop": "Desktop",
-      "desktopText": "fixed sidebar",
-      "wide": "Wide",
-      "wideText": "centered content"
+      "mobileAlt": "Portfolio home page on a phone"
     }
   }
 }

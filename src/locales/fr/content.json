@@ -37,7 +37,7 @@
             "body": "La sécurité réside dans l’API : hachage des mots de passe avec argon2id, jetons de session hachés dans des cookies httpOnly, contrôles CSRF, limitation du débit, OAuth Google avec PKCE et vérification de la propriété dans chaque requête SQL, le tout couvert par des tests Vitest et Supertest. L’application tourne dans Docker sur un VPS Linux renforcé, derrière Caddy, avec HTTPS automatique et une Content Security Policy stricte. GitHub Actions exécute le linting, la vérification des types, les tests et le build à chaque push, puis déploie chaque version sur le serveur. Les sauvegardes nocturnes de la base de données et les photos de profil sont copiées hors site sur Cloudflare R2, et leur restauration a été testée."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE / COMPOSANTS · VUES D’INTERFACE ILLUSTRATIVES"
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
       }
     },
     "harmonysmiles": {
@@ -59,7 +59,7 @@
             "body": "L’équipe se connecte avec des mots de passe hachés par bcrypt et des jetons JWT. Chaque route d’administration est protégée par défaut, et un nom d’utilisateur erroné est rejeté aussi vite qu’un mot de passe erroné, de sorte que les comptes ne peuvent pas être découverts par le temps de réponse. Depuis le tableau de bord, l’équipe confirme ou annule les rendez-vous, les marque comme effectués ou non honorés une fois l’heure passée, filtre par statut ou par période et ouvre le profil de chaque patient avec ses visites à venir et passées. Les numéros de dossier et l’âge sont calculés automatiquement. J’ai également déployé l’API, la base de données PostgreSQL et le site sur Render."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / RÉSERVATION MOBILE / ADMIN · ÉCRANS RÉELS & INTERFACE ILLUSTRATIVE"
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
       }
     },
     "freutransfer": {
@@ -81,7 +81,7 @@
             "body": "L’API Express 5 valide avec des schémas Zod, qui produisent aussi les types TypeScript utilisés par la page et une description OpenAPI 3.1. PostgreSQL avec Prisma conserve un historique en ajout seul : des triggers bloquent modifications et suppressions, une correction est toujours une nouvelle ligne. Environ 490 tests Vitest s’exécutent, y compris contre de vrais conteneurs Postgres et nginx via Testcontainers. La page en React 19 et Tailwind v4 dessine ses graphiques en SVG simple, sans cookies, sans outil d’analyse et avec une Content Security Policy stricte. Elle tourne avec Docker Compose sur un VPS joignable uniquement par un tunnel Cloudflare, avec des conteneurs durcis sans root, des déploiements approuvés depuis GitHub Actions, des sauvegardes quotidiennes copiées sur Cloudflare R2 et une vérification externe quotidienne qui envoie un e-mail en cas de problème. Chaque décision importante est consignée dans un Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE / FORMULE DE COÛT · ÉCRANS RÉELS"
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
       }
     },
     "personal-portfolio": {
@@ -103,7 +103,7 @@
             "body": "La barre latérale fixe devient une barre supérieure avec un menu plein écran sur mobile, et chaque page a été vérifiée des petits smartphones aux grands écrans. Les images sont redimensionnées et servies en WebP, ce qui réduit leur poids d’environ 1,5 Mo à 130 Ko, et les fichiers de build mis en cache longtemps rendent les visites suivantes instantanées. Le site respecte le focus clavier et le réglage de réduction des animations, est servi avec une Content Security Policy stricte et des en-têtes de sécurité, et dispose de titres par page et d’aperçus de liens pour le partage. Disponible en français, allemand, italien et anglais, il est déployé sur Vercel sous mon propre domaine, avec un DNS chez Cloudflare."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE / DESIGN TOKENS · ÉCRANS RÉELS"
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
       }
     }
   },
@@ -115,44 +115,19 @@
   "showcase": {
     "urconnection": {
       "desktopAlt": "Page d’accueil d’UrConnections sur ordinateur",
-      "mobileAlt": "Écran de connexion d’UrConnections sur mobile",
-      "syncTitle": "Un profil cohérent",
-      "syncText": "Les données du compte et les modifications du profil restent synchronisées dans toute l’interface."
+      "mobileAlt": "Écran de connexion d’UrConnections sur mobile"
     },
     "harmonysmiles": {
       "desktopAlt": "Page d’accueil de HarmonySmiles sur ordinateur",
-      "mobileAlt": "Formulaire de réservation de HarmonySmiles sur mobile",
-      "slotsLabel": "DISPONIBILITÉS EN DIRECT",
-      "slotsNote": "CRÉNEAUX DE 30 MIN · HEURE DE ZURICH · AUCUNE DOUBLE RÉSERVATION",
-      "statusTitle": "Statut du rendez-vous",
-      "statusLabel": "ADMIN",
-      "statusNote": "« Effectué » et « non honoré » ne peuvent être définis qu’après l’heure du rendez-vous."
+      "mobileAlt": "Formulaire de réservation de HarmonySmiles sur mobile"
     },
     "freutransfer": {
       "desktopAlt": "Comparaison FreuTransfer pour 1 000 CHF vers EUR sur ordinateur, prestataires classés par coût total",
-      "mobileAlt": "Comparaison FreuTransfer en allemand sur un téléphone, en mode sombre",
-      "formulaTitle": "Comment le coût est mesuré",
-      "formulaLabel": "TAUX DE RÉFÉRENCE BCE",
-      "formulaNote": "Décimales exactes, un seul arrondi au centime.",
-      "sourcesTitle": "Chaque prix affiche sa source",
-      "sourcesText": "Le taux de référence est récupéré chaque heure ; les prix des prestataires sont vérifiés à la main, chacun avec son lien et sa date.",
-      "sourcesLabel": "SANS SCRAPING · SANS COOKIES · SANS ANALYSE"
+      "mobileAlt": "Comparaison FreuTransfer en allemand sur un téléphone, en mode sombre"
     },
     "portfolio": {
       "desktopAlt": "Page d’accueil du portfolio sur ordinateur",
-      "mobileAlt": "Page d’accueil du portfolio sur mobile",
-      "tokensTitle": "Design tokens",
-      "tokensLabel": "FIGMA → TAILWIND",
-      "screensTitle": "Un design, tous les écrans",
-      "screensLabel": "RESPONSIVE",
-      "phone": "Mobile",
-      "phoneText": "barre supérieure + menu",
-      "tablet": "Tablette",
-      "tabletText": "grilles à 2 colonnes",
-      "desktop": "Ordinateur",
-      "desktopText": "barre latérale fixe",
-      "wide": "Grand écran",
-      "wideText": "contenu centré"
+      "mobileAlt": "Page d’accueil du portfolio sur mobile"
     }
   }
 }

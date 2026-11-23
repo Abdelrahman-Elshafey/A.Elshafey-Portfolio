@@ -9,20 +9,26 @@ const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 // Scrolls to the section in the address (#projects, #about…) or to the top.
 // Runs on every link click (`key`), so clicking "Projects" again scrolls there again —
 // except when only the language changed: then the visitor stays where they are.
+// Within the same page the scroll glides (CSS smooth scrolling); arriving from another page
+// (e.g. a case study → About) it jumps straight there instead of gliding down from the top.
 function useScrollOnNavigate() {
   const { pathname, hash, key } = useLocation();
   const previous = useRef(null);
 
   useEffect(() => {
-    const page = stripLanguage(pathname) + hash;
+    const route = stripLanguage(pathname);
+    const page = route + hash;
     const languageOnly = previous.current?.page === page && previous.current.pathname !== pathname;
-    previous.current = { page, pathname };
+    const samePage = previous.current?.route === route;
+    previous.current = { page, pathname, route };
     if (languageOnly) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = samePage && !reduceMotion ? 'smooth' : 'instant';
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior });
     }
   }, [pathname, hash, key]);
 }

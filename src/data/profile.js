@@ -5,7 +5,7 @@ export const profile = {
   links: {
     github: 'https://github.com/Abdelrahman-Elshafey',
     githubLabel: 'GitHub / A.Elshafey',
-    linkedin: 'https://www.linkedin.com/in/abdelrahman-hamed-466752176/',
+    linkedin: 'https://www.linkedin.com/in/abdelrahman-elshafey-466752176/',
   },
 };
 
