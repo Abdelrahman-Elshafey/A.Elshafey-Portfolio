@@ -11,7 +11,9 @@ const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 // except when only the language changed: then the visitor stays where they are.
 // Within the same page the scroll glides (CSS smooth scrolling); arriving from another page
 // (e.g. a case study → About) it jumps straight there instead of gliding down from the top.
-function useScrollOnNavigate() {
+// `content` is the page wrapper: while it eases in it sits a few pixels lower, so a jump
+// to a section takes that shift off to land where the section will settle.
+function useScrollOnNavigate(content) {
   const { pathname, hash, key } = useLocation();
   const previous = useRef(null);
 
@@ -26,11 +28,17 @@ function useScrollOnNavigate() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = samePage && !reduceMotion ? 'smooth' : 'instant';
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior });
+      const section = document.getElementById(hash.slice(1));
+      if (!section) return;
+      section.scrollIntoView({ behavior });
+      if (behavior === 'instant' && content.current) {
+        const shift = new DOMMatrix(getComputedStyle(content.current).transform).m42;
+        if (shift) window.scrollBy({ top: -shift, behavior: 'instant' });
+      }
     } else {
       window.scrollTo({ top: 0, behavior });
     }
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, content]);
 }
 
 // The URL decides the language (e.g. /de/projects → German).
@@ -60,9 +68,21 @@ function LanguageLinks() {
   );
 }
 
+// The page (without its language) that is showing. A new value means the visitor moved to
+// another page, so the content eases in; it stays false on the first page they open.
+function usePageChange() {
+  const route = stripLanguage(useLocation().pathname);
+  const first = useRef(route);
+  const moved = useRef(false);
+  if (route !== first.current) moved.current = true;
+  return { route, animate: moved.current };
+}
+
 export default function Layout() {
-  useScrollOnNavigate();
+  const content = useRef(null);
+  useScrollOnNavigate(content);
   useLanguageFromUrl();
+  const { route, animate } = usePageChange();
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
@@ -74,7 +94,11 @@ export default function Layout() {
       <Sidebar />
       {/* The sidebar is fixed: the page starts after it (desktop) or below the top bar (mobile). */}
       <main className="relative px-4 pb-4 pt-[89px] sm:px-6 sm:pb-6 sm:pt-[97px] lg:ml-[248px] lg:p-8 xl:ml-[280px] xl:p-10">
-        <div className="mx-auto max-w-[1080px] 3xl:max-w-[1240px]">
+        {/* Keyed by page: switching pages (not sections or languages) replays the ease-in. */}
+        <div
+          key={route}
+          ref={content}
+          className={`mx-auto max-w-[1080px] 3xl:max-w-[1240px] ${animate ? 'animate-page-in' : ''}`}>
           <Outlet />
         </div>
       </main>

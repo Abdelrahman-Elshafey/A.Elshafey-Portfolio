@@ -38,6 +38,7 @@
   --shadow-button: 0 10px 24px -10px rgb(220 38 38 / 0.8);
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   --animate-menu-in: menu-in 0.25s ease;
+  --animate-page-in: page-in 0.35s var(--ease-out-soft);
 
   @keyframes pulse-soft {
     50% {
@@ -49,6 +50,13 @@
     from {
       opacity: 0;
       transform: translateY(-8px);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
     }
   }
 }
