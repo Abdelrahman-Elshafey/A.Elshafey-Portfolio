@@ -1,13 +1,14 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Sviluppatore full-stack che realizza applicazioni web sicure e scalabili con React, TypeScript, Node.js, PostgreSQL e Docker.",
+    "homeDescription": "Abdelrahman Elshafey — sviluppatore full-stack con mentalità business, in Svizzera. Trasforma problemi aziendali in software online con TypeScript, React, Node.js e PostgreSQL, usando l’IA per rilasciare più in fretta.",
     "caseStudyTitle": "{{name}} — Caso studio"
   },
   "nav": {
     "main": "Navigazione principale",
     "home": "Home",
     "projects": "Progetti",
-    "about": "Chi sono",
+    "experience": "Esperienza",
+    "about": "Competenze & profilo",
     "contact": "Contatti",
     "homeLink": "{{name}} — home",
     "openMenu": "Apri il menu",
@@ -16,39 +17,59 @@
   "language": {
     "label": "Lingua"
   },
+  "links": {
+    "cv": "Scarica il CV",
+    "cvShort": "CV (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-mail"
+  },
   "home": {
-    "pitchTitle": "Sviluppo applicazioni web scalabili e centrate sull’utente.",
-    "resumeLink": "Vedi CV / GitHub >",
+    "facts": "Dati principali",
     "portraitAlt": "Ritratto di {{name}}",
-    "aboutTitle": "Chi sono & competenze",
-    "expertiseTitle": "Competenze tecniche & stack",
+    "highlightsLabel": "In numeri",
+    "experienceTitle": "Esperienza",
+    "workTitle": "Esperienza professionale",
+    "educationTitle": "Formazione & lingue",
+    "present": "oggi",
+    "aboutTitle": "Competenze & profilo",
+    "expertiseTitle": "Competenze",
     "aboutMe": "Chi sono",
-    "ctaTitle": "Costruiamo insieme qualcosa di eccezionale.",
-    "ctaText": "Disponibile per ruoli full-stack e progetti web stimolanti.",
-    "ctaButton": "Mettiamoci in contatto / E-mail",
+    "ctaTitle": "Cercate uno sviluppatore che capisca il business?",
+    "ctaText": "Sono aperto a ruoli full-stack e di product engineering in Svizzera. Scrivetemi un’e-mail o contattatemi su LinkedIn.",
+    "ctaButton": "Scrivetemi",
     "copy": "Copia",
-    "copied": "Copiato ✓"
+    "copied": "Copiato ✓",
+    "approachTitle": "Come lavoro",
+    "approachLink": "Scopri come lavoro con l’IA"
   },
   "projects": {
     "title": "Progetti",
-    "intro": "Un archivio completo di applicazioni web, progetti full-stack e progetti personali concreti."
+    "intro": "Tre app full-stack che ho sviluppato e pubblicato, una delle quali in team, più questo sito. Due sono online sul mio server."
   },
   "card": {
     "viewCaseStudy": "Vedi il caso studio",
+    "teamProject": "Progetto di team",
     "codeOnGithub": "{{title}}: codice su GitHub",
     "liveApp": "{{title}}: app online"
   },
   "caseStudy": {
     "back": "Torna ai progetti",
     "keyDetails": "Dati principali",
-    "role": "RUOLO",
-    "stack": "STACK TECNOLOGICO",
+    "role": "Ruolo",
+    "stack": "Stack tecnologico",
     "liveApp": "App online",
     "repo": "Repository GitHub",
-    "showcase": "Screenshot / Vetrina",
-    "next": "PROSSIMO CASO STUDIO"
+    "showcase": "Screenshot",
+    "next": "Prossimo caso studio",
+    "businessTitle": "Il lato business"
   },
-  "footer": {
-    "tagline": "Progettato con cura. Realizzato con precisione."
+  "aiPage": {
+    "back": "Torna a «Come lavoro»",
+    "meta": "FLUSSO DI LAVORO IA",
+    "stepsLabel": "Il metodo",
+    "teamTitle": "Cosa significa per un team",
+    "sourcesTitle": "Da vedere nei repository",
+    "metaTitle": "Come lavoro con l’IA"
   }
 }

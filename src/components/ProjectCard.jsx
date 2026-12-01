@@ -23,7 +23,14 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 pt-[18px] pb-5 sm:px-6 sm:pb-[18px]">
-        <p className="text-[9px] text-muted">{t('category')}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <p className="text-[12px] tracking-wide text-muted">{t('category')}</p>
+          {project.team && (
+            <p className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-soft">
+              {ui('card.teamProject')}
+            </p>
+          )}
+        </div>
         <div className="flex items-center justify-between gap-4">
           <h3 className="font-serif text-[23px] leading-[1.2] sm:text-[25px]">
             {hasCaseStudy ? (
@@ -41,7 +48,7 @@ export default function ProjectCard({ project }) {
           <div className="relative z-10 flex shrink-0 gap-2">
             {project.github && (
               <IconButton href={project.github} label={ui('card.codeOnGithub', { title })}>
-                <img src={githubIcon} alt="" width="14" height="14" />
+                <img src={githubIcon} alt="" width="16" height="16" />
               </IconButton>
             )}
             {project.live && (
@@ -52,12 +59,12 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
         <TagList items={project.tags} />
-        <p className="text-[13px] leading-[1.5] text-muted">{t('summary')}</p>
+        <p className="text-[14px] leading-[1.6] text-muted">{t('summary')}</p>
         {hasCaseStudy && (
           // The whole card is already a link (the title's), so this is only a visual cue.
           <span
             aria-hidden="true"
-            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[12px] font-medium text-muted transition-colors group-hover:text-white"
+            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-white"
           >
             {ui('card.viewCaseStudy')}
             <ArrowIcon src={arrowUpRight} />

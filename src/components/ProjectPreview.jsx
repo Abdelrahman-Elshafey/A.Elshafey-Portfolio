@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import urconnectionDesktop from '../assets/images/urconnection-desktop.webp';
 import harmonySmilesDesktop from '../assets/images/harmonysmiles-desktop.webp';
 import freutransferDesktop from '../assets/images/freutransfer-desktop.webp';
-import logo from '../assets/images/logo.webp';
+import Logo from './Logo.jsx';
 
 function ScreenshotPreview({ src, alt }) {
   return (
@@ -32,7 +32,7 @@ function PortfolioPreview() {
     <div className="flex min-h-[190px] flex-1 bg-sunken p-3 sm:min-h-[225px] sm:p-5" aria-hidden="true">
       <div className="flex min-w-0 flex-1 overflow-hidden rounded-[4px] border border-line bg-page">
         <div className="flex w-16 shrink-0 flex-col gap-5 border-r border-line p-2.5 sm:w-[92px] sm:p-3">
-          <img className="size-11 sm:size-[68px]" src={logo} alt="" width="68" height="68" />
+          <Logo className="size-9 sm:size-12" />
           <ul className="text-[6px] leading-[2.5] text-muted">
             <li>Home</li>
             <li>Projects</li>

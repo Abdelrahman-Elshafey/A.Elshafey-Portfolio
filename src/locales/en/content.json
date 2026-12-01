@@ -1,29 +1,106 @@
 {
   "profile": {
     "role": "Full-Stack Developer",
-    "tagline": "SOFTWARE DEVELOPMENT & ENGINEERING",
-    "pitch": "Skilled in building secure REST APIs with Express and PostgreSQL, managing server state with TanStack Query, and shipping full-stack apps with Docker and automated CI/CD.",
-    "about": "Full-Stack Developer passionate about bridging the gap between clean frontend architecture and robust backend logic. I took my app UrConnections from a React + Supabase prototype to a TypeScript monorepo with its own Express API, PostgreSQL database, authentication and Docker setup, and deployed it to my own VPS with CI/CD. Focused on writing maintainable, tested code, designing responsive interfaces, and building user-centric web applications."
+    "subtitle": "Business-minded Full-Stack Developer",
+    "availability": "Open to full-stack and product engineering roles in Switzerland",
+    "location": "Wohlen AG, Switzerland",
+    "permit": "Residence permit B",
+    "languages": "English B2 · German A2 (learning) · Arabic native",
+    "pitch": "I turn business problems into working software. Years in accounting, payroll, sales and running my own businesses taught me why each feature exists. Now I build those features end to end with TypeScript, React, Node.js and PostgreSQL, using AI to move fast and tests to keep it right.",
+    "about": [
+      "I came to software from business. After a Bachelor of Commerce in Accounting, I handled payroll and costs for a company of about 20 people, ran an Amazon store that became a top seller in its category, and still run my own personal-training business with 40+ clients. I know how finance, sales and operations think, what customers actually pay for, and how to explain technical trade-offs in business terms.",
+      "Now that AI can write much of the code, the valuable part is knowing what to build and making sure it is right. That is where I work best: I turn a business need into clear requirements, build it end to end in TypeScript, React, Node.js and PostgreSQL, and use AI coding agents to move fast, while tests, types and careful review keep the result correct, secure and easy to change."
+    ]
+  },
+  "approach": {
+    "business": {
+      "title": "Business first",
+      "body": "I start from the problem, the numbers and the people who will use it. Years in accounting, payroll, sales and my own businesses taught me to ask why a feature is needed before I build it."
+    },
+    "ownership": {
+      "title": "End-to-end ownership",
+      "body": "Database, API, interface, servers and backups: I build and run the whole thing myself, so nothing gets lost between handovers."
+    },
+    "ai": {
+      "title": "AI-assisted, human-verified",
+      "body": "I work with AI coding agents and several models every day to ship faster. I review every change, and types, tests (about 490 on FreuTransfer alone) and written architecture decisions make sure what goes live is correct and secure."
+    }
   },
   "highlights": {
-    "core": "Core Stack",
-    "fullstack": "REST APIs & PostgreSQL",
-    "typescript": "Strict Types, Front to Back",
-    "docker": "CI/CD & VPS Deployment"
+    "shipped": "Full-stack apps shipped, two running live on my own server",
+    "tests": "Automated tests on FreuTransfer, including real Postgres in containers",
+    "business": "Years in accounting, payroll, sales and client work",
+    "ventures": "Businesses I have run myself: an Amazon store and a personal-training practice"
   },
+  "experience": {
+    "developer": {
+      "role": "Independent Software Developer",
+      "org": "Self-employed",
+      "detail": "Designed, built and run FreuTransfer and UrConnections end to end; backend, database, deployment and the first dashboard version for the HarmonySmiles team project."
+    },
+    "seller": {
+      "role": "Online Seller (Amazon)",
+      "org": "Self-employed",
+      "detail": "Sourcing, listings and logistics; top seller in my category. Taught me to think like a customer and to watch the margins."
+    },
+    "trainer": {
+      "role": "Personal Trainer",
+      "org": "Self-employed",
+      "detail": "40+ clients; my own sales and pricing. Taught me to listen for what people actually need, and to keep them coming back."
+    },
+    "accounting": {
+      "role": "Administration & Accounting",
+      "org": "The Brothers Company",
+      "detail": "Payroll and cost tracking for about 20 staff. Taught me why numbers must be exact and how finance teams work."
+    }
+  },
+  "education": {
+    "bachelor": {
+      "degree": "Bachelor of Commerce, Accounting",
+      "school": "Cairo University (taught in English)"
+    }
+  },
+  "spokenLanguages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B2"
+    },
+    {
+      "name": "German",
+      "level": "A2 · learning"
+    },
+    {
+      "name": "Spanish",
+      "level": "A1"
+    }
+  ],
   "skillGroups": {
+    "business": "AI & business",
     "frontend": "Frontend",
     "backend": "Backend & Databases",
     "devops": "DevOps & Deployment",
     "tools": "Tools & Concepts"
   },
+  "businessSkills": {
+    "aiAgents": "AI coding agents",
+    "multiModel": "Multi-model workflows",
+    "requirements": "Requirements analysis",
+    "accounting": "Accounting",
+    "payroll": "Payroll",
+    "sales": "Sales",
+    "ecommerce": "E-commerce"
+  },
   "projects": {
     "urconnection": {
-      "title": "UrConnections — Full-Stack App",
+      "title": "UrConnections — Community Platform",
       "category": "FULL-STACK / SOCIAL APP",
       "summary": "Find study and interest groups by topic, place and platform. A TypeScript monorepo with its own Express API, PostgreSQL, authentication and Docker, self-hosted on a VPS.",
       "caseStudy": {
-        "title": "UrConnections — Full-Stack Social App",
+        "title": "UrConnections — Full-Stack Community Platform",
         "intro": "Find study and interest groups by topic, country, city and platform (WhatsApp, Discord, Telegram…), create your own, and manage your profile. Rebuilt from a Supabase prototype into a fully self-hosted TypeScript stack.",
         "role": "Full-Stack Developer",
         "overviewTitle": "Project Overview & Challenge",
@@ -34,10 +111,11 @@
           },
           {
             "heading": "Security and shipping it myself",
-            "body": "Security lives in the API: argon2id password hashing, hashed session tokens in httpOnly cookies, CSRF checks, rate limits, Google OAuth with PKCE, and ownership enforced inside every SQL query, all covered by Vitest and Supertest tests. The app runs in Docker on a hardened Linux VPS behind Caddy with automatic HTTPS and a strict Content Security Policy. GitHub Actions lints, type-checks, tests and builds every push, then deploys each release to the server. Nightly database backups and profile photos are copied off-site to Cloudflare R2, and both have been restored in drills."
+            "body": "Security lives in the API: argon2id password hashing, hashed session tokens in httpOnly cookies, CSRF checks, rate limits, Google OAuth with PKCE, and ownership enforced inside every SQL query, all covered by Vitest and Supertest tests. The app runs in Docker on a hardened Linux VPS behind Caddy with automatic HTTPS and a strict Content Security Policy. GitHub Actions lints, type-checks, tests and builds every push, then deploys each release to the server. Daily database backups and the profile photos are copied off-site to Cloudflare R2, and a restore from that copy has been tested in a drill."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
+        "business": "Study and hobby groups are scattered across WhatsApp, Discord and Telegram, with no way to search them by topic or city. I treated UrConnections as a product, not a demo: the business rules (only creators edit their groups, platform-specific link checks) live in the API, and faster pages (Lighthouse mobile from the 80s to 96) keep visitors from leaving before they find a group."
       }
     },
     "harmonysmiles": {
@@ -59,7 +137,8 @@
             "body": "Staff sign in with bcrypt-hashed passwords and JWT tokens. Every admin route is protected by default, and a wrong username takes as long to reject as a wrong password, so accounts can’t be discovered by timing. From the dashboard, staff confirm or cancel appointments, mark them completed or no-show once their time has passed, filter by status or date range, and open each patient’s profile with upcoming and past visits. Medical record numbers and ages are derived automatically. I also deployed the API, the PostgreSQL database and the website on Render."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
+        "business": "For a clinic, a double booking means an unhappy patient and lost time. I turned the clinic’s own rules (30-minute slots, Zurich time, weekends closed, booking up to one month ahead) into the API, made double-booking impossible in the database, and gave the staff a dashboard to confirm, cancel and mark visits as completed or no-show."
       }
     },
     "freutransfer": {
@@ -81,7 +160,8 @@
             "body": "The Express 5 API validates with Zod schemas that also generate the TypeScript types the page imports and an OpenAPI 3.1 description. PostgreSQL through Prisma keeps the history append-only: database triggers block updates and deletes, so a correction is always a new row. About 490 Vitest tests run, including against real Postgres and nginx containers via Testcontainers. The React 19 and Tailwind v4 page draws its charts as plain SVG, with no cookies, no analytics and a strict Content Security Policy. It runs in Docker Compose on a VPS reached only through a Cloudflare Tunnel, with hardened non-root containers, approved deploys from GitHub Actions, daily backups copied off-site to Cloudflare R2, and a daily outside check that e-mails on any failure. Each major decision is recorded in an Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
+        "business": "Most people compare transfer fees, but the real cost hides in the exchange-rate margin. My accounting background shaped the core rule: measure every provider against the same fair rate, keep every amount exact, and round once at the end. The result tells a customer, in francs and euros, which provider really leaves them the most money, with a source and a date for every price so the numbers can be trusted."
       }
     },
     "personal-portfolio": {
@@ -103,7 +183,8 @@
             "body": "The fixed sidebar becomes a top bar with a full-screen menu on phones, and every page was checked from small phones to wide monitors. Images are resized and served as WebP, cutting their weight from about 1.5 MB to 130 KB, and long-cached build files keep repeat visits instant. The site respects keyboard focus and reduced-motion settings, ships with a strict Content Security Policy and security headers, and has per-page titles and link previews for sharing. It is available in English, German, French and Italian, and deployed on Vercel under my own domain, with DNS on Cloudflare."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS"
+        "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
+        "business": "Recruiters spend seconds on a portfolio, so this site leads with what they screen for: name, location, permit, CV and proof of work. It is available in English and three of Switzerland’s national languages, because that is the market I am applying in."
       }
     }
   },
@@ -128,6 +209,57 @@
     "portfolio": {
       "desktopAlt": "Portfolio home page on desktop",
       "mobileAlt": "Portfolio home page on a phone"
+    }
+  },
+  "aiWorkflow": {
+    "title": "How I build with AI",
+    "intro": "I use AI coding agents every day, and I treat them like a fast, tireless teammate: they do much of the typing and research, while I own the decisions and the result. This is the real process, taken from the repositories of my projects, not a list of good intentions.",
+    "steps": [
+      {
+        "title": "Plan before code",
+        "body": "Every project starts with a written plan: FreuTransfer has a project plan, market research and a roadmap of stages; UrConnections has a stage-by-stage master plan for its move off Supabase. The agent builds one step at a time. Before a step it explains the plan and why; afterwards it walks me through the code until I can explain it myself."
+      },
+      {
+        "title": "Clear rules for the agent",
+        "body": "Each repository has a rules file the agent reads first: the scope, the git workflow and a definition of done. In FreuTransfer that definition has 16 points, written after a code review found 5 bugs and 5 pieces of unneeded code, so the same mistakes can’t come back."
+      },
+      {
+        "title": "Tests are the contract",
+        "body": "Tests are written together with the code. After every change, one command runs the linter, an unused-code scan, the type check and about 490 tests, including against real Postgres and nginx in containers. CI runs the same checks on every push and pull request."
+      },
+      {
+        "title": "Nothing ships without me",
+        "body": "I approve every commit and every push. Each step lives on its own branch and reaches the shared code only through a pull request with green CI, and production deploys wait for my approval."
+      },
+      {
+        "title": "Decisions are written down",
+        "body": "Every significant choice is recorded as an Architecture Decision Record: 17 so far in FreuTransfer, from hosting and data sources to the fee model and how deploys work. Anyone joining later can see not only what was built, but why."
+      },
+      {
+        "title": "AI researches, I verify",
+        "body": "The agent researches provider fees and exchange rates; I check every number at its source before it is loaded, and each price carries its link and the date it was checked. AI speeds up the search, but responsibility for the facts stays with me."
+      },
+      {
+        "title": "Regular full reviews",
+        "body": "I run full reviews of the code and the docs with a written method. Findings are kept apart: fixed (each with a test that failed first), decisions for me, and checked and fine. In UrConnections, a code audit tracks every finding with an ID, a severity and a status across two passes."
+      },
+      {
+        "title": "Careful with dependencies",
+        "body": "Before a package is added or upgraded, its latest stable version is checked, and a 7-day gate refuses any release younger than that. A compromised package can’t slip in just because an agent suggested it."
+      }
+    ],
+    "team": [
+      "Speed without losing control: AI does much of the typing, and every change is still tested, reviewed and approved by a person.",
+      "Work that is easy to pick up: plans, decisions and reviews live in the repository, not in someone’s head.",
+      "Business judgment where it matters: deciding what to build, checking the numbers, and saying no to features that don’t earn their place."
+    ],
+    "sources": {
+      "freuReview": "FreuTransfer — review method",
+      "freuAdr": "FreuTransfer — 17 architecture decisions",
+      "freuProgress": "FreuTransfer — stage-by-stage log",
+      "urcPlan": "UrConnections — master plan",
+      "urcAudit": "UrConnections — code audit",
+      "hsGuide": "HarmonySmiles — backend build guide"
     }
   }
 }

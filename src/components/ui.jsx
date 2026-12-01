@@ -20,7 +20,7 @@ export function Card({ as: Tag = 'div', interactive = false, className = '', ...
 }
 
 export function TagList({ items, large = false, className = 'gap-2' }) {
-  const size = large ? 'py-[5px] text-[10px] text-soft' : 'py-1 text-[9px] text-muted';
+  const size = large ? 'py-1.5 text-[13px] text-soft' : 'py-1 text-[12px] text-soft';
   return (
     <ul className={`flex flex-wrap ${className}`}>
       {items.map((item) => (
@@ -45,6 +45,18 @@ export function ArrowIcon({ src, size = 14 }) {
       width={size}
       height={size}
     />
+  );
+}
+
+// "↗" after the label of a link that opens another site; it nudges toward its corner on hover.
+export function ExternalArrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-block transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+      ↗
+    </span>
   );
 }
 
@@ -96,7 +108,7 @@ export function PillLink({ variant = 'primary', size = 'md', className = '', ...
 export function IconButton({ label, ...props }) {
   return (
     <a
-      className="inline-flex size-8 items-center justify-center rounded-2xl border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:shadow-[0_6px_16px_-6px_rgb(220_38_38/0.6)] active:translate-y-0"
+      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:shadow-[0_6px_16px_-6px_rgb(220_38_38/0.6)] active:translate-y-0"
       target="_blank"
       rel="noreferrer"
       aria-label={label}
@@ -124,25 +136,47 @@ export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-muted">
         <BackLink to={backTo}>{backLabel}</BackLink>
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          <p className="text-right text-[10px]">{meta}</p>
+          <p className="text-right text-[12px] tracking-wide">{meta}</p>
           <LanguageSwitcher />
         </div>
       </div>
       <div className="flex flex-col gap-3">
         <h1 className={`font-serif font-medium leading-[1.04] ${titleSize}`}>{title}</h1>
-        <p className="text-[15px] leading-[22px] text-muted">{intro}</p>
+        <p className="text-[16px] leading-[1.6] text-muted">{intro}</p>
       </div>
     </header>
   );
 }
 
+// Name on the left; the ways to reach me on the right (recruiters often scroll down for these).
 export function PageFooter() {
   const { t } = useTranslation();
+  const links = [
+    { key: 'email', href: `mailto:${profile.email}` },
+    { key: 'linkedin', href: profile.links.linkedin, external: true },
+    { key: 'github', href: profile.links.github, external: true },
+    { key: 'cvShort', href: profile.cv, download: 'Abdelrahman-Elshafey-CV.pdf' },
+  ];
+
   return (
-    <footer className="flex flex-wrap justify-between gap-x-6 gap-y-2 text-[11px] text-muted">
+    <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-6 text-[13px] text-muted">
       <p>
         © {new Date().getFullYear()} {profile.name}
       </p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        {links.map((link) => (
+          <li key={link.key}>
+            <a
+              href={link.href}
+              download={link.download}
+              {...(link.external && { target: '_blank', rel: 'noreferrer' })}
+              className="group transition-colors hover:text-white"
+            >
+              <Underline>{t(`links.${link.key}`)}</Underline>
+            </a>
+          </li>
+        ))}
+      </ul>
     </footer>
   );
 }

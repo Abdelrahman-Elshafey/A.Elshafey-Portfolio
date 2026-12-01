@@ -1,15 +1,13 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import CaseStudyShowcase from '../components/CaseStudyShowcase.jsx';
-import { ArrowIcon, Card, PageFooter, PageHeader, PillLink, TagList, cardClasses } from '../components/ui.jsx';
+import { ArrowIcon, Card, ExternalArrow, PageFooter, PageHeader, PillLink, TagList, cardClasses } from '../components/ui.jsx';
 import { getProject, projects } from '../data/projects.js';
 import { useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
-const label = 'text-[10px] text-muted';
-const buttonArrow =
-  'inline-block transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5';
+const label = 'text-[12px] font-medium tracking-wide text-muted uppercase';
 
 function getNextCaseStudy(slug) {
   const studies = projects.filter((project) => project.caseStudy);
@@ -55,13 +53,25 @@ export default function CaseStudy() {
       >
         <div className="flex w-full flex-col gap-3 md:w-[182px] md:shrink-0">
           <p className={label}>{t('caseStudy.role')}</p>
-          <p className="text-[14px] font-medium">{text('caseStudy.role')}</p>
+          <p className="text-[15px] font-medium">{text('caseStudy.role')}</p>
         </div>
         <div aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-line md:block" />
         <div className="flex min-w-0 flex-1 basis-[260px] flex-col gap-2.5 md:basis-auto">
           <p className={label}>{t('caseStudy.stack')}</p>
           <TagList items={project.caseStudy.stack} large className="gap-1.5" />
         </div>
+      </Card>
+
+      <Card
+        as="section"
+        aria-labelledby="business-title"
+        className="flex flex-col gap-4 border-accent/40 bg-[radial-gradient(120%_140%_at_100%_0%,rgb(220_38_38/0.07),transparent_55%)] p-6 sm:p-8"
+      >
+        <h2 id="business-title" className="flex items-center gap-3 font-serif text-[24px] leading-[1.1] md:text-[28px]">
+          <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent" />
+          {t('caseStudy.businessTitle')}
+        </h2>
+        <p className="max-w-[80ch] text-[16px] leading-[1.7] text-soft">{text('caseStudy.business')}</p>
       </Card>
 
       <section className="flex flex-col gap-3" aria-labelledby="showcase-title">
@@ -76,7 +86,7 @@ export default function CaseStudy() {
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {project.live && (
               <PillLink className="min-w-[150px] justify-center" href={project.live} target="_blank" rel="noreferrer">
-                {t('caseStudy.liveApp')} <span className={buttonArrow}>↗</span>
+                {t('caseStudy.liveApp')} <ExternalArrow />
               </PillLink>
             )}
             {project.github && (
@@ -87,14 +97,14 @@ export default function CaseStudy() {
                 target="_blank"
                 rel="noreferrer"
               >
-                {t('caseStudy.repo')} <span className={buttonArrow}>↗</span>
+                {t('caseStudy.repo')} <ExternalArrow />
               </PillLink>
             )}
           </div>
         )}
       </section>
 
-      <Card as="section" aria-labelledby="overview-title" className="flex flex-col gap-4 p-5 sm:p-6">
+      <Card as="section" aria-labelledby="overview-title" className="flex flex-col gap-5 p-6 sm:p-8">
         <h2
           id="overview-title"
           className="flex items-center gap-3 font-serif text-[24px] leading-[1.1] md:text-[28px]"
@@ -102,11 +112,11 @@ export default function CaseStudy() {
           <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent" />
           {text('caseStudy.overviewTitle')}
         </h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:gap-10">
           {overview.map((column) => (
             <div key={column.heading} className="flex flex-col gap-2">
-              <h3 className="text-[12px] font-semibold">{column.heading}</h3>
-              <p className="text-[13px] leading-5 text-muted">{column.body}</p>
+              <h3 className="text-[16px] font-semibold">{column.heading}</h3>
+              <p className="text-[15px] leading-[1.7] text-muted">{column.body}</p>
             </div>
           ))}
         </div>

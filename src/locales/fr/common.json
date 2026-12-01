@@ -1,13 +1,14 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Développeur full-stack qui crée des applications web sécurisées et évolutives avec React, TypeScript, Node.js, PostgreSQL et Docker.",
+    "homeDescription": "Abdelrahman Elshafey — développeur full-stack avec le sens des affaires, en Suisse. Transforme des problèmes métier en logiciels en ligne avec TypeScript, React, Node.js et PostgreSQL, en s’appuyant sur l’IA pour livrer plus vite.",
     "caseStudyTitle": "{{name}} — Étude de cas"
   },
   "nav": {
     "main": "Navigation principale",
     "home": "Accueil",
     "projects": "Projets",
-    "about": "À propos",
+    "experience": "Expérience",
+    "about": "Compétences & profil",
     "contact": "Contact",
     "homeLink": "{{name}} — accueil",
     "openMenu": "Ouvrir le menu",
@@ -16,39 +17,59 @@
   "language": {
     "label": "Langue"
   },
+  "links": {
+    "cv": "Télécharger le CV",
+    "cvShort": "CV (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-mail"
+  },
   "home": {
-    "pitchTitle": "Je crée des applications web évolutives et centrées sur l’utilisateur.",
-    "resumeLink": "Voir le CV / GitHub >",
+    "facts": "Informations clés",
     "portraitAlt": "Portrait de {{name}}",
-    "aboutTitle": "À propos & compétences",
-    "expertiseTitle": "Expertise technique & stack",
+    "highlightsLabel": "En chiffres",
+    "experienceTitle": "Expérience",
+    "workTitle": "Parcours professionnel",
+    "educationTitle": "Formation & langues",
+    "present": "aujourd’hui",
+    "aboutTitle": "Compétences & profil",
+    "expertiseTitle": "Compétences",
     "aboutMe": "À propos de moi",
-    "ctaTitle": "Construisons ensemble quelque chose d’exceptionnel.",
-    "ctaText": "Disponible pour des postes full-stack et des projets web stimulants.",
-    "ctaButton": "Me contacter / Envoyer un e-mail",
+    "ctaTitle": "Vous cherchez un développeur qui comprend le métier ?",
+    "ctaText": "Je suis ouvert à des postes full-stack et product engineering en Suisse. Écrivez-moi par e-mail ou contactez-moi sur LinkedIn.",
+    "ctaButton": "M’écrire",
     "copy": "Copier",
-    "copied": "Copié ✓"
+    "copied": "Copié ✓",
+    "approachTitle": "Ma façon de travailler",
+    "approachLink": "Voir comment je travaille avec l’IA"
   },
   "projects": {
     "title": "Projets",
-    "intro": "Une archive complète d’applications web, de projets full-stack et de projets personnels concrets."
+    "intro": "Trois applications full-stack que j’ai développées et mises en production, dont une en équipe, ainsi que ce site. Deux tournent en ligne sur mon propre serveur."
   },
   "card": {
     "viewCaseStudy": "Voir l’étude de cas",
+    "teamProject": "Projet d’équipe",
     "codeOnGithub": "{{title}} : code sur GitHub",
     "liveApp": "{{title}} : application en ligne"
   },
   "caseStudy": {
     "back": "Retour aux projets",
     "keyDetails": "Informations clés",
-    "role": "RÔLE",
-    "stack": "STACK TECHNIQUE",
+    "role": "Rôle",
+    "stack": "Stack technique",
     "liveApp": "Application en ligne",
     "repo": "Dépôt GitHub",
-    "showcase": "Captures d’écran / Vitrine",
-    "next": "ÉTUDE DE CAS SUIVANTE"
+    "showcase": "Captures d’écran",
+    "next": "Étude de cas suivante",
+    "businessTitle": "Le côté business"
   },
-  "footer": {
-    "tagline": "Pensé avec soin. Construit avec précision."
+  "aiPage": {
+    "back": "Retour à « Ma façon de travailler »",
+    "meta": "FLUX DE TRAVAIL IA",
+    "stepsLabel": "La méthode",
+    "teamTitle": "Ce que cela apporte à une équipe",
+    "sourcesTitle": "À voir dans les dépôts",
+    "metaTitle": "Comment je travaille avec l’IA"
   }
 }

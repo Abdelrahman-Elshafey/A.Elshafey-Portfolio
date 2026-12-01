@@ -1,13 +1,14 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Full-Stack-Entwickler für sichere, skalierbare Webanwendungen mit React, TypeScript, Node.js, PostgreSQL und Docker.",
+    "homeDescription": "Abdelrahman Elshafey — Full-Stack-Entwickler mit Business-Verständnis in der Schweiz. Macht aus geschäftlichen Problemen Live-Software mit TypeScript, React, Node.js und PostgreSQL und nutzt KI für mehr Tempo.",
     "caseStudyTitle": "{{name}} — Fallstudie"
   },
   "nav": {
     "main": "Hauptnavigation",
     "home": "Start",
     "projects": "Projekte",
-    "about": "Über mich",
+    "experience": "Erfahrung",
+    "about": "Skills & Über mich",
     "contact": "Kontakt",
     "homeLink": "{{name}} — Startseite",
     "openMenu": "Menü öffnen",
@@ -16,39 +17,59 @@
   "language": {
     "label": "Sprache"
   },
+  "links": {
+    "cv": "Lebenslauf herunterladen",
+    "cvShort": "Lebenslauf (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-Mail"
+  },
   "home": {
-    "pitchTitle": "Ich entwickle skalierbare und nutzerzentrierte Webanwendungen.",
-    "resumeLink": "Lebenslauf / GitHub ansehen >",
+    "facts": "Eckdaten",
     "portraitAlt": "Porträt von {{name}}",
-    "aboutTitle": "Über mich & Skills",
-    "expertiseTitle": "Technische Expertise & Stack",
+    "highlightsLabel": "In Zahlen",
+    "experienceTitle": "Erfahrung",
+    "workTitle": "Berufserfahrung",
+    "educationTitle": "Ausbildung & Sprachen",
+    "present": "heute",
+    "aboutTitle": "Skills & Über mich",
+    "expertiseTitle": "Skills",
     "aboutMe": "Über mich",
-    "ctaTitle": "Lassen Sie uns gemeinsam etwas Aussergewöhnliches bauen.",
-    "ctaText": "Offen für Full-Stack-Stellen und spannende Webprojekte.",
-    "ctaButton": "Kontakt aufnehmen / E-Mail senden",
+    "ctaTitle": "Sie suchen einen Entwickler, der das Geschäft versteht?",
+    "ctaText": "Ich bin offen für Stellen in Full-Stack- und Product-Engineering in der Schweiz. Schreiben Sie mir eine E-Mail oder vernetzen Sie sich mit mir auf LinkedIn.",
+    "ctaButton": "E-Mail schreiben",
     "copy": "Kopieren",
-    "copied": "Kopiert ✓"
+    "copied": "Kopiert ✓",
+    "approachTitle": "So arbeite ich",
+    "approachLink": "So arbeite ich mit KI"
   },
   "projects": {
     "title": "Projekte",
-    "intro": "Ein umfassendes Archiv mit Webanwendungen, Full-Stack-Projekten und praktischen Nebenprojekten."
+    "intro": "Drei Full-Stack-Apps, die ich entwickelt und veröffentlicht habe, eine davon im Team, dazu diese Website. Zwei laufen live auf meinem eigenen Server."
   },
   "card": {
     "viewCaseStudy": "Fallstudie ansehen",
+    "teamProject": "Teamprojekt",
     "codeOnGithub": "{{title}}: Code auf GitHub",
     "liveApp": "{{title}}: Live-App"
   },
   "caseStudy": {
     "back": "Zurück zu den Projekten",
     "keyDetails": "Eckdaten",
-    "role": "ROLLE",
-    "stack": "TECH-STACK",
+    "role": "Rolle",
+    "stack": "Tech-Stack",
     "liveApp": "Live-App",
     "repo": "GitHub-Repo",
-    "showcase": "Screenshots / Showcase",
-    "next": "NÄCHSTE FALLSTUDIE"
+    "showcase": "Screenshots",
+    "next": "Nächste Fallstudie",
+    "businessTitle": "Die geschäftliche Seite"
   },
-  "footer": {
-    "tagline": "Durchdacht gestaltet. Präzise umgesetzt."
+  "aiPage": {
+    "back": "Zurück zu «So arbeite ich»",
+    "meta": "KI-WORKFLOW",
+    "stepsLabel": "Der Ablauf",
+    "teamTitle": "Was das für ein Team bedeutet",
+    "sourcesTitle": "In den Repositories nachsehen",
+    "metaTitle": "So arbeite ich mit KI"
   }
 }

@@ -1,29 +1,106 @@
 {
   "profile": {
     "role": "Sviluppatore full-stack",
-    "tagline": "SVILUPPO & INGEGNERIA DEL SOFTWARE",
-    "pitch": "Esperto nello sviluppo di API REST sicure con Express e PostgreSQL, nella gestione dello stato lato server con TanStack Query e nel rilascio di applicazioni full-stack con Docker e CI/CD automatizzata.",
-    "about": "Sviluppatore full-stack appassionato nel collegare un’architettura front-end pulita a una logica back-end solida. Ho portato la mia app UrConnections da un prototipo React + Supabase a un monorepo TypeScript con una propria API Express, un database PostgreSQL, autenticazione e configurazione Docker, e l’ho pubblicata sul mio VPS con CI/CD. Mi concentro su codice manutenibile e testato, interfacce responsive e applicazioni web centrate sull’utente."
+    "subtitle": "Sviluppatore full-stack con mentalità business",
+    "availability": "Aperto a ruoli full-stack e di product engineering in Svizzera",
+    "location": "Wohlen AG, Svizzera",
+    "permit": "Permesso di dimora B",
+    "languages": "Inglese B2 · Tedesco A2 (in apprendimento) · Arabo madrelingua",
+    "pitch": "Trasformo problemi aziendali in software che funziona. Anni di contabilità, paghe, vendite e attività in proprio mi hanno insegnato perché esiste ogni funzionalità. Oggi costruisco queste funzionalità dall’inizio alla fine con TypeScript, React, Node.js e PostgreSQL, usando l’IA per andare veloce e i test per non sbagliare.",
+    "about": [
+      "Sono arrivato al software dal mondo aziendale. Dopo un Bachelor of Commerce in contabilità ho gestito paghe e costi per un’azienda di circa 20 persone, ho portato un negozio Amazon tra i più venduti della sua categoria e gestisco tuttora la mia attività di personal training con oltre 40 clienti. So come ragionano finanza, vendite e operations, per cosa pagano davvero i clienti e come spiegare scelte tecniche in termini di business.",
+      "Ora che l’IA può scrivere gran parte del codice, il valore sta nel sapere cosa costruire e nel verificare che sia giusto. È lì che lavoro meglio: traduco un’esigenza aziendale in requisiti chiari, la realizzo dall’inizio alla fine in TypeScript, React, Node.js e PostgreSQL e uso agenti di coding IA per andare veloce, mentre test, tipi e revisioni attente mantengono il risultato corretto, sicuro e facile da modificare."
+    ]
+  },
+  "approach": {
+    "business": {
+      "title": "Prima il business",
+      "body": "Parto dal problema, dai numeri e dalle persone che useranno il prodotto. Anni di contabilità, paghe, vendite e attività in proprio mi hanno insegnato a chiedermi perché serve una funzionalità prima di costruirla."
+    },
+    "ownership": {
+      "title": "Responsabilità dall’inizio alla fine",
+      "body": "Database, API, interfaccia, server e backup: costruisco e gestisco tutto io, così nulla si perde nei passaggi di consegna."
+    },
+    "ai": {
+      "title": "Assistito dall’IA, verificato da me",
+      "body": "Lavoro ogni giorno con agenti di coding IA e più modelli per rilasciare più in fretta. Controllo ogni modifica, e tipi, test (circa 490 solo su FreuTransfer) e decisioni di architettura scritte garantiscono che ciò che va online sia corretto e sicuro."
+    }
   },
   "highlights": {
-    "core": "Stack principale",
-    "fullstack": "API REST & PostgreSQL",
-    "typescript": "Tipizzazione rigorosa, dal front al back",
-    "docker": "CI/CD & deploy su VPS"
+    "shipped": "App full-stack pubblicate, due online sul mio server",
+    "tests": "Test automatici su FreuTransfer, anche con un vero Postgres in container",
+    "business": "Anni in contabilità, paghe, vendite e lavoro con i clienti",
+    "ventures": "Attività che ho gestito in proprio: un negozio Amazon e un’attività di personal training"
   },
+  "experience": {
+    "developer": {
+      "role": "Sviluppatore software indipendente",
+      "org": "Indipendente",
+      "detail": "Progettazione, sviluppo e gestione di FreuTransfer e UrConnections dall’inizio alla fine; back-end, database, deploy e prima versione della dashboard per il progetto di team HarmonySmiles."
+    },
+    "seller": {
+      "role": "Venditore online (Amazon)",
+      "org": "Indipendente",
+      "detail": "Approvvigionamento, schede prodotto e logistica; top seller nella mia categoria. Mi ha insegnato a pensare come un cliente e a tenere d’occhio i margini."
+    },
+    "trainer": {
+      "role": "Personal trainer",
+      "org": "Indipendente",
+      "detail": "Oltre 40 clienti; vendite e prezzi gestiti in autonomia. Mi ha insegnato ad ascoltare ciò di cui le persone hanno davvero bisogno e a fidelizzarle."
+    },
+    "accounting": {
+      "role": "Amministrazione & contabilità",
+      "org": "The Brothers Company",
+      "detail": "Paghe e controllo dei costi per circa 20 dipendenti. Mi ha insegnato perché i numeri devono essere esatti e come lavorano i reparti finanziari."
+    }
+  },
+  "education": {
+    "bachelor": {
+      "degree": "Bachelor of Commerce, contabilità",
+      "school": "Università del Cairo (insegnamento in inglese)"
+    }
+  },
+  "spokenLanguages": [
+    {
+      "name": "Arabo",
+      "level": "Madrelingua"
+    },
+    {
+      "name": "Inglese",
+      "level": "B2"
+    },
+    {
+      "name": "Tedesco",
+      "level": "A2 · in apprendimento"
+    },
+    {
+      "name": "Spagnolo",
+      "level": "A1"
+    }
+  ],
   "skillGroups": {
+    "business": "IA & business",
     "frontend": "Front-end",
     "backend": "Back-end & database",
     "devops": "DevOps & deploy",
     "tools": "Strumenti & concetti"
   },
+  "businessSkills": {
+    "aiAgents": "Agenti di coding IA",
+    "multiModel": "Lavoro con più modelli di IA",
+    "requirements": "Analisi dei requisiti",
+    "accounting": "Contabilità",
+    "payroll": "Paghe",
+    "sales": "Vendite",
+    "ecommerce": "E-commerce"
+  },
   "projects": {
     "urconnection": {
-      "title": "UrConnections — App full-stack",
+      "title": "UrConnections — Piattaforma per community",
       "category": "FULL-STACK / APP SOCIAL",
       "summary": "Gruppi di studio e di interesse per tema, luogo e piattaforma. Un monorepo TypeScript con una propria API Express, PostgreSQL, autenticazione e Docker, in self-hosting su un VPS.",
       "caseStudy": {
-        "title": "UrConnections — App social full-stack",
+        "title": "UrConnections — Piattaforma full-stack per community",
         "intro": "Permette di trovare gruppi di studio e di interesse per tema, paese, città e piattaforma (WhatsApp, Discord, Telegram…), di crearne di propri e di gestire il proprio profilo. Ricostruita da un prototipo Supabase in uno stack TypeScript interamente in self-hosting.",
         "role": "Sviluppatore full-stack",
         "overviewTitle": "Panoramica del progetto & sfida",
@@ -34,10 +111,11 @@
           },
           {
             "heading": "Sicurezza e gestione in prima persona",
-            "body": "La sicurezza risiede nell’API: hashing delle password con argon2id, token di sessione hashati in cookie httpOnly, controlli CSRF, limiti di richieste, OAuth di Google con PKCE e verifica della proprietà in ogni query SQL, il tutto coperto da test con Vitest e Supertest. L’app gira in Docker su un VPS Linux protetto, dietro Caddy, con HTTPS automatico e una Content Security Policy rigorosa. GitHub Actions esegue lint, controllo dei tipi, test e build a ogni push, poi distribuisce ogni release sul server. I backup notturni del database e le foto profilo vengono copiati fuori sede su Cloudflare R2, e il ripristino di entrambi è stato verificato."
+            "body": "La sicurezza risiede nell’API: hashing delle password con argon2id, token di sessione hashati in cookie httpOnly, controlli CSRF, limiti di richieste, OAuth di Google con PKCE e verifica della proprietà in ogni query SQL, il tutto coperto da test con Vitest e Supertest. L’app gira in Docker su un VPS Linux protetto, dietro Caddy, con HTTPS automatico e una Content Security Policy rigorosa. GitHub Actions esegue lint, controllo dei tipi, test e build a ogni push, poi distribuisce ogni release sul server. I backup giornalieri del database e le foto profilo vengono copiati fuori sede su Cloudflare R2, e un ripristino da questa copia è stato verificato in una prova."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
+        "business": "I gruppi di studio e di hobby sono sparsi tra WhatsApp, Discord e Telegram, senza un modo per cercarli per tema o città. Ho trattato UrConnections come un prodotto, non come una demo: le regole di business (solo chi crea un gruppo può modificarlo, controlli dei link per piattaforma) stanno nell’API, e pagine più veloci (Lighthouse mobile da circa 80 a 96) trattengono i visitatori finché non trovano un gruppo."
       }
     },
     "harmonysmiles": {
@@ -59,7 +137,8 @@
             "body": "Il personale accede con password hashate tramite bcrypt e token JWT. Ogni rotta di amministrazione è protetta per impostazione predefinita, e un nome utente errato viene respinto con la stessa rapidità di una password errata, così gli account non possono essere individuati dai tempi di risposta. Dalla dashboard il personale conferma o annulla gli appuntamenti, li segna come completati o come mancata presentazione una volta trascorso l’orario, filtra per stato o periodo e apre il profilo di ogni paziente con le visite future e passate. Numeri di cartella ed età vengono calcolati automaticamente. Ho inoltre pubblicato l’API, il database PostgreSQL e il sito su Render."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
+        "business": "Per uno studio, una doppia prenotazione significa un paziente scontento e tempo perso. Ho tradotto le regole dello studio (appuntamenti di 30 minuti, ora di Zurigo, chiuso nel fine settimana, prenotazioni fino a un mese prima) nell’API, ho reso impossibili le doppie prenotazioni nel database e ho dato allo staff una dashboard per confermare, annullare e segnare le visite come completate o mancate."
       }
     },
     "freutransfer": {
@@ -81,7 +160,8 @@
             "body": "L’API Express 5 valida con schemi Zod, da cui derivano anche i tipi TypeScript usati dalla pagina e una descrizione OpenAPI 3.1. PostgreSQL con Prisma mantiene uno storico solo in aggiunta: i trigger del database bloccano modifiche e cancellazioni, quindi una correzione è sempre una nuova riga. Circa 490 test Vitest vengono eseguiti, anche su veri container Postgres e nginx tramite Testcontainers. La pagina in React 19 e Tailwind v4 disegna i grafici in SVG semplice, senza cookie, senza analytics e con una Content Security Policy rigorosa. Gira con Docker Compose su un VPS raggiungibile solo tramite un tunnel Cloudflare, con container irrobustiti senza root, deploy approvati da GitHub Actions, backup giornalieri copiati su Cloudflare R2 e un controllo esterno quotidiano che invia un’e-mail in caso di problemi. Ogni decisione importante è registrata in un Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
+        "business": "Quasi tutti confrontano le commissioni di trasferimento, ma il costo vero si nasconde nel margine sul tasso di cambio. La mia formazione in contabilità ha definito la regola centrale: misurare ogni fornitore sullo stesso tasso equo, mantenere ogni importo esatto e arrotondare una sola volta, alla fine. Così il cliente vede, in franchi e in euro, quale fornitore gli lascia davvero più soldi, con fonte e data per ogni prezzo perché i numeri siano affidabili."
       }
     },
     "personal-portfolio": {
@@ -103,7 +183,8 @@
             "body": "Su smartphone la barra laterale fissa diventa una barra superiore con menu a schermo intero, e ogni pagina è stata verificata dagli smartphone più piccoli ai monitor più ampi. Le immagini vengono ridimensionate e servite in WebP, riducendone il peso da circa 1,5 MB a 130 KB, e i file di build memorizzati a lungo nella cache rendono istantanee le visite successive. Il sito rispetta il focus da tastiera e l’impostazione di riduzione del movimento, è servito con una Content Security Policy rigorosa e con header di sicurezza, e offre titoli per ogni pagina e anteprime dei link per la condivisione. Disponibile in italiano, tedesco, francese e inglese, è pubblicato su Vercel con il mio dominio, con DNS su Cloudflare."
           }
         ],
-        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI"
+        "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
+        "business": "I recruiter dedicano pochi secondi a un portfolio, perciò questo sito mostra subito ciò che controllano: nome, località, permesso, CV e prove di lavoro. È disponibile in inglese e in tre lingue nazionali svizzere, perché è il mercato in cui mi candido."
       }
     }
   },
@@ -128,6 +209,57 @@
     "portfolio": {
       "desktopAlt": "Home del portfolio su desktop",
       "mobileAlt": "Home del portfolio su smartphone"
+    }
+  },
+  "aiWorkflow": {
+    "title": "Come lavoro con l’IA",
+    "intro": "Uso ogni giorno agenti di coding IA e li tratto come un collega veloce e instancabile: si occupano di gran parte della scrittura e della ricerca, mentre io resto responsabile delle decisioni e del risultato. Questo è il processo reale, preso dai repository dei miei progetti, non un elenco di buone intenzioni.",
+    "steps": [
+      {
+        "title": "Prima il piano, poi il codice",
+        "body": "Ogni progetto parte da un piano scritto: FreuTransfer ha un piano di progetto, una ricerca di mercato e una roadmap a tappe; UrConnections un piano generale tappa per tappa per lasciare Supabase. L’agente costruisce un passo alla volta. Prima di ogni passo spiega il piano e il perché; dopo mi accompagna nel codice finché non so spiegarlo da solo."
+      },
+      {
+        "title": "Regole chiare per l’agente",
+        "body": "Ogni repository ha un file di regole che l’agente legge per primo: l’ambito, il flusso Git e una definizione di «fatto». In FreuTransfer conta 16 punti, scritti dopo una code review che aveva trovato 5 bug e 5 parti di codice inutile, perché gli stessi errori non tornino."
+      },
+      {
+        "title": "I test sono il contratto",
+        "body": "I test nascono insieme al codice. Dopo ogni modifica un solo comando esegue il linter, una ricerca di codice inutilizzato, il controllo dei tipi e circa 490 test, anche con un vero Postgres e un vero nginx in container. La CI ripete gli stessi controlli a ogni push e pull request."
+      },
+      {
+        "title": "Niente va online senza di me",
+        "body": "Approvo ogni commit e ogni push. Ogni passo vive su un proprio branch ed entra nel codice comune solo tramite una pull request con CI verde, e i deploy in produzione aspettano la mia approvazione."
+      },
+      {
+        "title": "Le decisioni sono scritte",
+        "body": "Ogni scelta importante è registrata come Architecture Decision Record: 17 finora in FreuTransfer, dall’hosting e dalle fonti dei dati al modello delle commissioni e ai deploy. Chi arriva dopo vede non solo cosa è stato costruito, ma anche perché."
+      },
+      {
+        "title": "L’IA cerca, io verifico",
+        "body": "L’agente ricerca commissioni e tassi di cambio dei fornitori; io controllo ogni numero alla fonte prima che venga caricato, e ogni prezzo porta il suo link e la data della verifica. L’IA velocizza la ricerca, ma la responsabilità dei fatti resta mia."
+      },
+      {
+        "title": "Revisioni complete regolari",
+        "body": "Faccio revisioni complete del codice e della documentazione con un metodo scritto. I risultati restano separati: corretto (ognuno con un test che prima falliva), decisioni per me, e verificato e a posto. In UrConnections un audit del codice segue ogni problema con un ID, una gravità e uno stato in due passaggi."
+      },
+      {
+        "title": "Attenzione alle dipendenze",
+        "body": "Prima di aggiungere o aggiornare un pacchetto si verifica l’ultima versione stabile, e un blocco di 7 giorni rifiuta ogni rilascio più recente. Un pacchetto compromesso non entra solo perché un agente l’ha suggerito."
+      }
+    ],
+    "team": [
+      "Velocità senza perdere il controllo: l’IA si occupa di gran parte della scrittura, e ogni modifica viene comunque testata, rivista e approvata da una persona.",
+      "Lavoro facile da riprendere: piani, decisioni e revisioni stanno nel repository, non nella testa di qualcuno.",
+      "Giudizio di business dove conta: decidere cosa costruire, controllare i numeri e dire di no alle funzionalità che non si guadagnano il loro posto."
+    ],
+    "sources": {
+      "freuReview": "FreuTransfer — metodo di revisione",
+      "freuAdr": "FreuTransfer — 17 decisioni di architettura",
+      "freuProgress": "FreuTransfer — registro tappa per tappa",
+      "urcPlan": "UrConnections — piano generale",
+      "urcAudit": "UrConnections — audit del codice",
+      "hsGuide": "HarmonySmiles — guida alla costruzione del back-end"
     }
   }
 }

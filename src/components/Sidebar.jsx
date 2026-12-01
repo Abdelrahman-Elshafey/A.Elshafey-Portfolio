@@ -1,27 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import Logo from './Logo.jsx';
 import { MutedIcon, Underline } from './ui.jsx';
 import { profile } from '../data/profile.js';
 import { useLocale } from '../lib/locale.js';
 import { useActiveSection } from '../lib/useActiveSection.js';
-import logo from '../assets/images/logo.webp';
 import houseIcon from '../assets/icons/house.svg';
 import houseActiveIcon from '../assets/icons/house-active.svg';
 import layersIcon from '../assets/icons/layers.svg';
 import layersActiveIcon from '../assets/icons/layers-active.svg';
+import briefcaseIcon from '../assets/icons/briefcase.svg';
 import userIcon from '../assets/icons/user-round.svg';
 import mailNavIcon from '../assets/icons/mail-nav.svg';
 import activeDot from '../assets/icons/active-dot.svg';
 import linkedinIcon from '../assets/icons/linkedin.svg';
 import githubIcon from '../assets/icons/github-social.svg';
+import cvIcon from '../assets/icons/file-text.svg';
 
 const MOBILE_QUERY = '(max-width: 960px)';
 
 // Everything is one page: the links scroll to its sections. The highlighted item follows
 // the section in view; on a case-study page ("/projects/<slug>") it's Projects.
 // isActive receives the path without its language prefix and the section in view.
-const SECTION_IDS = ['projects', 'about', 'contact'];
+const SECTION_IDS = ['projects', 'experience', 'about', 'contact'];
 const navItems = [
   {
     key: 'home',
@@ -37,13 +39,20 @@ const navItems = [
     activeIcon: layersActiveIcon,
     isActive: (path, section) => section === 'projects' || path.startsWith('/projects/'),
   },
+  {
+    key: 'experience',
+    to: '/#experience',
+    icon: briefcaseIcon,
+    isActive: (_, section) => section === 'experience',
+  },
   { key: 'about', to: '/#about', icon: userIcon, isActive: (_, section) => section === 'about' },
   { key: 'contact', to: '/#contact', icon: mailNavIcon, isActive: (_, section) => section === 'contact' },
 ];
 
 const socialLinks = [
-  { label: 'LinkedIn', href: profile.links.linkedin, icon: linkedinIcon },
-  { label: profile.links.githubLabel, href: profile.links.github, icon: githubIcon },
+  { key: 'linkedin', href: profile.links.linkedin, icon: linkedinIcon, external: true },
+  { key: 'github', href: profile.links.github, icon: githubIcon, external: true },
+  { key: 'cv', href: profile.cv, icon: cvIcon, download: 'Abdelrahman-Elshafey-CV.pdf' },
 ];
 
 const navItemBase =
@@ -92,11 +101,14 @@ export default function Sidebar() {
         <Link
           to={to('/')}
           aria-label={t('nav.homeLink', { name: profile.name })}
-          className="block w-12 shrink-0 self-center rounded-lg transition-[scale,filter] duration-300 ease-out-soft hover:scale-[1.03] hover:drop-shadow-[0_8px_24px_rgb(220_38_38/0.35)] lg:w-full short:w-[150px] shorter:w-[110px]"
+          className="block w-12 shrink-0 self-center rounded-lg transition-[scale,filter] duration-300 ease-out-soft hover:scale-[1.03] hover:drop-shadow-[0_8px_24px_rgb(220_38_38/0.35)] lg:w-[84px] short:w-[68px] shorter:w-[52px]"
         >
-          <img className="aspect-square h-auto w-full object-cover" src={logo} alt={profile.name} width="216" height="216" />
+          <Logo className="block aspect-square h-auto w-full" />
         </Link>
-        <p className="flex-1 text-[11px] text-muted lg:flex-none lg:text-center">{t('content:profile.role')}</p>
+        <p className="flex flex-1 flex-col gap-0.5 lg:mt-4 lg:flex-none lg:text-center shorter:mt-2">
+          <span className="text-[14px] font-medium text-white lg:text-[15px]">{profile.name}</span>
+          <span className="text-[12px] text-muted">{t('content:profile.role')}</span>
+        </p>
         <button
           type="button"
           aria-expanded={menuOpen}
@@ -161,15 +173,15 @@ export default function Sidebar() {
           <hr className="h-px w-full border-0 bg-line shorter:hidden" />
           <ul className="flex flex-col gap-3">
             {socialLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.key}>
                 <a
                   href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-2 text-[13px] text-muted transition-[color,translate] duration-200 hover:translate-x-[3px] hover:text-white lg:text-[11px]"
+                  download={link.download}
+                  {...(link.external && { target: '_blank', rel: 'noreferrer' })}
+                  className="group inline-flex items-center gap-2 text-[13px] text-muted transition-[color,translate] duration-200 hover:translate-x-[3px] hover:text-white"
                 >
                   <MutedIcon src={link.icon} size="19" />
-                  <Underline>{link.label}</Underline>
+                  <Underline>{t(`links.${link.key}`)}</Underline>
                 </a>
               </li>
             ))}

@@ -1,13 +1,14 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Full-Stack Developer building secure, scalable web applications with React, TypeScript, Node.js, PostgreSQL and Docker.",
+    "homeDescription": "Abdelrahman Elshafey — business-minded Full-Stack Developer in Switzerland. Turns business problems into live software with TypeScript, React, Node.js and PostgreSQL, using AI to ship faster.",
     "caseStudyTitle": "{{name}} — Case Study"
   },
   "nav": {
     "main": "Main",
     "home": "Home",
     "projects": "Projects",
-    "about": "About",
+    "experience": "Experience",
+    "about": "Skills & About",
     "contact": "Contact",
     "homeLink": "{{name}} — home",
     "openMenu": "Open menu",
@@ -16,39 +17,59 @@
   "language": {
     "label": "Language"
   },
+  "links": {
+    "cv": "Download CV",
+    "cvShort": "CV (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "Email"
+  },
   "home": {
-    "pitchTitle": "Building scalable & user-centric web applications.",
-    "resumeLink": "View Resume / GitHub >",
+    "facts": "Key facts",
     "portraitAlt": "Portrait of {{name}}",
-    "aboutTitle": "About & Skills",
-    "expertiseTitle": "Technical Expertise & Stack",
-    "aboutMe": "About Me",
-    "ctaTitle": "Let's build something exceptional together.",
-    "ctaText": "Available for full-stack roles and exciting web projects.",
-    "ctaButton": "Get in touch / Email Me",
+    "highlightsLabel": "In numbers",
+    "experienceTitle": "Experience",
+    "workTitle": "Work history",
+    "educationTitle": "Education & languages",
+    "present": "present",
+    "aboutTitle": "Skills & About",
+    "expertiseTitle": "Skills",
+    "aboutMe": "About me",
+    "ctaTitle": "Need a developer who understands the business?",
+    "ctaText": "I’m open to full-stack and product engineering roles in Switzerland. Email me, or connect with me on LinkedIn.",
+    "ctaButton": "Email me",
     "copy": "Copy",
-    "copied": "Copied ✓"
+    "copied": "Copied ✓",
+    "approachTitle": "How I work",
+    "approachLink": "See how I build with AI"
   },
   "projects": {
     "title": "Projects",
-    "intro": "A comprehensive archive of web applications, full-stack builds, and practical side projects."
+    "intro": "Three full-stack apps I built and shipped, one of them in a team, plus this website. Two run live on my own server."
   },
   "card": {
     "viewCaseStudy": "View case study",
+    "teamProject": "Team project",
     "codeOnGithub": "{{title}}: code on GitHub",
     "liveApp": "{{title}}: live app"
   },
   "caseStudy": {
     "back": "Back to Projects",
     "keyDetails": "Key details",
-    "role": "ROLE",
-    "stack": "TECH STACK",
+    "role": "Role",
+    "stack": "Tech stack",
     "liveApp": "Live App",
     "repo": "GitHub Repo",
-    "showcase": "Screenshots / Showcase",
-    "next": "NEXT CASE STUDY"
+    "showcase": "Screenshots",
+    "next": "Next case study",
+    "businessTitle": "The business side"
   },
-  "footer": {
-    "tagline": "Thoughtfully designed. Precisely built."
+  "aiPage": {
+    "back": "Back to How I work",
+    "meta": "AI WORKFLOW",
+    "stepsLabel": "The process",
+    "teamTitle": "What this means for a team",
+    "sourcesTitle": "See it in the repositories",
+    "metaTitle": "How I build with AI"
   }
 }
