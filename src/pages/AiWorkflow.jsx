@@ -3,6 +3,7 @@ import { Card, ExternalArrow, PageFooter, PageHeader } from '../components/ui.js
 import { aiWorkflowSources } from '../data/aiWorkflow.js';
 import { useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
+import { Reveal, RevealGroup, RevealItem } from '../lib/motion.jsx';
 
 const sectionTitle = 'flex items-center gap-3 font-serif text-[24px] leading-[1.1] md:text-[28px]';
 
@@ -36,20 +37,22 @@ export default function AiWorkflow() {
       />
 
       <section aria-label={t('aiPage.stepsLabel')}>
-        <ol className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-2">
+        <RevealGroup as="ol" stagger={0.07} className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-2">
           {steps.map((step, index) => (
-            <Card as="li" key={step.title} className="flex flex-col gap-3 p-6 sm:p-7">
-              <p aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em]">{step.title}</h3>
-              <p className="text-[15px] leading-[1.7] text-muted">{step.body}</p>
-            </Card>
+            <RevealItem as="li" key={step.title} className="flex">
+              <Card className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
+                <p aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em]">{step.title}</h3>
+                <p className="text-[15px] leading-[1.7] text-muted">{step.body}</p>
+              </Card>
+            </RevealItem>
           ))}
-        </ol>
+        </RevealGroup>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-[1.3fr_1fr]">
+      <Reveal className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-[1.3fr_1fr]">
         <Card
           as="section"
           aria-labelledby="team-title"
@@ -84,7 +87,7 @@ export default function AiWorkflow() {
             ))}
           </ul>
         </Card>
-      </div>
+      </Reveal>
 
       <PageFooter />
     </div>

@@ -16,4 +16,17 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: { proxy: freutransferProxy },
   preview: { proxy: freutransferProxy },
+  // The libraries go in their own files: browsers keep them cached when only the site changes.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\/](react|react-dom|react-router|scheduler)[\/]/ },
+            { name: 'i18n', test: /node_modules[\/](i18next|react-i18next|i18next-resources-to-backend)[\/]/ },
+          ],
+        },
+      },
+    },
+  },
 });

@@ -7,6 +7,7 @@ import { ArrowIcon, ExternalArrow, PageFooter, PageHeader, PillLink, TagList, ca
 import { getProject, projects } from '../data/projects.js';
 import { useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
+import { Reveal } from '../lib/motion.jsx';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
 const label = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
@@ -21,12 +22,12 @@ function getNextCaseStudy(slug) {
 
 function Section({ id, title, children }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-5">
+    <Reveal as="section" aria-labelledby={id} className="flex flex-col gap-5">
       <h2 id={id} className={sectionTitle}>
         {title}
       </h2>
       {children}
-    </section>
+    </Reveal>
   );
 }
 
@@ -108,7 +109,7 @@ export default function CaseStudy() {
         </div>
       </Section>
 
-      <section className="flex flex-col gap-4" aria-labelledby="showcase-title">
+      <Reveal as="section" className="flex flex-col gap-4" aria-labelledby="showcase-title">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
           <h2 id="showcase-title" className={sectionTitle}>
             {t('caseStudy.showcase')}
@@ -136,7 +137,7 @@ export default function CaseStudy() {
             )}
           </div>
         )}
-      </section>
+      </Reveal>
 
       <Section id="results-title" title={t('caseStudy.resultsTitle')}>
         <ul className="flex flex-col gap-4">

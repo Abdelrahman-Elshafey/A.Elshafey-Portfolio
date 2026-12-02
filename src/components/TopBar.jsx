@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, m, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import Logo from './Logo.jsx';
@@ -50,6 +51,68 @@ function useHeroCvVisible(path) {
   return visible;
 }
 
+// The sections in the bar: a soft pill follows the cursor between the links, and the active
+// section's underline glides to its new link instead of jumping.
+function DesktopNav({ path, section }) {
+  const { t } = useTranslation();
+  const { to } = useLocale();
+  const [hovered, setHovered] = useState(null);
+
+  return (
+    <nav aria-label={t('nav.main')} className="hidden lg:block">
+      <ul className="flex items-center gap-1" onPointerLeave={() => setHovered(null)}>
+        {navItems.map((item) => {
+          const active = item.isActive(path, section);
+          return (
+            <li key={item.key} onPointerEnter={() => setHovered(item.key)}>
+              <Link
+                to={to(item.to)}
+                aria-current={active ? 'true' : undefined}
+                className={`relative isolate block rounded-full px-3.5 py-2 text-[14px] transition-colors duration-200 ${
+                  active ? 'font-medium text-fg' : 'text-muted hover:text-fg'
+                }`}
+              >
+                <AnimatePresence>
+                  {hovered === item.key && (
+                    <m.span
+                      layoutId="nav-hover"
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-full bg-fg/[0.06]"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                </AnimatePresence>
+                {t(`nav.${item.key}`)}
+                {active && (
+                  <m.span
+                    layoutId="nav-active"
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 -bottom-[3px] h-0.5 rounded-full bg-accent"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+// How far down the page the visitor is: a thin crimson line along the bottom of the bar.
+// The bar's own border only shows once the page has moved under it.
+function useScrolled() {
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  const [scrolled, setScrolled] = useState(false);
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8));
+  return { progress, scrolled };
+}
+
 const socialLinks = [
   { key: 'linkedin', href: profile.links.linkedin },
   { key: 'github', href: profile.links.github },
@@ -65,6 +128,7 @@ export default function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const section = useActiveSection(SECTION_IDS, path === '/');
   const heroCvVisible = useHeroCvVisible(path);
+  const { progress, scrolled } = useScrolled();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -94,8 +158,15 @@ export default function TopBar() {
   return (
     <header
       data-open={menuOpen}
-      className="group/bar fixed inset-x-0 top-0 z-20 border-b border-line bg-page/85 backdrop-blur-[14px] data-[open=true]:bottom-0 data-[open=true]:bg-page"
+      className={`group/bar fixed inset-x-0 top-0 z-20 border-b bg-page/80 backdrop-blur-[14px] transition-colors duration-300 data-[open=true]:bottom-0 data-[open=true]:border-line data-[open=true]:bg-page ${
+        scrolled ? 'border-line' : 'border-transparent'
+      }`}
     >
+      <m.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 -bottom-px h-px origin-left bg-accent group-data-[open=true]/bar:hidden"
+      />
       <div className={`${pageContainer} flex h-16 items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]`}>
         <Link
           to={to('/')}
@@ -109,29 +180,7 @@ export default function TopBar() {
           </span>
         </Link>
 
-        <nav aria-label={t('nav.main')} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const active = item.isActive(path, section);
-              return (
-                <li key={item.key}>
-                  <Link
-                    to={to(item.to)}
-                    aria-current={active ? 'true' : undefined}
-                    className={`relative rounded-full px-3.5 py-2 text-[14px] transition-colors duration-200 ${
-                      active ? 'font-medium text-fg' : 'text-muted hover:text-fg'
-                    }`}
-                  >
-                    {t(`nav.${item.key}`)}
-                    {active && (
-                      <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-[3px] h-0.5 rounded-full bg-accent" />
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <DesktopNav path={path} section={section} />
 
         <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end lg:ml-0">
           <a

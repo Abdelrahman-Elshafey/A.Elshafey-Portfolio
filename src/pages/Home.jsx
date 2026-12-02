@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { m } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
@@ -8,6 +9,7 @@ import { approach, businessSkills, coreStack, education, experience, highlights,
 import { projects } from '../data/projects.js';
 import { localizePath, useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
+import { CountUp, EASE_OUT, Magnetic, Reveal, RevealGroup, RevealItem, WordsRise } from '../lib/motion.jsx';
 import portrait from '../assets/images/portrait.webp';
 import activeDot from '../assets/icons/active-dot.svg';
 import downloadIcon from '../assets/icons/download.svg';
@@ -117,7 +119,12 @@ function Portrait({ alt }) {
   const { t } = useTranslation();
   const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
   return (
-    <div className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]">
+    <m.div
+      initial={{ opacity: 0, scale: 0.92 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1, ease: EASE_OUT, delay: 0.25 }}
+      className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
+    >
       <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent/25 blur-[64px]" />
       <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow text-muted">
         <defs>
@@ -130,7 +137,7 @@ function Portrait({ alt }) {
         </text>
       </svg>
       <img className="relative size-[80%] rounded-full" src={portrait} alt={alt} width="360" height="360" />
-    </div>
+    </m.div>
   );
 }
 
@@ -150,21 +157,29 @@ function Intro() {
             id="intro-title"
             className="font-serif text-[clamp(40px,6.6vw,128px)] font-medium leading-[0.95] tracking-[-0.01em]"
           >
-            {profile.name}
+            <WordsRise text={profile.name} />
           </h1>
-          <p className="text-[15px] font-medium text-muted sm:text-[17px] 2xl:text-[19px]">
+          <m.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.3 }}
+            className="text-[15px] font-medium text-muted sm:text-[17px] 2xl:text-[19px]"
+          >
             {t('content:profile.subtitle')}
-          </p>
+          </m.p>
         </div>
       </div>
       <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
-        <div className="flex min-w-0 flex-col items-start gap-6">
-          <p className="max-w-[22ch] text-[clamp(24px,2.9vw,56px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <RevealGroup delay={0.35} className="flex min-w-0 flex-col items-start gap-6">
+          <RevealItem as="p" className="max-w-[22ch] text-[clamp(24px,2.9vw,56px)] font-semibold leading-[1.1] tracking-[-0.02em]">
             {t('content:profile.headline')}
-          </p>
-          <p className="max-w-[60ch] text-[16px] leading-[1.7] text-muted 2xl:text-[18px]">{t('content:profile.pitch')}</p>
+          </RevealItem>
+          <RevealItem as="p" className="max-w-[60ch] text-[16px] leading-[1.7] text-muted 2xl:text-[18px]">
+            {t('content:profile.pitch')}
+          </RevealItem>
           {/* Each fact wraps as a whole (a long one still wraps inside itself on narrow phones). */}
-          <p
+          <RevealItem
+            as="p"
             aria-label={t('home.facts')}
             className="flex flex-wrap gap-x-2 gap-y-1 text-[13px] leading-[1.6] text-muted 2xl:text-[14px]"
           >
@@ -178,21 +193,25 @@ function Intro() {
                 {fact}
               </span>
             ))}
-          </p>
-          <div className="flex w-full items-center gap-2.5 sm:w-auto">
-            <PillLink id="hero-cv" size="lg" className="flex-1 justify-center sm:flex-none" href={profile.cv} download={cvFile}>
-              {t('links.cv')}
-              <img src={downloadIcon} alt="" width="16" height="16" />
-            </PillLink>
+          </RevealItem>
+          <RevealItem className="flex w-full items-center gap-2.5 sm:w-auto">
+            <Magnetic className="flex flex-1 sm:flex-none">
+              <PillLink id="hero-cv" size="lg" className="w-full justify-center" href={profile.cv} download={cvFile}>
+                {t('links.cv')}
+                <img src={downloadIcon} alt="" width="16" height="16" />
+              </PillLink>
+            </Magnetic>
             <IconButton href={profile.links.linkedin} label={t('links.linkedin')} className="group">
               <MutedIcon src={linkedinIcon} size="18" />
             </IconButton>
             <IconButton href={profile.links.github} label={t('links.github')} className="group">
               <MutedIcon src={githubIcon} size="18" />
             </IconButton>
-          </div>
-          <CopySummaryButton />
-        </div>
+          </RevealItem>
+          <RevealItem>
+            <CopySummaryButton />
+          </RevealItem>
+        </RevealGroup>
         <Portrait alt={portraitAlt} />
       </div>
     </div>
@@ -203,19 +222,21 @@ function Intro() {
 function Highlights() {
   const { t } = useTranslation();
   return (
-    <ul
+    <RevealGroup
+      as="ul"
+      stagger={0.1}
       aria-label={t('home.highlightsLabel')}
       className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 lg:grid-cols-4"
     >
       {highlights.map((item) => (
-        <li key={item.key} className="flex flex-col gap-2">
+        <RevealItem as="li" key={item.key} className="flex flex-col gap-2">
           <p className="text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums sm:text-[40px] 2xl:text-[52px]">
-            {item.title}
+            <CountUp value={item.title} />
           </p>
           <p className="max-w-[30ch] text-[13px] leading-[1.5] text-muted 2xl:text-[14px]">{t(`content:highlights.${item.key}`)}</p>
-        </li>
+        </RevealItem>
       ))}
-    </ul>
+    </RevealGroup>
   );
 }
 
@@ -224,7 +245,8 @@ function Approach() {
   const { t } = useTranslation();
   const { to } = useLocale();
   return (
-    <section
+    <Reveal
+      as="section"
       id="approach"
       aria-labelledby="approach-title"
       className="flex scroll-mt-24 flex-col gap-4 border-y border-line py-6 md:flex-row md:items-center md:justify-between"
@@ -255,7 +277,7 @@ function Approach() {
           →
         </span>
       </Link>
-    </section>
+    </Reveal>
   );
 }
 
@@ -267,19 +289,23 @@ function Projects() {
 
   return (
     <section id="projects" className={sectionClasses} aria-labelledby="projects-title">
-      <div className="flex flex-col gap-2">
+      <Reveal className="flex flex-col gap-2">
         <h2 id="projects-title" className={sectionTitle}>
           {t('projects.title')}
         </h2>
         <p className="max-w-[70ch] text-[15px] leading-[1.6] text-muted">{t('projects.intro')}</p>
-      </div>
+      </Reveal>
       <div className="flex flex-col gap-6">
-        <ProjectCard project={featured} featured />
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <Reveal>
+          <ProjectCard project={featured} featured />
+        </Reveal>
+        <RevealGroup stagger={0.12} className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {rest.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <RevealItem key={project.slug} className="flex">
+              <ProjectCard project={project} />
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
       {portfolio && (
         <p className="text-[14px] leading-[1.6] text-muted">
@@ -308,6 +334,16 @@ function Period({ start, end }) {
   );
 }
 
+// The timeline's line draws itself; each step's dot pops in as the step arrives.
+const timelineLine = {
+  vertical: { hidden: { scaleY: 0 }, shown: { scaleY: 1, transition: { duration: 1.2, ease: EASE_OUT } } },
+  horizontal: { hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 1.2, ease: EASE_OUT } } },
+};
+const timelineDot = {
+  hidden: { scale: 0 },
+  shown: { scale: 1, transition: { type: 'spring', stiffness: 420, damping: 18 } },
+};
+
 // The career change at a glance: oldest to newest, left to right (top to bottom on phones),
 // ending with the developer role. Education and languages follow in one row.
 function Experience() {
@@ -317,33 +353,47 @@ function Experience() {
 
   return (
     <section id="experience" className={sectionClasses} aria-labelledby="experience-title">
-      <h2 id="experience-title" className={sectionTitle}>
+      <Reveal as="h2" id="experience-title" className={sectionTitle}>
         {t('home.experienceTitle')}
-      </h2>
+      </Reveal>
       <div className="flex flex-col gap-6">
         <h3 className={groupLabel}>{t('home.careerTitle')}</h3>
-        <ol className="grid grid-cols-1 gap-7 border-l border-line pl-6 lg:grid-cols-4 lg:gap-8 lg:border-t lg:border-l-0 lg:pt-7 lg:pl-0">
-          {steps.map((item, index) => {
-            const current = index === steps.length - 1;
-            return (
-              <li key={item.key} className="relative flex flex-col gap-1.5">
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-[5px] -left-[28.5px] rounded-full lg:-top-[32.5px] lg:left-0 ${
-                    current ? 'size-2.5 bg-accent ring-4 ring-accent/15' : 'size-2 bg-line-strong'
-                  }`}
-                />
-                <Period start={item.start} end={item.end} />
-                <h4 className="text-[16px] font-semibold leading-[1.35]">{t(`content:experience.${item.key}.role`)}</h4>
-                <p className="text-[13px] text-muted">{t(`content:experience.${item.key}.org`)}</p>
-                <p className="text-[14px] leading-[1.6] text-muted">{t(`content:experience.${item.key}.detail`)}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <RevealGroup stagger={0.15} className="relative">
+          {/* The timeline's line: down the left on phones, along the top from 961px. */}
+          <m.span
+            aria-hidden="true"
+            variants={timelineLine.vertical}
+            className="absolute top-0 bottom-0 left-0 w-px origin-top bg-line lg:hidden"
+          />
+          <m.span
+            aria-hidden="true"
+            variants={timelineLine.horizontal}
+            className="absolute top-0 right-0 left-0 hidden h-px origin-left bg-line lg:block"
+          />
+          <ol className="grid grid-cols-1 gap-7 pl-6 lg:grid-cols-4 lg:gap-8 lg:pt-7 lg:pl-0">
+            {steps.map((item, index) => {
+              const current = index === steps.length - 1;
+              return (
+                <RevealItem as="li" key={item.key} className="relative flex flex-col gap-1.5">
+                  <m.span
+                    aria-hidden="true"
+                    variants={timelineDot}
+                    className={`absolute top-[5px] -left-[27.5px] rounded-full lg:-top-[31.5px] lg:left-0 ${
+                      current ? 'size-2.5 bg-accent ring-4 ring-accent/15' : 'size-2 bg-line-strong'
+                    }`}
+                  />
+                  <Period start={item.start} end={item.end} />
+                  <h4 className="text-[16px] font-semibold leading-[1.35]">{t(`content:experience.${item.key}.role`)}</h4>
+                  <p className="text-[13px] text-muted">{t(`content:experience.${item.key}.org`)}</p>
+                  <p className="text-[14px] leading-[1.6] text-muted">{t(`content:experience.${item.key}.detail`)}</p>
+                </RevealItem>
+              );
+            })}
+          </ol>
+        </RevealGroup>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 border-t border-line pt-8 md:grid-cols-2 md:gap-12">
+      <Reveal className="grid grid-cols-1 gap-8 border-t border-line pt-8 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col gap-3">
           <h3 className={groupLabel}>{t('home.educationTitle')}</h3>
           <div className="flex flex-col gap-1">
@@ -360,7 +410,7 @@ function Experience() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -374,15 +424,26 @@ function Skills() {
 
   return (
     <section id="about" className={sectionClasses} aria-labelledby="about-title">
-      <h2 id="about-title" className={sectionTitle}>
+      <Reveal as="h2" id="about-title" className={sectionTitle}>
         {t('home.aboutTitle')}
-      </h2>
+      </Reveal>
       <div className="flex flex-col gap-4">
         <h3 className={groupLabel}>{t('home.stackTitle')}</h3>
-        <ul className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2 xl:grid-cols-3">
+        <RevealGroup
+          as="ul"
+          stagger={0.05}
+          className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2 xl:grid-cols-3"
+        >
           {coreStack.map((tech) => (
-            <li key={tech.name} className="flex flex-col gap-1 border-b border-line py-3.5">
-              <span className="text-[16px] font-semibold">{tech.name}</span>
+            <RevealItem as="li" key={tech.name} className="group/row flex flex-col gap-1 border-b border-line py-3.5">
+              {/* On hover a short crimson line slides in before the name. */}
+              <span className="flex items-center text-[16px] font-semibold">
+                <span
+                  aria-hidden="true"
+                  className="h-0.5 w-0 rounded-full bg-accent transition-[width,margin] duration-300 ease-out-soft group-hover/row:mr-2 group-hover/row:w-3"
+                />
+                {tech.name}
+              </span>
               <span className="text-[13px] text-muted">
                 <span className="sr-only">{t('home.usedIn')}: </span>
                 {tech.projects.map((slug, index) => (
@@ -398,11 +459,11 @@ function Skills() {
                   </span>
                 ))}
               </span>
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
-      <dl className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12">
+      <Reveal as="dl" className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col gap-1.5">
           <dt className={groupLabel}>{t('content:skillGroups.business')}</dt>
           <dd className="text-[15px] leading-[1.7] text-soft">
@@ -413,7 +474,7 @@ function Skills() {
           <dt className={groupLabel}>{t('home.alsoUsed')}</dt>
           <dd className="text-[15px] leading-[1.7] text-soft">{otherTools.join(' · ')}</dd>
         </div>
-      </dl>
+      </Reveal>
     </section>
   );
 }
@@ -421,7 +482,9 @@ function Skills() {
 function Contact() {
   const { t } = useTranslation();
   return (
-    <section
+    <RevealGroup
+      as="section"
+      stagger={0.1}
       id="contact"
       aria-labelledby="contact-title"
       className="relative isolate flex min-h-[min(60vh,720px)] scroll-mt-24 flex-col justify-center gap-8 overflow-hidden rounded-3xl border border-line bg-surface px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
@@ -429,19 +492,21 @@ function Contact() {
       {/* A soft crimson glow in the corner. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-1/2 -right-1/4 -z-10 aspect-square w-[80%] rounded-full bg-accent/15 blur-[120px]"
+        className="pointer-events-none absolute -top-1/2 -right-1/4 -z-10 aspect-square w-[80%] rounded-full bg-accent/15 blur-[120px] not-dark:bg-accent/[0.07]"
       />
-      <div className="flex flex-col gap-4">
+      <RevealItem className="flex flex-col gap-4">
         <h2 id="contact-title" className="max-w-[20ch] font-serif text-[clamp(36px,4.6vw,80px)] leading-[1.02]">
           {t('home.ctaTitle')}
         </h2>
         <p className="max-w-[60ch] text-[16px] leading-[1.6] text-muted 2xl:text-[18px]">{t('home.ctaText')}</p>
-      </div>
-      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <PillLink size="lg" className="justify-center" href={`mailto:${profile.email}`}>
-          {t('home.ctaButton')}
-          <ArrowIcon src={arrowWhite} />
-        </PillLink>
+      </RevealItem>
+      <RevealItem className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Magnetic className="flex">
+          <PillLink size="lg" className="w-full justify-center" href={`mailto:${profile.email}`}>
+            {t('home.ctaButton')}
+            <ArrowIcon src={arrowWhite} />
+          </PillLink>
+        </Magnetic>
         <PillLink
           variant="outline"
           size="lg"
@@ -456,9 +521,11 @@ function Contact() {
           {t('links.cv')}
         </PillLink>
         <CopyEmailButton email={profile.email} />
-      </div>
-      <CopySummaryButton />
-    </section>
+      </RevealItem>
+      <RevealItem>
+        <CopySummaryButton />
+      </RevealItem>
+    </RevealGroup>
   );
 }
 
@@ -469,13 +536,18 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24 2xl:gap-32">
       <div className="flex flex-col gap-10 sm:gap-12">
-        <header className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <m.header
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+          className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2"
+        >
           <p className="inline-flex items-center gap-2 text-[13px] text-soft">
             <img className="animate-pulse-soft" src={activeDot} alt="" width="6" height="6" />
             {t('content:profile.availability')}
           </p>
           <LanguageSwitcher />
-        </header>
+        </m.header>
 
         <section className="flex flex-col gap-12" aria-labelledby="intro-title">
           <Intro />

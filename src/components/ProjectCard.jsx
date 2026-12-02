@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import ProjectPreview from './ProjectPreview.jsx';
@@ -6,6 +7,19 @@ import { useLocale } from '../lib/locale.js';
 import githubIcon from '../assets/icons/github.svg';
 import externalLinkIcon from '../assets/icons/external-link.svg';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
+
+// Where the cursor is over the card, as CSS variables for the spotlight and the border glow.
+function useSpotlight() {
+  const ref = useRef(null);
+  function onPointerMove(event) {
+    const card = ref.current;
+    if (!card || event.pointerType !== 'mouse') return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${event.clientX - box.left}px`);
+    card.style.setProperty('--y', `${event.clientY - box.top}px`);
+  }
+  return { ref, onPointerMove };
+}
 
 const badge = 'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium';
 
@@ -17,13 +31,25 @@ export default function ProjectCard({ project, featured = false }) {
   const { to } = useLocale();
   const title = t('title');
   const hasCaseStudy = Boolean(project.caseStudy);
+  const spotlight = useSpotlight();
 
   return (
     <article
-      className={`group flex flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
+      ref={spotlight.ref}
+      onPointerMove={spotlight.onPointerMove}
+      className={`group flex w-full flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
     >
+      {/* A soft crimson light that follows the cursor, and the border lighting up near it. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(520px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.07),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] bg-[radial-gradient(380px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.95),transparent_70%)] p-px opacity-0 transition-opacity duration-300 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] group-hover:opacity-100"
+      />
       <div className="flex flex-col overflow-hidden">
-        <div className="flex flex-1 flex-col transition-[scale] duration-500 ease-out-soft group-hover:scale-[1.03]">
+        <div className="flex flex-1 flex-col transition-[scale] duration-700 ease-out-soft group-hover:scale-[1.02]">
           <ProjectPreview type={project.preview} featured={featured} />
         </div>
       </div>

@@ -87,9 +87,12 @@ export function Underline({ children }) {
   );
 }
 
+// The primary button: on hover a band of light sweeps across it.
+const sheen =
+  'relative isolate overflow-hidden before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-1/2 before:-translate-x-full before:skew-x-[-20deg] before:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.3),transparent)] before:transition-transform before:duration-700 before:ease-out-soft hover:before:translate-x-[260%]';
+
 const pillVariants = {
-  primary:
-    'border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button',
+  primary: `border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button ${sheen}`,
   outline: 'border-line text-soft hover:border-line-strong hover:bg-fg/[0.03] hover:text-fg',
   accent:
     'border-accent bg-accent/10 font-medium text-accent hover:bg-accent/20 hover:text-red-400 hover:shadow-button',
