@@ -3,14 +3,19 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { profile } from '../data/profile.js';
-import LanguageSwitcher from './LanguageSwitcher.jsx';
+import { useCv } from '../lib/cv.js';
+import { ArrowUpRightIcon } from './icons.jsx';
+
+// The page width shared by the top bar and the content, so their edges line up.
+// The content grows to 1440px (1600px on very large screens); side spacing grows with the window.
+export const pageContainer = 'mx-auto w-full max-w-[1568px] px-[clamp(16px,4vw,64px)] 3xl:max-w-[1728px]';
 
 const cardBase =
   'relative overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 ease-out-soft';
 const cardQuiet = 'hover:border-line-hover';
-const cardInteractive = 'group hover:-translate-y-[3px] hover:border-accent/30 hover:shadow-glow';
+const cardInteractive = 'group hover:-translate-y-[3px] hover:border-accent/60 hover:shadow-glow';
 
-// interactive: the card is clickable (lifts and glows). Otherwise: a quiet border change.
+// interactive: the card is clickable (lifts, with a soft shadow). Otherwise: a quiet border change.
 export function cardClasses({ interactive = false } = {}) {
   return `${cardBase} ${interactive ? cardInteractive : cardQuiet}`;
 }
@@ -20,13 +25,13 @@ export function Card({ as: Tag = 'div', interactive = false, className = '', ...
 }
 
 export function TagList({ items, large = false, className = 'gap-2' }) {
-  const size = large ? 'py-[5px] text-[10px] text-soft' : 'py-1 text-[9px] text-muted';
+  const size = large ? 'py-1.5 text-[13px] text-soft' : 'py-1 text-[12px] text-soft';
   return (
     <ul className={`flex flex-wrap ${className}`}>
       {items.map((item) => (
         <li
           key={item}
-          className={`inline-flex whitespace-nowrap rounded-[5px] border border-line px-2 leading-[1.4] transition-colors duration-200 hover:border-accent/30 hover:bg-accent/10 hover:text-white ${size}`}
+          className={`inline-flex whitespace-nowrap rounded-[5px] border border-line px-2 leading-[1.4] transition-colors duration-200 hover:border-line-strong hover:text-fg ${size}`}
         >
           {item}
         </li>
@@ -35,29 +40,26 @@ export function TagList({ items, large = false, className = 'gap-2' }) {
   );
 }
 
-// An icon that slides toward the corner its arrow points at, when its parent `group` is hovered.
-export function ArrowIcon({ src, size = 14 }) {
+// The ↗ arrow icon, in the text colour (or `className`), sliding toward its corner when its
+// parent `group` is hovered.
+export function ArrowIcon({ size = 14, className = '' }) {
   return (
-    <img
-      className="transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      src={src}
-      alt=""
-      width={size}
-      height={size}
+    <ArrowUpRightIcon
+      size={size}
+      className={`transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${className}`}
     />
   );
 }
 
-// A gray icon that turns white when its parent `group` is hovered.
-export function MutedIcon({ src, size }) {
+// "↗" after the label of a link that opens another site; it nudges toward its corner on hover.
+export function ExternalArrow() {
   return (
-    <img
-      className="transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert"
-      src={src}
-      alt=""
-      width={size}
-      height={size}
-    />
+    <span
+      aria-hidden="true"
+      className="inline-block transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+      ↗
+    </span>
   );
 }
 
@@ -70,12 +72,15 @@ export function Underline({ children }) {
   );
 }
 
+// The primary button: on hover a band of light sweeps across it.
+const sheen =
+  'relative isolate overflow-hidden before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-1/2 before:-translate-x-full before:skew-x-[-20deg] before:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.3),transparent)] before:transition-transform before:duration-700 before:ease-out-soft hover:before:translate-x-[260%]';
+
 const pillVariants = {
-  primary:
-    'border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button',
-  outline: 'border-line text-soft hover:border-accent/30 hover:bg-white/[0.03] hover:text-white',
+  primary: `border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button ${sheen}`,
+  outline: 'border-line text-soft hover:border-line-strong hover:bg-fg/[0.03] hover:text-fg',
   accent:
-    'border-accent bg-accent/10 font-medium text-accent hover:bg-accent/20 hover:text-red-400 hover:shadow-button',
+    'border-accent bg-accent/10 font-medium text-accent-text hover:bg-accent/20 hover:shadow-button',
 };
 
 const pillSizes = {
@@ -93,10 +98,10 @@ export function PillLink({ variant = 'primary', size = 'md', className = '', ...
   );
 }
 
-export function IconButton({ label, ...props }) {
+export function IconButton({ label, className = '', ...props }) {
   return (
     <a
-      className="inline-flex size-8 items-center justify-center rounded-2xl border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:shadow-[0_6px_16px_-6px_rgb(220_38_38/0.6)] active:translate-y-0"
+      className={`inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised text-soft transition-[background-color,border-color,box-shadow,translate,color] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line-strong hover:bg-fg/4 hover:text-fg active:translate-y-0 ${className}`}
       target="_blank"
       rel="noreferrer"
       aria-label={label}
@@ -108,8 +113,8 @@ export function IconButton({ label, ...props }) {
 
 export function BackLink({ to, children }) {
   return (
-    <Link to={to} className="group inline-flex gap-1.5 text-[13px] text-muted transition-colors hover:text-white">
-      <span className="transition-[translate,color] duration-200 ease-out-soft group-hover:-translate-x-1 group-hover:text-accent">
+    <Link to={to} className="group inline-flex min-h-6 items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-fg">
+      <span className="transition-[translate,color] duration-200 ease-out-soft group-hover:-translate-x-1 group-hover:text-accent-text">
         ←
       </span>
       <Underline>{children}</Underline>
@@ -118,31 +123,51 @@ export function BackLink({ to, children }) {
 }
 
 // Back link + small label, then the page title and intro (Projects and case study pages).
-export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 'text-[clamp(36px,5vw,56px)]' }) {
+export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 'text-[clamp(36px,4.4vw,80px)]' }) {
   return (
     <header className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-muted">
         <BackLink to={backTo}>{backLabel}</BackLink>
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          <p className="text-right text-[10px]">{meta}</p>
-          <LanguageSwitcher />
-        </div>
+        <p className="text-right text-[12px] tracking-wide">{meta}</p>
       </div>
       <div className="flex flex-col gap-3">
         <h1 className={`font-serif font-medium leading-[1.04] ${titleSize}`}>{title}</h1>
-        <p className="text-[15px] leading-[22px] text-muted">{intro}</p>
+        <p className="max-w-[75ch] text-[16px] leading-[1.6] text-muted 2xl:text-[18px]">{intro}</p>
       </div>
     </header>
   );
 }
 
+// Name on the left; the ways to reach me on the right (recruiters often scroll down for these).
 export function PageFooter() {
   const { t } = useTranslation();
+  const cv = useCv();
+  const links = [
+    { key: 'email', href: `mailto:${profile.email}` },
+    { key: 'linkedin', href: profile.links.linkedin, external: true },
+    { key: 'github', href: profile.links.github, external: true },
+    { key: 'cvShort', href: cv.href, download: cv.download },
+  ];
+
   return (
-    <footer className="flex flex-wrap justify-between gap-x-6 gap-y-2 text-[11px] text-muted">
+    <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-6 text-[13px] text-muted">
       <p>
         © {new Date().getFullYear()} {profile.name}
       </p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        {links.map((link) => (
+          <li key={link.key}>
+            <a
+              href={link.href}
+              download={link.download}
+              {...(link.external && { target: '_blank', rel: 'noreferrer' })}
+              className="group transition-colors hover:text-fg"
+            >
+              <Underline>{t(`links.${link.key}`)}</Underline>
+            </a>
+          </li>
+        ))}
+      </ul>
     </footer>
   );
 }

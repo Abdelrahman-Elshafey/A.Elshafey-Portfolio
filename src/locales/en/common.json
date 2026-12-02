@@ -1,54 +1,108 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Full-Stack Developer building secure, scalable web applications with React, TypeScript, Node.js, PostgreSQL and Docker.",
-    "caseStudyTitle": "{{name}} — Case Study"
+    "homeDescription": "Abdelrahman Elshafey — business-minded Full-Stack Developer in Switzerland. Turns business problems into live software with TypeScript, React, Node.js and PostgreSQL, using AI to ship faster.",
+    "caseStudyTitle": "{{name}} — Project"
   },
   "nav": {
     "main": "Main",
-    "home": "Home",
     "projects": "Projects",
-    "about": "About",
+    "experience": "Experience",
+    "about": "Skills",
     "contact": "Contact",
     "homeLink": "{{name}} — home",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "cv": "CV"
   },
   "language": {
     "label": "Language"
   },
+  "links": {
+    "cv": "Download CV",
+    "cvShort": "CV (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "Email",
+    "cvIn": {
+      "en": "CV in English",
+      "de": "CV in German"
+    }
+  },
   "home": {
-    "pitchTitle": "Building scalable & user-centric web applications.",
-    "resumeLink": "View Resume / GitHub >",
+    "facts": "Key facts",
     "portraitAlt": "Portrait of {{name}}",
-    "aboutTitle": "About & Skills",
-    "expertiseTitle": "Technical Expertise & Stack",
-    "aboutMe": "About Me",
-    "ctaTitle": "Let's build something exceptional together.",
-    "ctaText": "Available for full-stack roles and exciting web projects.",
-    "ctaButton": "Get in touch / Email Me",
+    "highlightsLabel": "In numbers",
+    "experienceTitle": "Experience",
+    "educationTitle": "Education & languages",
+    "present": "present",
+    "aboutTitle": "Skills",
+    "ctaTitle": "Need a developer who understands the business?",
+    "ctaText": "I can start immediately. Email me, or connect with me on LinkedIn.",
+    "ctaButton": "Email me",
     "copy": "Copy",
-    "copied": "Copied ✓"
+    "copied": "Copied ✓",
+    "approachTitle": "How I work",
+    "approachLink": "See how I build with AI",
+    "careerTitle": "From business to software",
+    "stackTitle": "Stack I ship with",
+    "usedIn": "Used in",
+    "alsoUsed": "Also worked with",
+    "summaryButton": "Copy short profile",
+    "summaryCopied": "Copied — ready to paste",
+    "summaryLine": "TypeScript, React, Node.js and PostgreSQL; 3 full-stack apps shipped; 5+ years in accounting, sales and running my own businesses."
   },
   "projects": {
     "title": "Projects",
-    "intro": "A comprehensive archive of web applications, full-stack builds, and practical side projects."
+    "intro": "Three full-stack apps I built and shipped, one of them in a team, plus this website. Two run live on my own server.",
+    "portfolioLabel": "This website",
+    "portfolioTitle": "This portfolio is a project too",
+    "portfolioNote": "Designed and built by me in React and Tailwind CSS v4, with Motion animations, four languages and a strict security policy.",
+    "portfolioCase": "View project",
+    "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "View case study",
+    "viewCaseStudy": "View project",
+    "teamProject": "Team project",
     "codeOnGithub": "{{title}}: code on GitHub",
-    "liveApp": "{{title}}: live app"
+    "liveApp": "{{title}}: live app",
+    "live": "Live"
   },
   "caseStudy": {
     "back": "Back to Projects",
     "keyDetails": "Key details",
-    "role": "ROLE",
-    "stack": "TECH STACK",
+    "role": "Role",
+    "stack": "Tech stack",
     "liveApp": "Live App",
     "repo": "GitHub Repo",
-    "showcase": "Screenshots / Showcase",
-    "next": "NEXT CASE STUDY"
+    "showcase": "Screenshots",
+    "next": "Next project",
+    "problemTitle": "The problem",
+    "builtTitle": "What I built",
+    "resultsTitle": "Results",
+    "decisionsTitle": "Key decisions",
+    "nextTitle": "Next steps",
+    "architectureTitle": "Architecture",
+    "decisionLink": "Read the decision"
   },
-  "footer": {
-    "tagline": "Thoughtfully designed. Precisely built."
+  "aiPage": {
+    "back": "Back to How I work",
+    "meta": "AI WORKFLOW",
+    "stepsLabel": "The process",
+    "teamTitle": "What this means for a team",
+    "sourcesTitle": "See it in the repositories",
+    "metaTitle": "How I build with AI"
+  },
+  "demo": {
+    "title": "Try it: live comparison",
+    "intro": "This box asks FreuTransfer’s public API, the same one the live site uses.",
+    "amount": "Amount",
+    "direction": "Direction",
+    "provider": "Provider",
+    "arrives": "Arrives",
+    "cost": "Total cost",
+    "loading": "Asking the live API…",
+    "error": "The live API didn’t answer. Try again in a moment, or open the full comparison.",
+    "source": "Live data from the FreuTransfer API · reference rate of {{date}} (ECB)",
+    "open": "Open the full comparison"
   }
 }

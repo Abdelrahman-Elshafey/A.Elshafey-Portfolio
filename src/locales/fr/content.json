@@ -1,32 +1,101 @@
 {
   "profile": {
     "role": "Développeur full-stack",
-    "tagline": "DÉVELOPPEMENT & INGÉNIERIE LOGICIELLE",
-    "pitch": "Expérimenté dans la création d’API REST sécurisées avec Express et PostgreSQL, la gestion de l’état serveur avec TanStack Query et la mise en production d’applications full-stack avec Docker et une CI/CD automatisée.",
-    "about": "Développeur full-stack passionné par le lien entre une architecture front-end propre et une logique back-end robuste. J’ai fait évoluer mon application UrConnections d’un prototype React + Supabase vers un monorepo TypeScript doté de sa propre API Express, d’une base de données PostgreSQL, d’une authentification et d’une configuration Docker, puis je l’ai déployée sur mon propre VPS avec une CI/CD. Je mets l’accent sur un code maintenable et testé, des interfaces responsives et des applications web centrées sur l’utilisateur."
+    "subtitle": "Développeur full-stack avec le sens des affaires",
+    "location": "Wohlen AG, Suisse",
+    "permit": "Permis de séjour B",
+    "languages": "Anglais B2 · Allemand A2 (apprentissage quotidien) · Arabe langue maternelle",
+    "start": "Disponible immédiatement",
+    "pitch": "La comptabilité, la vente et mes propres activités m’ont appris pourquoi les fonctionnalités existent. Aujourd’hui, je les construis de bout en bout avec TypeScript, React, Node.js et PostgreSQL, avec l’IA pour la vitesse et des tests pour la fiabilité.",
+    "headline": "Je transforme des problèmes métier en logiciels qui fonctionnent."
+  },
+  "approach": {
+    "business": {
+      "title": "Le métier d’abord",
+      "text": "Je demande ce qu'une fonctionnalité rapporte ou fait économiser avant de la construire – la comptabilité et la vente me l'ont appris."
+    },
+    "ownership": {
+      "title": "Responsable de bout en bout",
+      "text": "Base de données, API, interface, tests et déploiement : je le construis, je le livre et je le fais tourner."
+    },
+    "ai": {
+      "title": "Assisté par l’IA, vérifié par l’humain",
+      "text": "Les agents IA accélèrent l'écriture et la recherche ; chaque changement est testé et relu par moi."
+    }
   },
   "highlights": {
-    "core": "Stack principale",
-    "fullstack": "API REST & PostgreSQL",
-    "typescript": "Typage strict, du front au back",
-    "docker": "CI/CD & déploiement VPS"
+    "shipped": "Applications full-stack livrées, dont deux en ligne sur mon propre serveur",
+    "tests": "Tests automatisés sur FreuTransfer, y compris avec un vrai Postgres en conteneur",
+    "business": "Années en comptabilité, gestion des salaires, vente et relation client",
+    "ventures": "Activités que j’ai menées moi-même : une boutique Amazon et une activité de coaching sportif"
   },
+  "experience": {
+    "developer": {
+      "role": "Développeur logiciel indépendant",
+      "org": "Indépendant",
+      "detail": "Conception, développement et exploitation de FreuTransfer et UrConnections de bout en bout ; back-end, base de données, déploiement et première version du tableau de bord pour le projet d’équipe HarmonySmiles."
+    },
+    "seller": {
+      "role": "Vendeur en ligne (Amazon)",
+      "org": "Indépendant",
+      "detail": "Approvisionnement, fiches produits et logistique ; meilleur vendeur de ma catégorie."
+    },
+    "trainer": {
+      "role": "Coach sportif personnel",
+      "org": "Indépendant",
+      "detail": "Plus de 40 clients ; vente et tarification gérées moi-même."
+    },
+    "accounting": {
+      "role": "Administration & comptabilité",
+      "org": "The Brothers Company",
+      "detail": "Gestion des salaires et suivi des coûts pour une vingtaine de collaborateurs."
+    }
+  },
+  "education": {
+    "bachelor": {
+      "degree": "Bachelor of Commerce, comptabilité",
+      "school": "Université du Caire (enseignement en anglais)"
+    }
+  },
+  "spokenLanguages": [
+    {
+      "name": "Arabe",
+      "level": "Langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "B2"
+    },
+    {
+      "name": "Allemand",
+      "level": "A2 · apprentissage quotidien"
+    },
+    {
+      "name": "Espagnol",
+      "level": "A1"
+    }
+  ],
   "skillGroups": {
-    "frontend": "Front-end",
-    "backend": "Back-end & bases de données",
-    "devops": "DevOps & déploiement",
-    "tools": "Outils & concepts"
+    "business": "IA & business"
+  },
+  "businessSkills": {
+    "aiAgents": "Agents de code IA",
+    "multiModel": "Travail avec plusieurs modèles d’IA",
+    "requirements": "Analyse des besoins",
+    "accounting": "Comptabilité",
+    "payroll": "Gestion des salaires",
+    "sales": "Vente",
+    "ecommerce": "E-commerce"
   },
   "projects": {
     "urconnection": {
-      "title": "UrConnections — Application full-stack",
+      "title": "UrConnections — Plateforme communautaire",
       "category": "FULL-STACK / APPLICATION SOCIALE",
-      "summary": "Trouver des groupes d’étude et d’intérêt par thème, lieu et plateforme. Un monorepo TypeScript avec sa propre API Express, PostgreSQL, une authentification et Docker, auto-hébergé sur un VPS.",
+      "summary": "Les groupes d’études et de loisirs sont dispersés sur WhatsApp, Discord et Telegram. UrConnections les rend consultables par thème et par ville, sur une stack que j’héberge moi-même.",
       "caseStudy": {
-        "title": "UrConnections — Application sociale full-stack",
+        "title": "UrConnections — Plateforme communautaire full-stack",
         "intro": "Trouver des groupes d’étude et d’intérêt par thème, pays, ville et plateforme (WhatsApp, Discord, Telegram…), créer les siens et gérer son profil. Reconstruite à partir d’un prototype Supabase en une stack TypeScript entièrement auto-hébergée.",
         "role": "Développeur full-stack",
-        "overviewTitle": "Aperçu du projet & défi",
         "overview": [
           {
             "heading": "D’un prototype Supabase à ma propre stack",
@@ -34,21 +103,46 @@
           },
           {
             "heading": "La sécurité, et une mise en production assurée moi-même",
-            "body": "La sécurité réside dans l’API : hachage des mots de passe avec argon2id, jetons de session hachés dans des cookies httpOnly, contrôles CSRF, limitation du débit, OAuth Google avec PKCE et vérification de la propriété dans chaque requête SQL, le tout couvert par des tests Vitest et Supertest. L’application tourne dans Docker sur un VPS Linux renforcé, derrière Caddy, avec HTTPS automatique et une Content Security Policy stricte. GitHub Actions exécute le linting, la vérification des types, les tests et le build à chaque push, puis déploie chaque version sur le serveur. Les sauvegardes nocturnes de la base de données et les photos de profil sont copiées hors site sur Cloudflare R2, et leur restauration a été testée."
+            "body": "La sécurité réside dans l’API : hachage des mots de passe avec argon2id, jetons de session hachés dans des cookies httpOnly, contrôles CSRF, limitation du débit, OAuth Google avec PKCE et vérification de la propriété dans chaque requête SQL, le tout couvert par des tests Vitest et Supertest. L’application tourne dans Docker sur un VPS Linux renforcé, derrière Caddy, avec HTTPS automatique et une Content Security Policy stricte. GitHub Actions exécute le linting, la vérification des types, les tests et le build à chaque push, puis déploie chaque version sur le serveur. Les sauvegardes quotidiennes de la base de données et les photos de profil sont copiées hors site sur Cloudflare R2, et une restauration depuis cette copie a été testée lors d’un exercice."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
-      }
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",
+        "problem": "Qui cherche un groupe d’études ou de loisirs les trouve dispersés dans des applications de messagerie, sans recherche par thème ou par ville. La première version a validé l’idée sur Supabase. Pour maîtriser le produit, ses règles et ses coûts, je l’ai reconstruit sur ma propre stack.",
+        "results": [
+          "La version 2 tourne sur mon propre serveur depuis octobre 2026 ; la version Supabase est retirée.",
+          "Score Lighthouse mobile passé de 80 et quelques à 96 grâce au chargement différé des pages et des données.",
+          "Une restauration depuis la sauvegarde hors site testée lors d’un exercice, pas seulement supposée."
+        ],
+        "decisions": [
+          {
+            "title": "Des sessions en base, pas de jetons dans le navigateur",
+            "why": "Un jeton aléatoire dans un cookie httpOnly : les scripts ne peuvent pas le lire, et la déconnexion le révoque vraiment."
+          },
+          {
+            "title": "Un schéma pour le formulaire et l’API",
+            "why": "Des schémas zod partagés valident le formulaire React et la requête API de la même façon, et donnent leurs types aux deux."
+          },
+          {
+            "title": "Un seul domaine pour le site et l’API",
+            "why": "Caddy envoie /api vers l’API et le reste vers le site : pas de CORS, des cookies simples."
+          }
+        ],
+        "next": [
+          "Les membres des groupes : rejoindre, quitter et nombre de membres.",
+          "Une recherche plein texte pour de meilleurs résultats.",
+          "Signaler un groupe, avec une vérification simple par un administrateur."
+        ]
+      },
+      "proofLabel": "score Lighthouse mobile, contre 80 et quelques avant"
     },
     "harmonysmiles": {
       "title": "HarmonySmiles — Système de réservation pour cabinet",
       "category": "FULL-STACK / RÉSERVATION MÉDICALE",
-      "summary": "Réservation en ligne et tableau de bord d’administration pour un cabinet dentaire en Suisse. J’ai développé l’API REST en TypeScript avec Express et PostgreSQL, le parcours de réservation en direct et les pages d’administration, puis j’ai tout déployé sur Render.",
+      "summary": "Les doubles réservations coûtent du temps et des patients à un cabinet. Mon API et ma base de données les rendent impossibles, et un tableau de bord organise la journée.",
       "caseStudy": {
         "title": "HarmonySmiles — Système de réservation pour cabinet dentaire",
-        "intro": "Réservation de rendez-vous en ligne pour un cabinet dentaire en Suisse, avec disponibilités en temps réel pour les patients et un tableau de bord sécurisé où l’équipe gère les rendez-vous et les dossiers patients. Un projet d’équipe : j’ai développé le back-end, le parcours de réservation et le tableau de bord d’administration.",
+        "intro": "Un projet d’équipe réalisé sur un cahier des charges réaliste : réservation de rendez-vous en ligne pour un cabinet dentaire en Suisse, avec disponibilités en temps réel pour les patients et un tableau de bord sécurisé où l’équipe gère les rendez-vous et les dossiers patients. J’ai développé le back-end, le parcours de réservation et le tableau de bord d’administration.",
         "role": "Développeur back-end & full-stack",
-        "overviewTitle": "Aperçu du projet & points techniques",
         "overview": [
           {
             "heading": "Aucune double réservation possible",
@@ -59,18 +153,43 @@
             "body": "L’équipe se connecte avec des mots de passe hachés par bcrypt et des jetons JWT. Chaque route d’administration est protégée par défaut, et un nom d’utilisateur erroné est rejeté aussi vite qu’un mot de passe erroné, de sorte que les comptes ne peuvent pas être découverts par le temps de réponse. Depuis le tableau de bord, l’équipe confirme ou annule les rendez-vous, les marque comme effectués ou non honorés une fois l’heure passée, filtre par statut ou par période et ouvre le profil de chaque patient avec ses visites à venir et passées. Les numéros de dossier et l’âge sont calculés automatiquement. J’ai également déployé l’API, la base de données PostgreSQL et le site sur Render."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
-      }
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",
+        "problem": "Le cahier des charges : un cabinet dentaire en Suisse a besoin de réservations en ligne qui respectent ses horaires et ne donnent jamais le même créneau à deux patients, ainsi que d’un endroit où l’équipe gère rendez-vous et dossiers patients.",
+        "results": [
+          "Toutes les routes API de la spécification construites et déployées sur Render, avec la base de données et le site.",
+          "Double réservation impossible au niveau de la base de données, tandis qu’un créneau annulé redevient réservable.",
+          "L’équipe confirme, annule et clôture les rendez-vous dans un seul tableau de bord ; les rendez-vous manqués sont marqués automatiquement comme non honorés."
+        ],
+        "decisions": [
+          {
+            "title": "Un index unique partiel contre la double réservation",
+            "why": "Seuls les rendez-vous en attente et confirmés bloquent un créneau, donc la règle tient même si deux requêtes arrivent en même temps."
+          },
+          {
+            "title": "Du SQL écrit à la main et paramétré",
+            "why": "Pas d’ORM : chaque requête est du SQL avec paramètres, facile à lire et protégé contre l’injection."
+          },
+          {
+            "title": "L’heure du cabinet, pas celle du serveur",
+            "why": "Chaque règle de date est calculée en Europe/Zurich, pour qu’un serveur dans un autre fuseau ne décale jamais un rendez-vous d’un jour."
+          }
+        ],
+        "next": [
+          "Des tests automatisés pour les règles de réservation.",
+          "Une tâche planifiée pour les rendez-vous non honorés au lieu de la mise à jour à la lecture.",
+          "Connecter le formulaire de contact, encore statique."
+        ]
+      },
+      "proofLabel": "points d’accès API que j’ai construits pour la réservation et le tableau de bord"
     },
     "freutransfer": {
       "title": "FreuTransfer — Comparateur de frais de transfert",
       "category": "FULL-STACK / FINTECH",
-      "summary": "Montre ce qui arrive vraiment quand on envoie de l’argent entre la Suisse et la zone euro, et quelle part du coût se cache dans le taux de change. Un monorepo TypeScript avec Express, PostgreSQL et React, en ligne sur mon propre VPS.",
+      "summary": "Les virements cachent leur vrai coût dans le taux de change. FreuTransfer montre ce qui arrive vraiment chez 5 fournisseurs, CHF ⇄ EUR, au centime près.",
       "caseStudy": {
         "title": "FreuTransfer — Comparateur du coût des transferts d’argent",
         "intro": "Un transfert avec des frais visibles faibles ou nuls peut quand même coûter cher, car le prestataire convertit à un taux moins bon que celui du marché. FreuTransfer classe Wise, Revolut, Yuh, PostFinance et Western Union selon ce qui arrive réellement, pour CHF → EUR et EUR → CHF, et sépare chaque coût entre ce que l’on voit et ce que l’on ne voit pas. En anglais, allemand, français et italien.",
         "role": "Développeur Full-Stack",
-        "overviewTitle": "Aperçu du projet & points techniques",
         "overview": [
           {
             "heading": "Une seule formule, exacte au centime",
@@ -81,29 +200,74 @@
             "body": "L’API Express 5 valide avec des schémas Zod, qui produisent aussi les types TypeScript utilisés par la page et une description OpenAPI 3.1. PostgreSQL avec Prisma conserve un historique en ajout seul : des triggers bloquent modifications et suppressions, une correction est toujours une nouvelle ligne. Environ 490 tests Vitest s’exécutent, y compris contre de vrais conteneurs Postgres et nginx via Testcontainers. La page en React 19 et Tailwind v4 dessine ses graphiques en SVG simple, sans cookies, sans outil d’analyse et avec une Content Security Policy stricte. Elle tourne avec Docker Compose sur un VPS joignable uniquement par un tunnel Cloudflare, avec des conteneurs durcis sans root, des déploiements approuvés depuis GitHub Actions, des sauvegardes quotidiennes copiées sur Cloudflare R2 et une vérification externe quotidienne qui envoie un e-mail en cas de problème. Chaque décision importante est consignée dans un Architecture Decision Record."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
-      }
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",
+        "problem": "On compare les frais visibles et on rate la marge cachée dans le taux de change, qu’aucun reçu ne montre. Je voulais un outil qui montre, en francs et en euros, quel fournisseur vous laisse vraiment le plus d’argent, avec chaque prix relié à sa source.",
+        "results": [
+          "En ligne depuis novembre 2026 en quatre langues, avec une API publique et sa description OpenAPI.",
+          "Environ 490 tests automatisés ; chaque changement passe le linter, la recherche de code inutilisé, la vérification des types et les tests avant d’être livré.",
+          "Une vérification quotidienne depuis l’extérieur m’alerte par e-mail au moindre problème, et les sauvegardes sont copiées hors site chaque jour."
+        ],
+        "decisions": [
+          {
+            "title": "Des prix vérifiés, pas de scraping",
+            "why": "Le taux de référence vient de la Banque centrale européenne via Frankfurter ; les prix des fournisseurs sont vérifiés à la main, chacun avec une source et une date."
+          },
+          {
+            "title": "Aucun port ouvert sur le serveur",
+            "why": "Le site n’est accessible que par un Cloudflare Tunnel sortant, ce qui écarte toute une catégorie d’attaques."
+          },
+          {
+            "title": "Un schéma, trois usages",
+            "why": "Les schémas Zod valident les requêtes, donnent à la page ses types TypeScript et génèrent la description OpenAPI."
+          }
+        ],
+        "next": [
+          "Des taux en cours de journée, pas seulement le taux de référence quotidien.",
+          "Un mode réception : combien dois-je envoyer pour qu’un montant donné arrive ?",
+          "D’autres paires de devises et des alertes de prix."
+        ]
+      },
+      "proofLabel": "tests automatisés, avec un vrai Postgres en conteneur"
     },
     "personal-portfolio": {
       "title": "Portfolio personnel — Du design au code",
       "category": "FRONT-END / DU DESIGN AU CODE",
-      "summary": "Ce site : un design Figma professionnel transformé en un site React et Tailwind rapide et responsive, fidèle au design jusque dans les espacements, la typographie et les animations.",
+      "summary": "Ce site : parti du fichier Figma d’un designer, puis retravaillé par moi pour la façon dont lisent les recruteurs – les faits d’abord, des mises en page larges pour les grands écrans et des animations qui ne gênent jamais.",
       "caseStudy": {
         "title": "Portfolio personnel — Du design au code",
-        "intro": "Le site sur lequel vous vous trouvez. Un design Figma professionnel, réalisé sous forme d’un site React rapide et responsive qui reste fidèle au design, des petits smartphones aux grands écrans.",
+        "intro": "Le site sur lequel vous vous trouvez. Il est parti du fichier Figma d’un designer ; j’ai depuis retravaillé le design autour de ce que cherchent les recruteurs, et je l’ai réalisé sous forme d’un site React rapide et responsive en quatre langues.",
         "role": "Développeur front-end",
-        "overviewTitle": "Aperçu du projet & points techniques",
         "overview": [
           {
-            "heading": "Fidèle au design",
-            "body": "J’ai travaillé directement à partir du fichier Figma, en reprenant des maquettes la mise en page, les espacements, les couleurs et la typographie. La palette, les deux polices (Cormorant Garamond et Inter) et les points de rupture sont devenus des design tokens Tailwind v4, afin que chaque page s’appuie sur une source unique. Les éléments récurrents comme les cartes, les étiquettes, les boutons et les liens sont devenus de petits composants React, et tous les projets se trouvent dans un seul fichier de données : en ajouter un ne touche jamais à la mise en page. Là où le design laissait de la marge, comme les états au survol, le menu mobile et la navigation entre études de cas, je l’ai prolongé dans le même langage visuel : accents carmin, légers soulèvements et lignes qui se dessinent."
+            "heading": "Du fichier Figma à mon propre design",
+            "body": "La première version suivait le fichier Figma d’un designer, avec la mise en page, les espacements, les couleurs et la typographie repris directement des maquettes. La palette, les deux polices (Cormorant Garamond et Inter) et les points de rupture sont devenus des design tokens Tailwind v4, avec un thème clair et un thème sombre issus de la même source. J’ai ensuite retravaillé le design moi-même autour de ce que cherchent les recruteurs : nom, permis, langues et CV dès le premier écran, une largeur commune qui exploite les grands écrans, et une barre supérieure fixe dont la mise en évidence suit la section visible. Les éléments récurrents comme les cartes, les boutons et les liens sont de petits composants React, et tous les projets se trouvent dans un seul fichier de données : en ajouter un ne touche jamais à la mise en page."
           },
           {
             "heading": "Responsive, rapide et prêt pour la production",
-            "body": "La barre latérale fixe devient une barre supérieure avec un menu plein écran sur mobile, et chaque page a été vérifiée des petits smartphones aux grands écrans. Les images sont redimensionnées et servies en WebP, ce qui réduit leur poids d’environ 1,5 Mo à 130 Ko, et les fichiers de build mis en cache longtemps rendent les visites suivantes instantanées. Le site respecte le focus clavier et le réglage de réduction des animations, est servi avec une Content Security Policy stricte et des en-têtes de sécurité, et dispose de titres par page et d’aperçus de liens pour le partage. Disponible en français, allemand, italien et anglais, il est déployé sur Vercel sous mon propre domaine, avec un DNS chez Cloudflare."
+            "body": "Sur mobile, la barre supérieure ouvre un menu plein écran, et chaque page est vérifiée des petits smartphones aux grands écrans. Les animations utilisent la bibliothèque Motion : le nom apparaît en montant, les sections se dévoilent à leur arrivée et la frise du parcours se dessine d’elle-même ; tout cela se désactive pour les visiteurs dont le système demande moins d’animations. Les fonctions de Motion se chargent après le premier affichage, les bibliothèques sont dans leurs propres fichiers mis en cache longtemps, et les images sont servies en WebP, réduites d’environ 1,5 Mo à 130 Ko. Le site est servi avec une Content Security Policy stricte et des en-têtes de sécurité, des titres par page et une image d’aperçu pour les liens partagés, et il est déployé sur Vercel sous mon propre domaine, avec un DNS chez Cloudflare."
           }
         ],
-        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS"
+        "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",
+        "problem": "Les recruteurs passent quelques secondes sur un portfolio. Le site doit dire qui je suis, où je peux travailler et ce que j’ai construit avant tout défilement, dans les langues du marché suisse.",
+        "results": [
+          "Nom, permis, langues et CV dès le premier écran, aussi sur mobile.",
+          "Quatre langues, chacune avec sa propre adresse, plus un sitemap et des aperçus de lien.",
+          "Images réduites d’environ 1,5 Mo à 130 Ko en WebP, et une Content Security Policy stricte."
+        ],
+        "decisions": [
+          {
+            "title": "Des design tokens dans Tailwind v4",
+            "why": "Couleurs, polices et points de rupture sont définis une seule fois, donc les thèmes clair et sombre viennent de la même source."
+          },
+          {
+            "title": "Les langues se chargent à la demande",
+            "why": "L’anglais est livré avec la page ; l’allemand, le français et l’italien ne se téléchargent que si quelqu’un les ouvre."
+          },
+          {
+            "title": "Des en-têtes de sécurité sur chaque réponse",
+            "why": "Une Content Security Policy stricte et d’autres en-têtes sont définis par l’hébergeur pour chaque page."
+          }
+        ]
       }
     }
   },
@@ -128,6 +292,57 @@
     "portfolio": {
       "desktopAlt": "Page d’accueil du portfolio sur ordinateur",
       "mobileAlt": "Page d’accueil du portfolio sur mobile"
+    }
+  },
+  "aiWorkflow": {
+    "title": "Comment je travaille avec l’IA",
+    "intro": "J’utilise chaque jour des agents de code IA et je les traite comme un coéquipier rapide et infatigable : ils font une grande partie de la saisie et des recherches, tandis que je reste responsable des décisions et du résultat. Voici la méthode réelle, tirée des dépôts de mes projets, et non une liste de bonnes intentions.",
+    "steps": [
+      {
+        "title": "Planifier avant de coder",
+        "body": "Chaque projet commence par un plan écrit : FreuTransfer a un plan de projet, une étude de marché et une feuille de route par étapes ; UrConnections un plan directeur étape par étape pour quitter Supabase. L’agent construit une étape à la fois. Avant chaque étape, il explique le plan et le pourquoi ; ensuite, il me fait parcourir le code jusqu’à ce que je puisse l’expliquer moi-même."
+      },
+      {
+        "title": "Des règles claires pour l’agent",
+        "body": "Chaque dépôt contient un fichier de règles que l’agent lit en premier : le périmètre, le flux Git et une définition de « terminé ». Dans FreuTransfer, elle compte 16 points, rédigés après une revue de code qui avait trouvé 5 bugs et 5 morceaux de code inutiles, pour que les mêmes erreurs ne reviennent pas."
+      },
+      {
+        "title": "Les tests font foi",
+        "body": "Les tests sont écrits en même temps que le code. Après chaque changement, une seule commande lance le linter, une recherche de code inutilisé, la vérification des types et environ 490 tests, y compris avec un vrai Postgres et un vrai nginx en conteneur. La CI refait les mêmes vérifications à chaque push et pull request."
+      },
+      {
+        "title": "Rien ne part sans mon accord",
+        "body": "J’approuve chaque commit et chaque push. Chaque étape vit sur sa propre branche et n’arrive dans le code commun que par une pull request avec une CI au vert, et les déploiements en production attendent mon approbation."
+      },
+      {
+        "title": "Les décisions sont écrites",
+        "body": "Chaque choix important est consigné dans un Architecture Decision Record : 17 à ce jour pour FreuTransfer, de l’hébergement et des sources de données au modèle de frais et au déploiement. Quiconque arrive plus tard voit non seulement ce qui a été construit, mais aussi pourquoi."
+      },
+      {
+        "title": "L’IA cherche, je vérifie",
+        "body": "L’agent recherche les frais et les taux de change des fournisseurs ; je vérifie chaque chiffre à la source avant de le charger, et chaque prix porte son lien et la date de vérification. L’IA accélère la recherche, mais la responsabilité des faits reste la mienne."
+      },
+      {
+        "title": "Des revues complètes régulières",
+        "body": "Je mène des revues complètes du code et de la documentation selon une méthode écrite. Les résultats sont séparés : corrigé (chacun avec un test qui échouait d’abord), décisions à prendre par moi, et vérifié et correct. Dans UrConnections, un audit de code suit chaque constat avec un identifiant, une gravité et un statut sur deux passages."
+      },
+      {
+        "title": "Prudence avec les dépendances",
+        "body": "Avant d’ajouter ou de mettre à jour un paquet, sa dernière version stable est vérifiée, et un délai de 7 jours refuse toute version plus récente. Un paquet compromis ne peut pas entrer simplement parce qu’un agent l’a proposé."
+      }
+    ],
+    "team": [
+      "De la vitesse sans perdre le contrôle : l’IA fait une grande partie de la saisie, et chaque changement est quand même testé, relu et approuvé par une personne.",
+      "Un travail facile à reprendre : plans, décisions et revues vivent dans le dépôt, pas dans la tête de quelqu’un.",
+      "Le jugement métier là où il compte : décider quoi construire, vérifier les chiffres et dire non aux fonctionnalités qui ne méritent pas leur place."
+    ],
+    "sources": {
+      "freuReview": "FreuTransfer — méthode de revue",
+      "freuAdr": "FreuTransfer — 17 décisions d’architecture",
+      "freuProgress": "FreuTransfer — journal étape par étape",
+      "urcPlan": "UrConnections — plan directeur",
+      "urcAudit": "UrConnections — audit de code",
+      "hsGuide": "HarmonySmiles — guide de construction du back-end"
     }
   }
 }

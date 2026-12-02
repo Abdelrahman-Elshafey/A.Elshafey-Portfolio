@@ -1,54 +1,108 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Développeur full-stack qui crée des applications web sécurisées et évolutives avec React, TypeScript, Node.js, PostgreSQL et Docker.",
-    "caseStudyTitle": "{{name}} — Étude de cas"
+    "homeDescription": "Abdelrahman Elshafey — développeur full-stack avec le sens des affaires, en Suisse. Transforme des problèmes métier en logiciels en ligne avec TypeScript, React, Node.js et PostgreSQL, en s’appuyant sur l’IA pour livrer plus vite.",
+    "caseStudyTitle": "{{name}} — Projet"
   },
   "nav": {
     "main": "Navigation principale",
-    "home": "Accueil",
     "projects": "Projets",
-    "about": "À propos",
+    "experience": "Expérience",
+    "about": "Compétences",
     "contact": "Contact",
     "homeLink": "{{name}} — accueil",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "cv": "CV"
   },
   "language": {
     "label": "Langue"
   },
+  "links": {
+    "cv": "Télécharger le CV",
+    "cvShort": "CV (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-mail",
+    "cvIn": {
+      "en": "CV en anglais",
+      "de": "CV en allemand"
+    }
+  },
   "home": {
-    "pitchTitle": "Je crée des applications web évolutives et centrées sur l’utilisateur.",
-    "resumeLink": "Voir le CV / GitHub >",
+    "facts": "Informations clés",
     "portraitAlt": "Portrait de {{name}}",
-    "aboutTitle": "À propos & compétences",
-    "expertiseTitle": "Expertise technique & stack",
-    "aboutMe": "À propos de moi",
-    "ctaTitle": "Construisons ensemble quelque chose d’exceptionnel.",
-    "ctaText": "Disponible pour des postes full-stack et des projets web stimulants.",
-    "ctaButton": "Me contacter / Envoyer un e-mail",
+    "highlightsLabel": "En chiffres",
+    "experienceTitle": "Expérience",
+    "educationTitle": "Formation & langues",
+    "present": "aujourd’hui",
+    "aboutTitle": "Compétences",
+    "ctaTitle": "Vous cherchez un développeur qui comprend le métier ?",
+    "ctaText": "Je peux commencer immédiatement. Écrivez-moi par e-mail ou contactez-moi sur LinkedIn.",
+    "ctaButton": "M’écrire",
     "copy": "Copier",
-    "copied": "Copié ✓"
+    "copied": "Copié ✓",
+    "approachTitle": "Ma façon de travailler",
+    "approachLink": "Voir comment je travaille avec l’IA",
+    "careerTitle": "Du monde des affaires au logiciel",
+    "stackTitle": "La stack avec laquelle je livre",
+    "usedIn": "Utilisé dans",
+    "alsoUsed": "J’ai aussi utilisé",
+    "summaryButton": "Copier le profil résumé",
+    "summaryCopied": "Copié — prêt à coller",
+    "summaryLine": "TypeScript, React, Node.js et PostgreSQL ; 3 applications full-stack livrées ; plus de 5 ans en comptabilité, vente et à la tête de mes propres activités."
   },
   "projects": {
     "title": "Projets",
-    "intro": "Une archive complète d’applications web, de projets full-stack et de projets personnels concrets."
+    "intro": "Trois applications full-stack que j’ai développées et mises en production, dont une en équipe, ainsi que ce site. Deux tournent en ligne sur mon propre serveur.",
+    "portfolioLabel": "Ce site",
+    "portfolioTitle": "Ce portfolio est aussi un projet",
+    "portfolioNote": "Conçu et développé par moi avec React et Tailwind CSS v4, des animations Motion, quatre langues et une politique de sécurité stricte.",
+    "portfolioCase": "Voir le projet",
+    "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "Voir l’étude de cas",
+    "viewCaseStudy": "Voir le projet",
+    "teamProject": "Projet d’équipe",
     "codeOnGithub": "{{title}} : code sur GitHub",
-    "liveApp": "{{title}} : application en ligne"
+    "liveApp": "{{title}} : application en ligne",
+    "live": "En ligne"
   },
   "caseStudy": {
     "back": "Retour aux projets",
     "keyDetails": "Informations clés",
-    "role": "RÔLE",
-    "stack": "STACK TECHNIQUE",
+    "role": "Rôle",
+    "stack": "Stack technique",
     "liveApp": "Application en ligne",
     "repo": "Dépôt GitHub",
-    "showcase": "Captures d’écran / Vitrine",
-    "next": "ÉTUDE DE CAS SUIVANTE"
+    "showcase": "Captures d’écran",
+    "next": "Projet suivant",
+    "problemTitle": "Le problème",
+    "builtTitle": "Ce que j’ai construit",
+    "resultsTitle": "Résultats",
+    "decisionsTitle": "Décisions clés",
+    "nextTitle": "Prochaines étapes",
+    "architectureTitle": "Architecture",
+    "decisionLink": "Lire la décision"
   },
-  "footer": {
-    "tagline": "Pensé avec soin. Construit avec précision."
+  "aiPage": {
+    "back": "Retour à « Ma façon de travailler »",
+    "meta": "FLUX DE TRAVAIL IA",
+    "stepsLabel": "La méthode",
+    "teamTitle": "Ce que cela apporte à une équipe",
+    "sourcesTitle": "À voir dans les dépôts",
+    "metaTitle": "Comment je travaille avec l’IA"
+  },
+  "demo": {
+    "title": "Essayez : comparaison en direct",
+    "intro": "Ce bloc interroge l’API publique de FreuTransfer, la même que celle du site en ligne.",
+    "amount": "Montant",
+    "direction": "Sens",
+    "provider": "Fournisseur",
+    "arrives": "Arrive",
+    "cost": "Coût total",
+    "loading": "Interrogation de l’API en direct…",
+    "error": "L’API en direct n’a pas répondu. Réessayez dans un instant ou ouvrez la comparaison complète.",
+    "source": "Données en direct de l’API FreuTransfer · taux de référence du {{date}} (BCE)",
+    "open": "Ouvrir la comparaison complète"
   }
 }

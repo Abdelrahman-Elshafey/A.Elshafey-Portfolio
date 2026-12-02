@@ -1,11 +1,7 @@
 @import 'tailwindcss';
 
-/* Short desktop screens: the fixed sidebar compacts so it never needs to scroll. */
-@custom-variant short (@media (min-width: 961px) and (max-height: 880px));
-@custom-variant shorter (@media (min-width: 961px) and (max-height: 700px));
-
 @theme {
-  /* Breakpoints (min-width). lg = the sidebar appears; below it there is a top bar. */
+  /* Breakpoints (min-width). lg = the top bar shows its section links; below it they are in a menu. */
   --breakpoint-*: initial;
   --breakpoint-sm: 600px;
   --breakpoint-md: 760px;
@@ -14,7 +10,9 @@
   --breakpoint-2xl: 1201px;
   --breakpoint-3xl: 1800px;
 
-  /* Colors */
+  /* Colors (dark; the light values are below, used when the visitor's system is light) */
+  /* Off-white, not pure white: easier on the eyes for long reading on the dark page. */
+  --color-fg: #ededed;
   --color-page: #0b0b0b;
   --color-surface: #171717;
   --color-raised: #1e1e1e;
@@ -24,17 +22,19 @@
   --color-line-strong: #414141;
   --color-soft: #d4d4d8;
   --color-muted: #a1a1aa;
-  --color-faint: #71717a;
+  --color-faint: #8a8a93;
   --color-accent: #dc2626;
+  /* The accent as text (numbers, marks): lighter on the dark page so small red text stays readable. */
+  --color-accent-text: #f87171;
   --color-accent-hover: #b91c1c;
 
   /* Type */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
   /* Motion & depth */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-glow: 0 24px 48px -28px rgb(220 38 38 / 0.45);
+  --shadow-glow: 0 24px 48px -28px rgb(0 0 0 / 0.55);
   --shadow-button: 0 10px 24px -10px rgb(220 38 38 / 0.8);
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   --animate-menu-in: menu-in 0.25s ease;
@@ -61,6 +61,31 @@
   }
 }
 
+/* Light theme: the same tokens with light values, following the visitor's system setting.
+   Outside any layer so it wins over the defaults above. */
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-fg: #0b0b0b;
+    --color-page: #fafaf9;
+    --color-surface: #ffffff;
+    --color-raised: #f4f4f5;
+    --color-sunken: #f4f4f5;
+    --color-line: #e4e4e7;
+    --color-line-hover: #d4d4d8;
+    --color-line-strong: #a1a1aa;
+    --color-soft: #3f3f46;
+    --color-muted: #52525b;
+    --color-faint: #696971;
+    --color-accent-text: #b91c1c;
+    --shadow-glow: 0 24px 48px -28px rgb(0 0 0 / 0.18);
+  }
+}
+
 @layer base {
   html {
     line-height: normal;
@@ -70,7 +95,7 @@
 
   body {
     background-color: var(--color-page);
-    color: #fff;
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

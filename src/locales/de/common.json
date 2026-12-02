@@ -1,54 +1,108 @@
 {
   "meta": {
-    "homeDescription": "Abdelrahman Hamed — Full-Stack-Entwickler für sichere, skalierbare Webanwendungen mit React, TypeScript, Node.js, PostgreSQL und Docker.",
-    "caseStudyTitle": "{{name}} — Fallstudie"
+    "homeDescription": "Abdelrahman Elshafey — Full-Stack-Entwickler mit Business-Verständnis in der Schweiz. Macht aus geschäftlichen Problemen Live-Software mit TypeScript, React, Node.js und PostgreSQL und nutzt KI für mehr Tempo.",
+    "caseStudyTitle": "{{name}} — Projekt"
   },
   "nav": {
     "main": "Hauptnavigation",
-    "home": "Start",
     "projects": "Projekte",
-    "about": "Über mich",
+    "experience": "Erfahrung",
+    "about": "Skills",
     "contact": "Kontakt",
     "homeLink": "{{name}} — Startseite",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schliessen"
+    "closeMenu": "Menü schliessen",
+    "cv": "Lebenslauf"
   },
   "language": {
     "label": "Sprache"
   },
+  "links": {
+    "cv": "Lebenslauf herunterladen",
+    "cvShort": "Lebenslauf (PDF)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-Mail",
+    "cvIn": {
+      "en": "Lebenslauf auf Englisch",
+      "de": "Lebenslauf auf Deutsch"
+    }
+  },
   "home": {
-    "pitchTitle": "Ich entwickle skalierbare und nutzerzentrierte Webanwendungen.",
-    "resumeLink": "Lebenslauf / GitHub ansehen >",
+    "facts": "Eckdaten",
     "portraitAlt": "Porträt von {{name}}",
-    "aboutTitle": "Über mich & Skills",
-    "expertiseTitle": "Technische Expertise & Stack",
-    "aboutMe": "Über mich",
-    "ctaTitle": "Lassen Sie uns gemeinsam etwas Aussergewöhnliches bauen.",
-    "ctaText": "Offen für Full-Stack-Stellen und spannende Webprojekte.",
-    "ctaButton": "Kontakt aufnehmen / E-Mail senden",
+    "highlightsLabel": "In Zahlen",
+    "experienceTitle": "Erfahrung",
+    "educationTitle": "Ausbildung & Sprachen",
+    "present": "heute",
+    "aboutTitle": "Skills",
+    "ctaTitle": "Sie suchen einen Entwickler, der das Geschäft versteht?",
+    "ctaText": "Ich kann sofort beginnen. Schreiben Sie mir eine E-Mail oder vernetzen Sie sich mit mir auf LinkedIn.",
+    "ctaButton": "E-Mail schreiben",
     "copy": "Kopieren",
-    "copied": "Kopiert ✓"
+    "copied": "Kopiert ✓",
+    "approachTitle": "So arbeite ich",
+    "approachLink": "So arbeite ich mit KI",
+    "careerTitle": "Von der Wirtschaft zur Software",
+    "stackTitle": "Mein Stack im Einsatz",
+    "usedIn": "Eingesetzt in",
+    "alsoUsed": "Ausserdem gearbeitet mit",
+    "summaryButton": "Kurzprofil kopieren",
+    "summaryCopied": "Kopiert – bereit zum Einfügen",
+    "summaryLine": "TypeScript, React, Node.js und PostgreSQL; 3 Full-Stack-Apps veröffentlicht; über 5 Jahre in Buchhaltung, Verkauf und mit eigenen Unternehmen."
   },
   "projects": {
     "title": "Projekte",
-    "intro": "Ein umfassendes Archiv mit Webanwendungen, Full-Stack-Projekten und praktischen Nebenprojekten."
+    "intro": "Drei Full-Stack-Apps, die ich entwickelt und veröffentlicht habe, eine davon im Team, dazu diese Website. Zwei laufen live auf meinem eigenen Server.",
+    "portfolioLabel": "Diese Website",
+    "portfolioTitle": "Auch dieses Portfolio ist ein Projekt",
+    "portfolioNote": "Von mir gestaltet und gebaut mit React und Tailwind CSS v4, mit Motion-Animationen, vier Sprachen und einer strikten Sicherheitsrichtlinie.",
+    "portfolioCase": "Projekt ansehen",
+    "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "Fallstudie ansehen",
+    "viewCaseStudy": "Projekt ansehen",
+    "teamProject": "Teamprojekt",
     "codeOnGithub": "{{title}}: Code auf GitHub",
-    "liveApp": "{{title}}: Live-App"
+    "liveApp": "{{title}}: Live-App",
+    "live": "Live"
   },
   "caseStudy": {
     "back": "Zurück zu den Projekten",
     "keyDetails": "Eckdaten",
-    "role": "ROLLE",
-    "stack": "TECH-STACK",
+    "role": "Rolle",
+    "stack": "Tech-Stack",
     "liveApp": "Live-App",
     "repo": "GitHub-Repo",
-    "showcase": "Screenshots / Showcase",
-    "next": "NÄCHSTE FALLSTUDIE"
+    "showcase": "Screenshots",
+    "next": "Nächstes Projekt",
+    "problemTitle": "Das Problem",
+    "builtTitle": "Was ich gebaut habe",
+    "resultsTitle": "Ergebnisse",
+    "decisionsTitle": "Wichtige Entscheide",
+    "nextTitle": "Nächste Schritte",
+    "architectureTitle": "Architektur",
+    "decisionLink": "Entscheid lesen"
   },
-  "footer": {
-    "tagline": "Durchdacht gestaltet. Präzise umgesetzt."
+  "aiPage": {
+    "back": "Zurück zu «So arbeite ich»",
+    "meta": "KI-WORKFLOW",
+    "stepsLabel": "Der Ablauf",
+    "teamTitle": "Was das für ein Team bedeutet",
+    "sourcesTitle": "In den Repositories nachsehen",
+    "metaTitle": "So arbeite ich mit KI"
+  },
+  "demo": {
+    "title": "Ausprobieren: Live-Vergleich",
+    "intro": "Dieses Feld fragt die öffentliche API von FreuTransfer ab – dieselbe, die die Live-Website nutzt.",
+    "amount": "Betrag",
+    "direction": "Richtung",
+    "provider": "Anbieter",
+    "arrives": "Kommt an",
+    "cost": "Gesamtkosten",
+    "loading": "Frage die Live-API ab …",
+    "error": "Die Live-API hat nicht geantwortet. Versuchen Sie es gleich nochmals oder öffnen Sie den vollständigen Vergleich.",
+    "source": "Live-Daten der FreuTransfer-API · Referenzkurs vom {{date}} (EZB)",
+    "open": "Vollständigen Vergleich öffnen"
   }
 }

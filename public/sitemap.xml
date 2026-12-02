@@ -160,4 +160,36 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://www.aelshafey.com/it/projects/personal-portfolio"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aelshafey.com/projects/personal-portfolio"/>
   </url>
+  <url>
+    <loc>https://www.aelshafey.com/ai-workflow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aelshafey.com/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.aelshafey.com/de/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.aelshafey.com/fr/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aelshafey.com/it/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aelshafey.com/ai-workflow"/>
+  </url>
+  <url>
+    <loc>https://www.aelshafey.com/de/ai-workflow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aelshafey.com/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.aelshafey.com/de/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.aelshafey.com/fr/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aelshafey.com/it/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aelshafey.com/ai-workflow"/>
+  </url>
+  <url>
+    <loc>https://www.aelshafey.com/fr/ai-workflow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aelshafey.com/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.aelshafey.com/de/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.aelshafey.com/fr/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aelshafey.com/it/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aelshafey.com/ai-workflow"/>
+  </url>
+  <url>
+    <loc>https://www.aelshafey.com/it/ai-workflow</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aelshafey.com/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.aelshafey.com/de/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.aelshafey.com/fr/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.aelshafey.com/it/ai-workflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aelshafey.com/ai-workflow"/>
+  </url>
 </urlset>

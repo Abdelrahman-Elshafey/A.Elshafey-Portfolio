@@ -1,14 +1,49 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import Sidebar from './Sidebar.jsx';
+import TopBar from './TopBar.jsx';
+import { pageContainer } from './ui.jsx';
 import { LANGUAGES, localizePath, stripLanguage, useLocale } from '../lib/locale.js';
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 
+// Where the visitor was on each page, kept for this browser tab: a refresh (or coming back with
+// the browser's back button from another site) returns them to that exact spot.
+const SCROLL_KEY = 'scroll:';
+
+function cameBackToThisPage() {
+  const type = performance.getEntriesByType('navigation')[0]?.type;
+  return type === 'reload' || type === 'back_forward';
+}
+
+// Restores the saved spot once, on the page the tab opens on. Fonts arriving a moment later can
+// move the text a little, so it is put back once more then, unless the visitor scrolled already.
+function restoreScroll(pathname) {
+  const saved = Number(sessionStorage.getItem(SCROLL_KEY + pathname));
+  if (!cameBackToThisPage() || !saved) return false;
+  window.scrollTo({ top: saved, behavior: 'instant' });
+  document.fonts?.ready.then(() => {
+    if (Math.abs(window.scrollY - saved) < 200) window.scrollTo({ top: saved, behavior: 'instant' });
+  });
+  return true;
+}
+
+// The site restores the spot itself, after the page has been drawn (the browser would try
+// before the texts and sections are there).
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+function useRememberScroll() {
+  useEffect(() => {
+    const save = () => sessionStorage.setItem(SCROLL_KEY + window.location.pathname, String(Math.round(window.scrollY)));
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, []);
+}
+
 // Scrolls to the section in the address (#projects, #about…) or to the top.
 // Runs on every link click (`key`), so clicking "Projects" again scrolls there again —
 // except when only the language changed: then the visitor stays where they are.
+// After a refresh it returns to the exact spot the visitor was at instead.
 // Within the same page the scroll glides (CSS smooth scrolling); arriving from another page
 // (e.g. a case study → About) it jumps straight there instead of gliding down from the top.
 // `content` is the page wrapper: while it eases in it sits a few pixels lower, so a jump
@@ -19,11 +54,14 @@ function useScrollOnNavigate(content) {
 
   useEffect(() => {
     const route = stripLanguage(pathname);
-    const page = route + hash;
-    const languageOnly = previous.current?.page === page && previous.current.pathname !== pathname;
+    const firstPage = previous.current === null;
+    // Same page, other language prefix: only the language changed. (The #section in the address
+    // follows the scroll, so it isn't compared.)
+    const languageOnly = previous.current?.route === route && previous.current.pathname !== pathname;
     const samePage = previous.current?.route === route;
-    previous.current = { page, pathname, route };
+    previous.current = { pathname, route };
     if (languageOnly) return;
+    if (firstPage && restoreScroll(pathname)) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = samePage && !reduceMotion ? 'smooth' : 'instant';
@@ -31,7 +69,10 @@ function useScrollOnNavigate(content) {
       const section = document.getElementById(hash.slice(1));
       if (!section) return;
       section.scrollIntoView({ behavior });
-      if (behavior === 'instant' && content.current) {
+      // Not when the section is too short to reach the top: the page is then scrolled to its
+      // very end, and stepping back would leave it short of the bottom once the content settles.
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (behavior === 'instant' && content.current && !atEnd) {
         const shift = new DOMMatrix(getComputedStyle(content.current).transform).m42;
         if (shift) window.scrollBy({ top: -shift, behavior: 'instant' });
       }
@@ -80,6 +121,7 @@ function usePageChange() {
 
 export default function Layout() {
   const content = useRef(null);
+  useRememberScroll();
   useScrollOnNavigate(content);
   useLanguageFromUrl();
   const { route, animate } = usePageChange();
@@ -87,18 +129,14 @@ export default function Layout() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <LanguageLinks />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-[10%] h-[600px] w-[120%] bg-[radial-gradient(50%_50%_at_50%_50%,#dc2626_0%,transparent_100%)] opacity-[0.23] blur-[80px] lg:left-[400px] lg:h-[850px] lg:w-[1100px]"
-      />
-      <Sidebar />
-      {/* The sidebar is fixed: the page starts after it (desktop) or below the top bar (mobile). */}
-      <main className="relative px-4 pb-4 pt-[89px] sm:px-6 sm:pb-6 sm:pt-[97px] lg:ml-[248px] lg:p-8 xl:ml-[280px] xl:p-10">
+      <TopBar />
+      {/* The top bar is fixed: the page starts below it. */}
+      <main className="relative pt-24 pb-6 sm:pt-28 lg:pb-10">
         {/* Keyed by page: switching pages (not sections or languages) replays the ease-in. */}
         <div
           key={route}
           ref={content}
-          className={`mx-auto max-w-[1080px] 3xl:max-w-[1240px] ${animate ? 'animate-page-in' : ''}`}>
+          className={`${pageContainer} ${animate ? 'animate-page-in' : ''}`}>
           <Outlet />
         </div>
       </main>
