@@ -73,11 +73,7 @@
     }
   ],
   "skillGroups": {
-    "business": "AI & business",
-    "frontend": "Frontend",
-    "backend": "Backend & Databases",
-    "devops": "DevOps & Deployment",
-    "tools": "Tools & Concepts"
+    "business": "AI & business"
   },
   "businessSkills": {
     "aiAgents": "AI coding agents",
@@ -181,7 +177,7 @@
           "Connecting the contact form, which is still static."
         ]
       },
-      "proofLabel": "double bookings possible: the database rejects them"
+      "proofLabel": "API endpoints I built for booking and the clinic dashboard"
     },
     "freutransfer": {
       "title": "FreuTransfer — Transfer Cost Comparer",

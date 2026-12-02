@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx';
 import CaseStudyShowcase from '../components/CaseStudyShowcase.jsx';
+import FreuTransferDemo from '../components/FreuTransferDemo.jsx';
 import { ArrowIcon, ExternalArrow, PageFooter, PageHeader, PillLink, TagList, cardClasses } from '../components/ui.jsx';
 import { getProject, projects } from '../data/projects.js';
 import { useLocale } from '../lib/locale.js';
@@ -29,7 +30,7 @@ function Section({ id, title, children }) {
   );
 }
 
-// A case study reads Problem → Architecture → What I built → Screenshots → Results → Key decisions → Next steps.
+// A case study reads Problem → (Live demo) → Architecture → What I built → Screenshots → Results → Key decisions → Next steps.
 export default function CaseStudy() {
   const { t } = useTranslation();
   const { to } = useLocale();
@@ -83,6 +84,12 @@ export default function CaseStudy() {
       <Section id="problem-title" title={t('caseStudy.problemTitle')}>
         <p className="max-w-[70ch] text-[18px] leading-[1.7] text-soft">{text('caseStudy.problem')}</p>
       </Section>
+
+      {caseStudy.demo === 'freutransfer' && (
+        <Section id="demo-title" title={t('demo.title')}>
+          <FreuTransferDemo live={project.live} />
+        </Section>
+      )}
 
       {caseStudy.architecture && (
         <Section id="architecture-title" title={t('caseStudy.architectureTitle')}>

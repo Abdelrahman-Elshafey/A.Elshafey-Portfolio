@@ -73,11 +73,7 @@
     }
   ],
   "skillGroups": {
-    "business": "KI & Business",
-    "frontend": "Frontend",
-    "backend": "Backend & Datenbanken",
-    "devops": "DevOps & Deployment",
-    "tools": "Tools & Konzepte"
+    "business": "KI & Business"
   },
   "businessSkills": {
     "aiAgents": "KI-Coding-Agents",
@@ -181,7 +177,7 @@
           "Das Kontaktformular anbinden, das noch statisch ist."
         ]
       },
-      "proofLabel": "Doppelbuchungen möglich: die Datenbank lehnt sie ab"
+      "proofLabel": "API-Endpunkte, die ich für Buchung und Praxis-Dashboard gebaut habe"
     },
     "freutransfer": {
       "title": "FreuTransfer — Überweisungskosten-Vergleich",

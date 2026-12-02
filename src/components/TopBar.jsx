@@ -1,0 +1,177 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import Logo from './Logo.jsx';
+import { profile } from '../data/profile.js';
+import { useLocale } from '../lib/locale.js';
+import { useActiveSection } from '../lib/useActiveSection.js';
+import downloadIcon from '../assets/icons/download.svg';
+
+const DESKTOP_QUERY = '(min-width: 961px)';
+const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
+
+// Everything is one page: the links scroll to its sections. The highlighted item follows
+// the section in view; on a case-study page ("/projects/<slug>") it's Projects.
+const SECTION_IDS = ['projects', 'experience', 'about', 'contact'];
+const navItems = [
+  { key: 'projects', to: '/#projects', isActive: (path, section) => section === 'projects' || path.startsWith('/projects/') },
+  { key: 'experience', to: '/#experience', isActive: (_, section) => section === 'experience' },
+  { key: 'about', to: '/#about', isActive: (_, section) => section === 'about' },
+  { key: 'contact', to: '/#contact', isActive: (_, section) => section === 'contact' },
+];
+
+const socialLinks = [
+  { key: 'linkedin', href: profile.links.linkedin },
+  { key: 'github', href: profile.links.github },
+];
+
+// A slim bar fixed at the top: name on the left, the sections in the middle, the CV on the right.
+// Below 961px the sections move into a full-screen menu behind the menu button.
+export default function TopBar() {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const { path, to } = useLocale();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const section = useActiveSection(SECTION_IDS, path === '/');
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  // While the menu is open: lock the page scroll, close on Escape,
+  // and close it if the window grows to the desktop layout.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const close = () => setMenuOpen(false);
+    const onKey = (event) => event.key === 'Escape' && close();
+    const onResize = (event) => event.matches && close();
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onResize);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onResize);
+    };
+  }, [menuOpen]);
+
+  return (
+    <header
+      data-open={menuOpen}
+      className="group/bar fixed inset-x-0 top-0 z-20 border-b border-line bg-page/85 backdrop-blur-[14px] data-[open=true]:bottom-0 data-[open=true]:bg-page"
+    >
+      <div className="mx-auto flex h-16 max-w-[1144px] items-center gap-4 px-4 sm:px-6 lg:px-8 3xl:max-w-[1304px]">
+        <Link
+          to={to('/')}
+          aria-label={t('nav.homeLink', { name: profile.name })}
+          className="group flex min-w-0 items-center gap-3 rounded-lg"
+        >
+          <Logo className="size-9 shrink-0 transition-[scale] duration-300 ease-out-soft group-hover:scale-[1.05]" />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate text-[14px] font-semibold">{profile.name}</span>
+            <span className="truncate text-[12px] text-muted">{t('content:profile.role')}</span>
+          </span>
+        </Link>
+
+        <nav aria-label={t('nav.main')} className="mx-auto hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {navItems.map((item) => {
+              const active = item.isActive(path, section);
+              return (
+                <li key={item.key}>
+                  <Link
+                    to={to(item.to)}
+                    aria-current={active ? 'true' : undefined}
+                    className={`relative rounded-full px-3.5 py-2 text-[14px] transition-colors duration-200 ${
+                      active ? 'font-medium text-fg' : 'text-muted hover:text-fg'
+                    }`}
+                  >
+                    {t(`nav.${item.key}`)}
+                    {active && (
+                      <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-[3px] h-0.5 rounded-full bg-accent" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+          <a
+            href={profile.cv}
+            download={cvFile}
+            className="group hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-white transition-[background-color,box-shadow] duration-200 hover:bg-accent-hover hover:shadow-button sm:inline-flex"
+          >
+            {t('nav.cv')}
+            <img src={downloadIcon} alt="" width="14" height="14" />
+          </a>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex size-10 cursor-pointer flex-col justify-center gap-1.5 rounded-full border border-line px-[11px] transition-colors hover:border-line-strong lg:hidden"
+          >
+            <span className="sr-only">{menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}</span>
+            <span className="block h-[1.5px] bg-fg transition-transform duration-250 group-data-[open=true]/bar:translate-y-[3.75px] group-data-[open=true]/bar:rotate-45" />
+            <span className="block h-[1.5px] bg-fg transition-transform duration-250 group-data-[open=true]/bar:-translate-y-[3.75px] group-data-[open=true]/bar:-rotate-45" />
+          </button>
+        </div>
+      </div>
+
+      {/* The phone and tablet menu: big section links, then the ways to reach me. */}
+      <div
+        id="site-menu"
+        className="hidden h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto px-4 pt-8 pb-10 group-data-[open=true]/bar:flex group-data-[open=true]/bar:animate-menu-in sm:px-6 lg:hidden"
+      >
+        <nav aria-label={t('nav.main')}>
+          <ul className="flex flex-col">
+            {navItems.map((item) => {
+              const active = item.isActive(path, section);
+              return (
+                <li key={item.key} className="border-b border-line">
+                  <Link
+                    to={to(item.to)}
+                    aria-current={active ? 'true' : undefined}
+                    className={`flex items-center justify-between py-4 font-serif text-[30px] leading-none ${active ? 'text-fg' : 'text-soft'}`}
+                  >
+                    {t(`nav.${item.key}`)}
+                    {active && <span aria-hidden="true" className="size-2 rounded-full bg-accent" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="flex flex-col gap-3">
+          <a
+            href={profile.cv}
+            download={cvFile}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-[15px] font-medium text-white"
+          >
+            {t('links.cv')}
+            <img src={downloadIcon} alt="" width="16" height="16" />
+          </a>
+          <div className="grid grid-cols-2 gap-3">
+            {socialLinks.map((link) => (
+              <a
+                key={link.key}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-4 py-3 text-[15px] text-soft"
+              >
+                {t(`links.${link.key}`)} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

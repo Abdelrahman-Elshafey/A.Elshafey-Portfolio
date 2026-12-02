@@ -5,14 +5,14 @@
   },
   "nav": {
     "main": "Navigation principale",
-    "home": "Accueil",
     "projects": "Projets",
     "experience": "Expérience",
     "about": "Compétences",
     "contact": "Contact",
     "homeLink": "{{name}} — accueil",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "cv": "CV"
   },
   "language": {
     "label": "Langue"
@@ -39,7 +39,14 @@
     "copy": "Copier",
     "copied": "Copié ✓",
     "approachTitle": "Ma façon de travailler",
-    "approachLink": "Voir comment je travaille avec l’IA"
+    "approachLink": "Voir comment je travaille avec l’IA",
+    "careerTitle": "Du monde des affaires au logiciel",
+    "stackTitle": "La stack avec laquelle je livre",
+    "usedIn": "Utilisé dans",
+    "alsoUsed": "J’ai aussi utilisé",
+    "summaryButton": "Copier un résumé pour le manager qui recrute",
+    "summaryCopied": "Copié — collez-le dans un e-mail ou votre ATS",
+    "summaryLine": "TypeScript, React, Node.js et PostgreSQL ; 3 applications full-stack livrées ; plus de 5 ans en comptabilité, vente et à la tête de mes propres activités."
   },
   "projects": {
     "title": "Projets",
@@ -79,5 +86,18 @@
     "teamTitle": "Ce que cela apporte à une équipe",
     "sourcesTitle": "À voir dans les dépôts",
     "metaTitle": "Comment je travaille avec l’IA"
+  },
+  "demo": {
+    "title": "Essayez : comparaison en direct",
+    "intro": "Ce bloc interroge l’API publique de FreuTransfer, la même que celle du site en ligne.",
+    "amount": "Montant",
+    "direction": "Sens",
+    "provider": "Fournisseur",
+    "arrives": "Arrive",
+    "cost": "Coût total",
+    "loading": "Interrogation de l’API en direct…",
+    "error": "L’API en direct n’a pas répondu. Réessayez dans un instant ou ouvrez la comparaison complète.",
+    "source": "Données en direct de l’API FreuTransfer · taux de référence du {{date}} (BCE)",
+    "open": "Ouvrir la comparaison complète"
   }
 }

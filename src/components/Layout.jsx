@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import Sidebar from './Sidebar.jsx';
+import TopBar from './TopBar.jsx';
 import { LANGUAGES, localizePath, stripLanguage, useLocale } from '../lib/locale.js';
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
@@ -87,9 +87,9 @@ export default function Layout() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <LanguageLinks />
-      <Sidebar />
-      {/* The sidebar is fixed: the page starts after it (desktop) or below the top bar (mobile). */}
-      <main className="relative px-4 pb-4 pt-[89px] sm:px-6 sm:pb-6 sm:pt-[97px] lg:ml-[248px] lg:p-8 xl:ml-[280px] xl:p-10">
+      <TopBar />
+      {/* The top bar is fixed: the page starts below it. */}
+      <main className="relative px-4 pt-24 pb-6 sm:px-6 sm:pt-28 lg:px-8 lg:pb-10">
         {/* Keyed by page: switching pages (not sections or languages) replays the ease-in. */}
         <div
           key={route}

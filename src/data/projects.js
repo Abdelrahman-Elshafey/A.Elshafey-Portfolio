@@ -6,6 +6,7 @@
 // - `proof` is the one number on the card (its label is translated: projects.<slug>.proofLabel).
 // - `caseStudy` (optional) gives the project its own page at /projects/<slug>.
 //   `decisionLinks` go with caseStudy.decisions in content.json, in the same order.
+//   `demo` adds a live demo section (only 'freutransfer' exists).
 //   `architecture` is the diagram: a list of steps from left to right, each with one or more boxes.
 // - Leave `github` or `live` as null to hide that button.
 // - `team: true` marks a team project; `minor: true` shows it as a short note, not a card.
@@ -36,6 +37,7 @@ export const projects = [
         'Cloudflare Tunnel',
       ],
       showcase: 'freutransfer',
+      demo: 'freutransfer',
       decisionLinks: [
         `${github}/FreuTransfer/blob/main/docs/adr/0003-no-wise-data-frankfurter-and-manual.md`,
         `${github}/FreuTransfer/blob/main/docs/adr/0004-public-access-via-cloudflare-tunnel.md`,
@@ -100,7 +102,7 @@ export const projects = [
     live: null,
     team: true,
     preview: 'harmonysmiles',
-    proof: '0',
+    proof: '12',
     caseStudy: {
       stack: ['TypeScript', 'Node.js', 'Express 5', 'PostgreSQL', 'Zod', 'JWT', 'bcrypt', 'Bootstrap 5', 'Render'],
       showcase: 'harmonysmiles',

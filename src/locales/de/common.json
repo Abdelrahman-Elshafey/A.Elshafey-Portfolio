@@ -5,14 +5,14 @@
   },
   "nav": {
     "main": "Hauptnavigation",
-    "home": "Start",
     "projects": "Projekte",
     "experience": "Erfahrung",
     "about": "Skills",
     "contact": "Kontakt",
     "homeLink": "{{name}} — Startseite",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schliessen"
+    "closeMenu": "Menü schliessen",
+    "cv": "Lebenslauf"
   },
   "language": {
     "label": "Sprache"
@@ -39,7 +39,14 @@
     "copy": "Kopieren",
     "copied": "Kopiert ✓",
     "approachTitle": "So arbeite ich",
-    "approachLink": "So arbeite ich mit KI"
+    "approachLink": "So arbeite ich mit KI",
+    "careerTitle": "Von der Wirtschaft zur Software",
+    "stackTitle": "Mein Stack im Einsatz",
+    "usedIn": "Eingesetzt in",
+    "alsoUsed": "Ausserdem gearbeitet mit",
+    "summaryButton": "Kurzprofil für den Hiring Manager kopieren",
+    "summaryCopied": "Kopiert – einfach in eine E-Mail oder Ihr ATS einfügen",
+    "summaryLine": "TypeScript, React, Node.js und PostgreSQL; 3 Full-Stack-Apps veröffentlicht; über 5 Jahre in Buchhaltung, Verkauf und mit eigenen Unternehmen."
   },
   "projects": {
     "title": "Projekte",
@@ -79,5 +86,18 @@
     "teamTitle": "Was das für ein Team bedeutet",
     "sourcesTitle": "In den Repositories nachsehen",
     "metaTitle": "So arbeite ich mit KI"
+  },
+  "demo": {
+    "title": "Ausprobieren: Live-Vergleich",
+    "intro": "Dieses Feld fragt die öffentliche API von FreuTransfer ab – dieselbe, die die Live-Website nutzt.",
+    "amount": "Betrag",
+    "direction": "Richtung",
+    "provider": "Anbieter",
+    "arrives": "Kommt an",
+    "cost": "Gesamtkosten",
+    "loading": "Frage die Live-API ab …",
+    "error": "Die Live-API hat nicht geantwortet. Versuchen Sie es gleich nochmals oder öffnen Sie den vollständigen Vergleich.",
+    "source": "Live-Daten der FreuTransfer-API · Referenzkurs vom {{date}} (EZB)",
+    "open": "Vollständigen Vergleich öffnen"
   }
 }

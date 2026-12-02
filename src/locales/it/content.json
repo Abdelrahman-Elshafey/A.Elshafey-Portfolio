@@ -73,11 +73,7 @@
     }
   ],
   "skillGroups": {
-    "business": "IA & business",
-    "frontend": "Front-end",
-    "backend": "Back-end & database",
-    "devops": "DevOps & deploy",
-    "tools": "Strumenti & concetti"
+    "business": "IA & business"
   },
   "businessSkills": {
     "aiAgents": "Agenti di coding IA",
@@ -181,7 +177,7 @@
           "Collegare il modulo di contatto, ancora statico."
         ]
       },
-      "proofLabel": "doppie prenotazioni possibili: il database le rifiuta"
+      "proofLabel": "endpoint API che ho costruito per le prenotazioni e la dashboard"
     },
     "freutransfer": {
       "title": "FreuTransfer — Confronto costi di trasferimento",

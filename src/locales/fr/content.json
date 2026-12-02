@@ -73,11 +73,7 @@
     }
   ],
   "skillGroups": {
-    "business": "IA & business",
-    "frontend": "Front-end",
-    "backend": "Back-end & bases de données",
-    "devops": "DevOps & déploiement",
-    "tools": "Outils & concepts"
+    "business": "IA & business"
   },
   "businessSkills": {
     "aiAgents": "Agents de code IA",
@@ -181,7 +177,7 @@
           "Connecter le formulaire de contact, encore statique."
         ]
       },
-      "proofLabel": "double réservation possible : la base de données la refuse"
+      "proofLabel": "points d’accès API que j’ai construits pour la réservation et le tableau de bord"
     },
     "freutransfer": {
       "title": "FreuTransfer — Comparateur de frais de transfert",

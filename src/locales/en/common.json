@@ -5,14 +5,14 @@
   },
   "nav": {
     "main": "Main",
-    "home": "Home",
     "projects": "Projects",
     "experience": "Experience",
     "about": "Skills",
     "contact": "Contact",
     "homeLink": "{{name}} — home",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "cv": "CV"
   },
   "language": {
     "label": "Language"
@@ -39,7 +39,14 @@
     "copy": "Copy",
     "copied": "Copied ✓",
     "approachTitle": "How I work",
-    "approachLink": "See how I build with AI"
+    "approachLink": "See how I build with AI",
+    "careerTitle": "From business to software",
+    "stackTitle": "Stack I ship with",
+    "usedIn": "Used in",
+    "alsoUsed": "Also worked with",
+    "summaryButton": "Copy a summary for your hiring manager",
+    "summaryCopied": "Copied — paste it into an email or your ATS",
+    "summaryLine": "TypeScript, React, Node.js and PostgreSQL; 3 full-stack apps shipped; 5+ years in accounting, sales and running my own businesses."
   },
   "projects": {
     "title": "Projects",
@@ -79,5 +86,18 @@
     "teamTitle": "What this means for a team",
     "sourcesTitle": "See it in the repositories",
     "metaTitle": "How I build with AI"
+  },
+  "demo": {
+    "title": "Try it: live comparison",
+    "intro": "This box asks FreuTransfer’s public API, the same one the live site uses.",
+    "amount": "Amount",
+    "direction": "Direction",
+    "provider": "Provider",
+    "arrives": "Arrives",
+    "cost": "Total cost",
+    "loading": "Asking the live API…",
+    "error": "The live API didn’t answer. Try again in a moment, or open the full comparison.",
+    "source": "Live data from the FreuTransfer API · reference rate of {{date}} (ECB)",
+    "open": "Open the full comparison"
   }
 }

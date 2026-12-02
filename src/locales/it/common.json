@@ -5,14 +5,14 @@
   },
   "nav": {
     "main": "Navigazione principale",
-    "home": "Home",
     "projects": "Progetti",
     "experience": "Esperienza",
     "about": "Competenze",
     "contact": "Contatti",
     "homeLink": "{{name}} — home",
     "openMenu": "Apri il menu",
-    "closeMenu": "Chiudi il menu"
+    "closeMenu": "Chiudi il menu",
+    "cv": "CV"
   },
   "language": {
     "label": "Lingua"
@@ -39,7 +39,14 @@
     "copy": "Copia",
     "copied": "Copiato ✓",
     "approachTitle": "Come lavoro",
-    "approachLink": "Scopri come lavoro con l’IA"
+    "approachLink": "Scopri come lavoro con l’IA",
+    "careerTitle": "Dal business al software",
+    "stackTitle": "Lo stack con cui lavoro",
+    "usedIn": "Usato in",
+    "alsoUsed": "Ho usato anche",
+    "summaryButton": "Copia un riepilogo per chi seleziona",
+    "summaryCopied": "Copiato — incollalo in un’e-mail o nel tuo ATS",
+    "summaryLine": "TypeScript, React, Node.js e PostgreSQL; 3 app full-stack pubblicate; oltre 5 anni in contabilità, vendite e attività in proprio."
   },
   "projects": {
     "title": "Progetti",
@@ -79,5 +86,18 @@
     "teamTitle": "Cosa significa per un team",
     "sourcesTitle": "Da vedere nei repository",
     "metaTitle": "Come lavoro con l’IA"
+  },
+  "demo": {
+    "title": "Provalo: confronto dal vivo",
+    "intro": "Questo riquadro interroga l’API pubblica di FreuTransfer, la stessa usata dal sito online.",
+    "amount": "Importo",
+    "direction": "Direzione",
+    "provider": "Fornitore",
+    "arrives": "Arriva",
+    "cost": "Costo totale",
+    "loading": "Interrogo l’API dal vivo…",
+    "error": "L’API dal vivo non ha risposto. Riprova tra poco o apri il confronto completo.",
+    "source": "Dati dal vivo dell’API FreuTransfer · tasso di riferimento del {{date}} (BCE)",
+    "open": "Apri il confronto completo"
   }
 }

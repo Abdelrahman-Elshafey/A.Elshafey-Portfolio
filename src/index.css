@@ -1,11 +1,7 @@
 @import 'tailwindcss';
 
-/* Short desktop screens: the fixed sidebar compacts so it never needs to scroll. */
-@custom-variant short (@media (min-width: 961px) and (max-height: 880px));
-@custom-variant shorter (@media (min-width: 961px) and (max-height: 700px));
-
 @theme {
-  /* Breakpoints (min-width). lg = the sidebar appears; below it there is a top bar. */
+  /* Breakpoints (min-width). lg = the top bar shows its section links; below it they are in a menu. */
   --breakpoint-*: initial;
   --breakpoint-sm: 600px;
   --breakpoint-md: 760px;

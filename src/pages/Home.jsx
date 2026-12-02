@@ -3,10 +3,10 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import { ArrowIcon, ExternalArrow, IconButton, MutedIcon, PageFooter, PillLink, TagList, Underline } from '../components/ui.jsx';
-import { approach, education, experience, highlights, profile, skillGroups } from '../data/profile.js';
+import { ArrowIcon, ExternalArrow, IconButton, MutedIcon, PageFooter, PillLink, Underline } from '../components/ui.jsx';
+import { approach, businessSkills, coreStack, education, experience, highlights, otherTools, profile } from '../data/profile.js';
 import { projects } from '../data/projects.js';
-import { useLocale } from '../lib/locale.js';
+import { localizePath, useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
 import portrait from '../assets/images/portrait.webp';
 import activeDot from '../assets/icons/active-dot.svg';
@@ -18,8 +18,9 @@ import arrowWhite from '../assets/icons/arrow-white.svg';
 // Serif only for the name and the section titles; everything else is Inter.
 const sectionTitle = 'font-serif text-[34px] leading-[1.15] sm:text-[44px]';
 const groupLabel = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
-const sectionClasses = 'flex scroll-mt-[89px] flex-col gap-6 sm:gap-8 lg:scroll-mt-8';
+const sectionClasses = 'flex scroll-mt-24 flex-col gap-6 sm:gap-8';
 const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 
 function CopyEmailButton({ email }) {
   const { t } = useTranslation();
@@ -55,6 +56,58 @@ function CopyEmailButton({ email }) {
       >
         {copied ? t('home.copied') : t('home.copy')}
       </span>
+    </button>
+  );
+}
+
+// Copies a three-line summary (who, proof, links) that a recruiter can paste into an email
+// to the hiring manager or into their applicant tracking system. In the page's language.
+function CopySummaryButton() {
+  const { t } = useTranslation();
+  const { lang } = useLocale();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 2500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copy() {
+    const site = SITE_URL || window.location.origin;
+    const facts = ['location', 'permit', 'languages'].map((key) => t(`content:profile.${key}`)).join(' · ');
+    const summary = [
+      `${profile.name} — ${t('content:profile.subtitle')} (${facts})`,
+      t('home.summaryLine'),
+      `Portfolio: ${site}${localizePath('/', lang)} · ${t('links.cvShort')}: ${site}${profile.cv} · LinkedIn: ${profile.links.linkedin}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked (old browser or no permission): nothing to undo, the button just stays as it is.
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="group inline-flex cursor-pointer items-center gap-2 rounded-full text-[13px] font-medium text-muted transition-colors hover:text-fg"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-[1.8]">
+        {copied ? (
+          <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+        ) : (
+          <>
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" strokeLinecap="round" />
+          </>
+        )}
+      </svg>
+      <Underline>
+        <span aria-live="polite">{copied ? t('home.summaryCopied') : t('home.summaryButton')}</span>
+      </Underline>
     </button>
   );
 }
@@ -107,6 +160,7 @@ function Intro() {
             <MutedIcon src={githubIcon} size="18" />
           </IconButton>
         </div>
+        <CopySummaryButton />
       </div>
       <img
         className="hidden md:block md:size-[200px] lg:size-[240px]"
@@ -147,7 +201,7 @@ function Approach() {
     <section
       id="approach"
       aria-labelledby="approach-title"
-      className="flex scroll-mt-[89px] flex-col gap-4 border-y border-line py-6 md:flex-row md:items-center md:justify-between lg:scroll-mt-8"
+      className="flex scroll-mt-24 flex-col gap-4 border-y border-line py-6 md:flex-row md:items-center md:justify-between"
     >
       <div className="flex flex-col gap-1.5">
         <h2 id="approach-title" className={groupLabel}>
@@ -228,72 +282,112 @@ function Period({ start, end }) {
   );
 }
 
+// The career change at a glance: oldest to newest, left to right (top to bottom on phones),
+// ending with the developer role. Education and languages follow in one row.
 function Experience() {
   const { t } = useTranslation();
   const languages = t('content:spokenLanguages', { returnObjects: true });
+  const steps = [...experience].reverse();
 
   return (
     <section id="experience" className={sectionClasses} aria-labelledby="experience-title">
       <h2 id="experience-title" className={sectionTitle}>
         {t('home.experienceTitle')}
       </h2>
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div className="flex flex-col gap-6">
-          <h3 className={groupLabel}>{t('home.workTitle')}</h3>
-          <ol className="flex flex-col gap-7 border-l border-line pl-6">
-            {experience.map((item, index) => (
+      <div className="flex flex-col gap-6">
+        <h3 className={groupLabel}>{t('home.careerTitle')}</h3>
+        <ol className="grid grid-cols-1 gap-7 border-l border-line pl-6 lg:grid-cols-4 lg:gap-8 lg:border-t lg:border-l-0 lg:pt-7 lg:pl-0">
+          {steps.map((item, index) => {
+            const current = index === steps.length - 1;
+            return (
               <li key={item.key} className="relative flex flex-col gap-1.5">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-[5px] -left-[28.5px] size-2 rounded-full ${index === 0 ? 'bg-accent' : 'bg-line-strong'}`}
+                  className={`absolute top-[5px] -left-[28.5px] rounded-full lg:-top-[32.5px] lg:left-0 ${
+                    current ? 'size-2.5 bg-accent ring-4 ring-accent/15' : 'size-2 bg-line-strong'
+                  }`}
                 />
                 <Period start={item.start} end={item.end} />
-                <h4 className="text-[16px] font-semibold">
-                  {t(`content:experience.${item.key}.role`)}
-                  <span className="font-normal text-muted"> · {t(`content:experience.${item.key}.org`)}</span>
-                </h4>
+                <h4 className="text-[16px] font-semibold leading-[1.35]">{t(`content:experience.${item.key}.role`)}</h4>
+                <p className="text-[13px] text-muted">{t(`content:experience.${item.key}.org`)}</p>
                 <p className="text-[14px] leading-[1.6] text-muted">{t(`content:experience.${item.key}.detail`)}</p>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
+      </div>
 
-        <div className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 gap-8 border-t border-line pt-8 md:grid-cols-2 md:gap-12">
+        <div className="flex flex-col gap-3">
           <h3 className={groupLabel}>{t('home.educationTitle')}</h3>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <Period start={education.start} end={education.end} />
             <h4 className="text-[16px] font-semibold">{t(`content:education.${education.key}.degree`)}</h4>
             <p className="text-[14px] leading-[1.6] text-muted">{t(`content:education.${education.key}.school`)}</p>
           </div>
-          <ul className="flex flex-col divide-y divide-line border-y border-line">
-            {languages.map((language) => (
-              <li key={language.name} className="flex items-center justify-between gap-3 py-2.5 text-[14px]">
-                <span>{language.name}</span>
-                <span className="text-[13px] text-muted">{language.level}</span>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 self-end">
+          {languages.map((language) => (
+            <li key={language.name} className="flex flex-col">
+              <span className="text-[15px] font-medium">{language.name}</span>
+              <span className="text-[13px] text-muted">{language.level}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
+// "Stack I ship with": each core technology links to the projects that use it,
+// then one line each for AI & business and for the other tools.
 function Skills() {
   const { t } = useTranslation();
+  const { to } = useLocale();
+  const projectName = (slug) => t(`content:projects.${slug}.title`).split(' — ')[0];
+
   return (
     <section id="about" className={sectionClasses} aria-labelledby="about-title">
       <h2 id="about-title" className={sectionTitle}>
         {t('home.aboutTitle')}
       </h2>
-      <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
-        {skillGroups.map((group) => (
-          <div key={group.key} className="flex flex-col gap-3">
-            <h3 className={groupLabel}>{t(`content:skillGroups.${group.key}`)}</h3>
-            <TagList items={group.translate ? group.skills.map((key) => t(`content:businessSkills.${key}`)) : group.skills} />
-          </div>
-        ))}
+      <div className="flex flex-col gap-4">
+        <h3 className={groupLabel}>{t('home.stackTitle')}</h3>
+        <ul className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2 xl:grid-cols-3">
+          {coreStack.map((tech) => (
+            <li key={tech.name} className="flex flex-col gap-1 border-b border-line py-3.5">
+              <span className="text-[16px] font-semibold">{tech.name}</span>
+              <span className="text-[13px] text-muted">
+                <span className="sr-only">{t('home.usedIn')}: </span>
+                {tech.projects.map((slug, index) => (
+                  <span key={slug}>
+                    {index > 0 && (
+                      <span aria-hidden="true" className="px-1.5 text-faint">
+                        ·
+                      </span>
+                    )}
+                    <Link to={to(`/projects/${slug}`)} className="group transition-colors hover:text-fg">
+                      <Underline>{projectName(slug)}</Underline>
+                    </Link>
+                  </span>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
+      <dl className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12">
+        <div className="flex flex-col gap-1.5">
+          <dt className={groupLabel}>{t('content:skillGroups.business')}</dt>
+          <dd className="text-[15px] leading-[1.7] text-soft">
+            {businessSkills.map((key) => t(`content:businessSkills.${key}`)).join(' · ')}
+          </dd>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <dt className={groupLabel}>{t('home.alsoUsed')}</dt>
+          <dd className="text-[15px] leading-[1.7] text-soft">{otherTools.join(' · ')}</dd>
+        </div>
+      </dl>
     </section>
   );
 }
@@ -304,7 +398,7 @@ function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="flex scroll-mt-[89px] flex-col gap-6 border-t border-line pt-12 lg:scroll-mt-8"
+      className="flex scroll-mt-24 flex-col gap-6 border-t border-line pt-12"
     >
       <div className="flex flex-col gap-3">
         <h2 id="contact-title" className={sectionTitle}>
@@ -332,6 +426,7 @@ function Contact() {
         </PillLink>
         <CopyEmailButton email={profile.email} />
       </div>
+      <CopySummaryButton />
     </section>
   );
 }

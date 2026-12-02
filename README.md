@@ -30,7 +30,7 @@ built, how I work with AI, and how to reach me. In English, German, French and I
 | Path | Purpose |
 |---|---|
 | `src/pages` | Home, case study and "How I build with AI" pages |
-| `src/components` | Layout, sidebar, cards, logo and other shared pieces |
+| `src/components` | Layout, top bar, cards, logo, the FreuTransfer live demo and other shared pieces |
 | `src/data` | Profile, experience, skills and projects (links, tags, stacks) |
 | `src/locales/<lang>` | All texts: `common.json` for the interface, `content.json` for the content |
 | `public` | CV, sitemap, robots.txt, icons and the link-preview image |

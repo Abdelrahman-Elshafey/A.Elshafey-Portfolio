@@ -32,49 +32,35 @@ export const education = { key: 'bachelor', start: '2014', end: '2018' };
 // The three ideas in "How I work"; texts in src/locales/*/content.json (approach.<key>).
 export const approach = ['business', 'ownership', 'ai'];
 
-// Group names are translated (skillGroups.<key>); technology names stay as they are.
-// A group with `translate: true` lists keys whose texts live in content.json (businessSkills.<key>).
-export const skillGroups = [
-  {
-    key: 'business',
-    translate: true,
-    skills: ['aiAgents', 'multiModel', 'requirements', 'accounting', 'payroll', 'sales', 'ecommerce'],
-  },
-  {
-    key: 'frontend',
-    skills: [
-      'React',
-      'TypeScript',
-      'JavaScript (ES6+)',
-      'Tailwind CSS',
-      'TanStack Query',
-      'React Router',
-      'React Hook Form',
-      'HTML5',
-      'CSS3',
-    ],
-  },
-  {
-    key: 'backend',
-    skills: [
-      'Node.js',
-      'Express',
-      'PostgreSQL',
-      'Kysely',
-      'Prisma',
-      'REST APIs',
-      'Zod',
-      'Auth & Sessions',
-      'OAuth 2.0',
-      'S3 Storage',
-    ],
-  },
-  {
-    key: 'devops',
-    skills: ['Docker', 'GitHub Actions (CI/CD)', 'Linux VPS', 'Nginx', 'Caddy', 'Cloudflare'],
-  },
-  {
-    key: 'tools',
-    skills: ['Vitest', 'Testcontainers', 'Git', 'Postman', 'ESLint', 'Monorepos', 'Web Security'],
-  },
+// "Stack I ship with": the core technologies, each with the projects (slugs) that use it.
+// Names stay as they are in every language; the project names come from content.json.
+export const coreStack = [
+  { name: 'TypeScript', projects: ['freutransfer', 'urconnection', 'harmonysmiles'] },
+  { name: 'React', projects: ['freutransfer', 'urconnection', 'personal-portfolio'] },
+  { name: 'Node.js & Express', projects: ['freutransfer', 'urconnection', 'harmonysmiles'] },
+  { name: 'PostgreSQL', projects: ['freutransfer', 'urconnection', 'harmonysmiles'] },
+  { name: 'Zod', projects: ['freutransfer', 'urconnection', 'harmonysmiles'] },
+  { name: 'Tailwind CSS', projects: ['freutransfer', 'urconnection', 'personal-portfolio'] },
+  { name: 'Docker', projects: ['freutransfer', 'urconnection'] },
+  { name: 'Vitest', projects: ['freutransfer', 'urconnection'] },
+  { name: 'GitHub Actions', projects: ['freutransfer', 'urconnection'] },
 ];
+
+// The other tools I have used, listed in one line.
+export const otherTools = [
+  'TanStack Query',
+  'React Hook Form',
+  'React Router',
+  'Prisma',
+  'Kysely',
+  'OAuth 2.0',
+  'S3 storage',
+  'Testcontainers',
+  'Nginx',
+  'Caddy',
+  'Cloudflare',
+  'Linux VPS',
+];
+
+// The "AI & business" line; texts in content.json (businessSkills.<key>).
+export const businessSkills = ['aiAgents', 'multiModel', 'requirements', 'accounting', 'payroll', 'sales', 'ecommerce'];
