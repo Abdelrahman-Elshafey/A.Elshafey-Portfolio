@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeDescription": "Abdelrahman Elshafey — business-minded Full-Stack Developer in Switzerland. Turns business problems into live software with TypeScript, React, Node.js and PostgreSQL, using AI to ship faster.",
-    "caseStudyTitle": "{{name}} — Case Study"
+    "caseStudyTitle": "{{name}} — Project"
   },
   "nav": {
     "main": "Main",
@@ -47,19 +47,21 @@
     "stackTitle": "Stack I ship with",
     "usedIn": "Used in",
     "alsoUsed": "Also worked with",
-    "summaryButton": "Copy a summary for your hiring manager",
-    "summaryCopied": "Copied — paste it into an email or your ATS",
+    "summaryButton": "Copy short profile",
+    "summaryCopied": "Copied — ready to paste",
     "summaryLine": "TypeScript, React, Node.js and PostgreSQL; 3 full-stack apps shipped; 5+ years in accounting, sales and running my own businesses."
   },
   "projects": {
     "title": "Projects",
     "intro": "Three full-stack apps I built and shipped, one of them in a team, plus this website. Two run live on my own server.",
-    "portfolioNote": "This website is a project too: React, Tailwind CSS v4 and four languages.",
-    "portfolioCase": "Case study",
+    "portfolioLabel": "This website",
+    "portfolioTitle": "This portfolio is a project too",
+    "portfolioNote": "Designed and built by me in React and Tailwind CSS v4, with Motion animations, four languages and a strict security policy.",
+    "portfolioCase": "View project",
     "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "View case study",
+    "viewCaseStudy": "View project",
     "teamProject": "Team project",
     "codeOnGithub": "{{title}}: code on GitHub",
     "liveApp": "{{title}}: live app",
@@ -73,7 +75,7 @@
     "liveApp": "Live App",
     "repo": "GitHub Repo",
     "showcase": "Screenshots",
-    "next": "Next case study",
+    "next": "Next project",
     "problemTitle": "The problem",
     "builtTitle": "What I built",
     "resultsTitle": "Results",

@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeDescription": "Abdelrahman Elshafey — sviluppatore full-stack con mentalità business, in Svizzera. Trasforma problemi aziendali in software online con TypeScript, React, Node.js e PostgreSQL, usando l’IA per rilasciare più in fretta.",
-    "caseStudyTitle": "{{name}} — Caso studio"
+    "caseStudyTitle": "{{name}} — Progetto"
   },
   "nav": {
     "main": "Navigazione principale",
@@ -47,19 +47,21 @@
     "stackTitle": "Lo stack con cui lavoro",
     "usedIn": "Usato in",
     "alsoUsed": "Ho usato anche",
-    "summaryButton": "Copia un riepilogo per chi seleziona",
-    "summaryCopied": "Copiato — incollalo in un’e-mail o nel tuo ATS",
+    "summaryButton": "Copia il profilo breve",
+    "summaryCopied": "Copiato — pronto da incollare",
     "summaryLine": "TypeScript, React, Node.js e PostgreSQL; 3 app full-stack pubblicate; oltre 5 anni in contabilità, vendite e attività in proprio."
   },
   "projects": {
     "title": "Progetti",
     "intro": "Tre app full-stack che ho sviluppato e pubblicato, una delle quali in team, più questo sito. Due sono online sul mio server.",
-    "portfolioNote": "Anche questo sito è un progetto: React, Tailwind CSS v4 e quattro lingue.",
-    "portfolioCase": "Caso studio",
+    "portfolioLabel": "Questo sito",
+    "portfolioTitle": "Anche questo portfolio è un progetto",
+    "portfolioNote": "Progettato e realizzato da me con React e Tailwind CSS v4, animazioni Motion, quattro lingue e una politica di sicurezza rigorosa.",
+    "portfolioCase": "Vedi il progetto",
     "portfolioCode": "Codice"
   },
   "card": {
-    "viewCaseStudy": "Vedi il caso studio",
+    "viewCaseStudy": "Vedi il progetto",
     "teamProject": "Progetto di team",
     "codeOnGithub": "{{title}}: codice su GitHub",
     "liveApp": "{{title}}: app online",
@@ -73,7 +75,7 @@
     "liveApp": "App online",
     "repo": "Repository GitHub",
     "showcase": "Screenshot",
-    "next": "Prossimo caso studio",
+    "next": "Prossimo progetto",
     "problemTitle": "Il problema",
     "builtTitle": "Cosa ho costruito",
     "resultsTitle": "Risultati",

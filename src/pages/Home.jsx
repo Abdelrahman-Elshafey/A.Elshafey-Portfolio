@@ -12,6 +12,7 @@ import { usePageMeta } from '../lib/usePageMeta.js';
 import { useCv } from '../lib/cv.js';
 import { CountUp, EASE_OUT, Magnetic, Reveal, RevealGroup, RevealItem, WordsRise } from '../lib/motion.jsx';
 import portrait from '../assets/images/portrait.webp';
+import portfolioShot from '../assets/images/portfolio-desktop.webp';
 import activeDot from '../assets/icons/active-dot.svg';
 import downloadIcon from '../assets/icons/download.svg';
 import linkedinIcon from '../assets/icons/linkedin.svg';
@@ -210,7 +211,7 @@ function Intro() {
   const { t } = useTranslation();
   const cv = useCv();
   const portraitAlt = t('home.portraitAlt', { name: profile.name });
-  const facts = ['location', 'permit', 'languages', 'start'].map((key) => t(`content:profile.${key}`));
+  const facts = ['location', 'permit', 'languages'].map((key) => t(`content:profile.${key}`));
 
   return (
     <div className="flex flex-col gap-8 lg:gap-10">
@@ -259,6 +260,14 @@ function Intro() {
               </span>
             ))}
           </RevealItem>
+          {/* Availability on its own line: recruiters look for it first. */}
+          <RevealItem
+            as="p"
+            className="-mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[13px] font-medium text-fg 2xl:text-[14px]"
+          >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
+            {t('content:profile.start')}
+          </RevealItem>
           <RevealItem className="flex w-full items-center gap-2.5 sm:w-auto">
             <Magnetic className="flex flex-1 sm:flex-none">
               <PillLink id="hero-cv" size="lg" className="w-full justify-center" href={cv.href} download={cv.download}>
@@ -272,9 +281,6 @@ function Intro() {
             <IconButton href={profile.links.github} label={t('links.github')} className="group">
               <MutedIcon src={githubIcon} size="18" />
             </IconButton>
-          </RevealItem>
-          <RevealItem>
-            <CopySummaryButton />
           </RevealItem>
         </RevealGroup>
         <Portrait alt={portraitAlt} />
@@ -379,18 +385,46 @@ function Projects() {
         </RevealGroup>
       </div>
       {portfolio && (
-        <p className="text-[14px] leading-[1.6] text-muted">
-          {t('projects.portfolioNote')}{' '}
-          <Link to={to(`/projects/${portfolio.slug}`)} className="group text-soft hover:text-fg">
-            <Underline>{t('projects.portfolioCase')}</Underline>
-          </Link>
-          <span aria-hidden="true" className="px-2 text-faint">
-            ·
-          </span>
-          <a href={portfolio.github} target="_blank" rel="noreferrer" className="group text-soft hover:text-fg">
-            <Underline>{t('projects.portfolioCode')}</Underline> <ExternalArrow />
-          </a>
-        </p>
+        // This website as a project: its own card, so it isn't missed under the big ones.
+        <Reveal
+          as="article"
+          className="group relative flex flex-col gap-5 rounded-2xl border border-line bg-surface p-4 transition-[border-color,box-shadow,translate] duration-300 ease-out-soft hover:-translate-y-[3px] hover:border-accent/60 hover:shadow-glow sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+        >
+          <div className="aspect-[1.6] w-full shrink-0 overflow-hidden rounded-xl border border-line sm:w-48 lg:w-56">
+            <img
+              src={portfolioShot}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover object-top transition-[scale] duration-700 ease-out-soft group-hover:scale-[1.04]"
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <p className="text-[12px] tracking-wide text-muted uppercase">{t('projects.portfolioLabel')}</p>
+            <h3 className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] sm:text-[19px]">
+              {/* Stretches over the whole card so the card is clickable. */}
+              <Link
+                to={to(`/projects/${portfolio.slug}`)}
+                className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
+              >
+                {t('projects.portfolioTitle')}
+              </Link>
+            </h3>
+            <p className="text-[14px] leading-[1.6] text-muted">{t('projects.portfolioNote')}</p>
+          </div>
+          {/* Clicks pass through to the card's link, except on the Code button. */}
+          <div className="pointer-events-none relative z-10 flex shrink-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-[13px] font-medium text-white transition-shadow group-hover:shadow-button"
+            >
+              {t('projects.portfolioCase')}
+              <span className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5">→</span>
+            </span>
+            <PillLink variant="outline" size="sm" className="pointer-events-auto" href={portfolio.github} target="_blank" rel="noreferrer">
+              {t('projects.portfolioCode')} <ExternalArrow />
+            </PillLink>
+          </div>
+        </Reveal>
       )}
     </section>
   );

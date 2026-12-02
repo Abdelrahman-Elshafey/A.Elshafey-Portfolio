@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeDescription": "Abdelrahman Elshafey — développeur full-stack avec le sens des affaires, en Suisse. Transforme des problèmes métier en logiciels en ligne avec TypeScript, React, Node.js et PostgreSQL, en s’appuyant sur l’IA pour livrer plus vite.",
-    "caseStudyTitle": "{{name}} — Étude de cas"
+    "caseStudyTitle": "{{name}} — Projet"
   },
   "nav": {
     "main": "Navigation principale",
@@ -47,19 +47,21 @@
     "stackTitle": "La stack avec laquelle je livre",
     "usedIn": "Utilisé dans",
     "alsoUsed": "J’ai aussi utilisé",
-    "summaryButton": "Copier un résumé pour le manager qui recrute",
-    "summaryCopied": "Copié — collez-le dans un e-mail ou votre ATS",
+    "summaryButton": "Copier le profil résumé",
+    "summaryCopied": "Copié — prêt à coller",
     "summaryLine": "TypeScript, React, Node.js et PostgreSQL ; 3 applications full-stack livrées ; plus de 5 ans en comptabilité, vente et à la tête de mes propres activités."
   },
   "projects": {
     "title": "Projets",
     "intro": "Trois applications full-stack que j’ai développées et mises en production, dont une en équipe, ainsi que ce site. Deux tournent en ligne sur mon propre serveur.",
-    "portfolioNote": "Ce site est aussi un projet : React, Tailwind CSS v4 et quatre langues.",
-    "portfolioCase": "Étude de cas",
+    "portfolioLabel": "Ce site",
+    "portfolioTitle": "Ce portfolio est aussi un projet",
+    "portfolioNote": "Conçu et développé par moi avec React et Tailwind CSS v4, des animations Motion, quatre langues et une politique de sécurité stricte.",
+    "portfolioCase": "Voir le projet",
     "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "Voir l’étude de cas",
+    "viewCaseStudy": "Voir le projet",
     "teamProject": "Projet d’équipe",
     "codeOnGithub": "{{title}} : code sur GitHub",
     "liveApp": "{{title}} : application en ligne",
@@ -73,7 +75,7 @@
     "liveApp": "Application en ligne",
     "repo": "Dépôt GitHub",
     "showcase": "Captures d’écran",
-    "next": "Étude de cas suivante",
+    "next": "Projet suivant",
     "problemTitle": "Le problème",
     "builtTitle": "Ce que j’ai construit",
     "resultsTitle": "Résultats",

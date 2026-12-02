@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeDescription": "Abdelrahman Elshafey — Full-Stack-Entwickler mit Business-Verständnis in der Schweiz. Macht aus geschäftlichen Problemen Live-Software mit TypeScript, React, Node.js und PostgreSQL und nutzt KI für mehr Tempo.",
-    "caseStudyTitle": "{{name}} — Fallstudie"
+    "caseStudyTitle": "{{name}} — Projekt"
   },
   "nav": {
     "main": "Hauptnavigation",
@@ -47,19 +47,21 @@
     "stackTitle": "Mein Stack im Einsatz",
     "usedIn": "Eingesetzt in",
     "alsoUsed": "Ausserdem gearbeitet mit",
-    "summaryButton": "Kurzprofil für den Hiring Manager kopieren",
-    "summaryCopied": "Kopiert – einfach in eine E-Mail oder Ihr ATS einfügen",
+    "summaryButton": "Kurzprofil kopieren",
+    "summaryCopied": "Kopiert – bereit zum Einfügen",
     "summaryLine": "TypeScript, React, Node.js und PostgreSQL; 3 Full-Stack-Apps veröffentlicht; über 5 Jahre in Buchhaltung, Verkauf und mit eigenen Unternehmen."
   },
   "projects": {
     "title": "Projekte",
     "intro": "Drei Full-Stack-Apps, die ich entwickelt und veröffentlicht habe, eine davon im Team, dazu diese Website. Zwei laufen live auf meinem eigenen Server.",
-    "portfolioNote": "Auch diese Website ist ein Projekt: React, Tailwind CSS v4 und vier Sprachen.",
-    "portfolioCase": "Fallstudie",
+    "portfolioLabel": "Diese Website",
+    "portfolioTitle": "Auch dieses Portfolio ist ein Projekt",
+    "portfolioNote": "Von mir gestaltet und gebaut mit React und Tailwind CSS v4, mit Motion-Animationen, vier Sprachen und einer strikten Sicherheitsrichtlinie.",
+    "portfolioCase": "Projekt ansehen",
     "portfolioCode": "Code"
   },
   "card": {
-    "viewCaseStudy": "Fallstudie ansehen",
+    "viewCaseStudy": "Projekt ansehen",
     "teamProject": "Teamprojekt",
     "codeOnGithub": "{{title}}: Code auf GitHub",
     "liveApp": "{{title}}: Live-App",
@@ -73,7 +75,7 @@
     "liveApp": "Live-App",
     "repo": "GitHub-Repo",
     "showcase": "Screenshots",
-    "next": "Nächste Fallstudie",
+    "next": "Nächstes Projekt",
     "problemTitle": "Das Problem",
     "builtTitle": "Was ich gebaut habe",
     "resultsTitle": "Ergebnisse",
