@@ -11,13 +11,16 @@
   },
   "approach": {
     "business": {
-      "title": "Le métier d’abord"
+      "title": "Le métier d’abord",
+      "text": "Je demande ce qu'une fonctionnalité rapporte ou fait économiser avant de la construire – la comptabilité et la vente me l'ont appris."
     },
     "ownership": {
-      "title": "Responsable de bout en bout"
+      "title": "Responsable de bout en bout",
+      "text": "Base de données, API, interface, tests et déploiement : je le construis, je le livre et je le fais tourner."
     },
     "ai": {
-      "title": "Assisté par l’IA, vérifié par l’humain"
+      "title": "Assisté par l’IA, vérifié par l’humain",
+      "text": "Les agents IA accélèrent l'écriture et la recherche ; chaque changement est testé et relu par moi."
     }
   },
   "highlights": {

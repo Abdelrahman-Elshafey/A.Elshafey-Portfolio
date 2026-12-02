@@ -11,13 +11,16 @@
   },
   "approach": {
     "business": {
-      "title": "Business first"
+      "title": "Business first",
+      "text": "I ask what a feature earns or saves before I build it — accounting and sales taught me that."
     },
     "ownership": {
-      "title": "End-to-end ownership"
+      "title": "End-to-end ownership",
+      "text": "Database, API, interface, tests and deployment: I build it, ship it and keep it running."
     },
     "ai": {
-      "title": "AI-assisted, human-verified"
+      "title": "AI-assisted, human-verified",
+      "text": "AI agents speed up the typing and research; every change is tested and reviewed by me."
     }
   },
   "highlights": {

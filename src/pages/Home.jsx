@@ -279,39 +279,45 @@ function Approach() {
   const { t } = useTranslation();
   const { to } = useLocale();
   return (
-    <Reveal
-      as="section"
+    <section
       id="approach"
       aria-labelledby="approach-title"
-      className="flex scroll-mt-24 flex-col gap-4 border-y border-line py-6 md:flex-row md:items-center md:justify-between"
+      className="flex scroll-mt-24 flex-col gap-8 rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:p-10"
     >
-      <div className="flex flex-col gap-1.5">
-        <h2 id="approach-title" className={groupLabel}>
+      <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 id="approach-title" className="font-serif text-[30px] leading-[1.1] sm:text-[36px] 2xl:text-[44px]">
           {t('home.approachTitle')}
         </h2>
-        <p className="text-[17px] font-medium leading-[1.5]">
-          {approach.map((key, index) => (
-            <span key={key}>
-              {index > 0 && (
-                <span aria-hidden="true" className="px-2 text-accent">
-                  ·
-                </span>
-              )}
-              {t(`content:approach.${key}.title`)}
+        <Link
+          to={to('/ai-workflow')}
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-line-strong px-4 py-2.5 text-[14px] font-medium text-fg transition-[border-color,background-color] duration-200 hover:border-accent hover:bg-accent/10 sm:self-auto"
+        >
+          {t('home.approachLink')}
+          <span aria-hidden="true" className="transition-transform duration-200 ease-out-soft group-hover:translate-x-1">
+            →
+          </span>
+        </Link>
+      </Reveal>
+      {/* Three ideas, numbered; on hover the line above one fills with crimson. */}
+      <RevealGroup as="ol" stagger={0.1} className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+        {approach.map((key, index) => (
+          <RevealItem as="li" key={key} className="group/idea relative flex flex-col gap-2.5 pt-5">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-line" />
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-0 h-px w-10 bg-accent transition-[width] duration-500 ease-out-soft group-hover/idea:w-full"
+            />
+            <span aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
+              {String(index + 1).padStart(2, '0')}
             </span>
-          ))}
-        </p>
-      </div>
-      <Link
-        to={to('/ai-workflow')}
-        className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-line px-4 py-2.5 text-[14px] font-medium text-soft transition-[border-color,color] duration-200 hover:border-line-strong hover:text-fg md:self-auto"
-      >
-        {t('home.approachLink')}
-        <span aria-hidden="true" className="transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5">
-          →
-        </span>
-      </Link>
-    </Reveal>
+            <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em] 2xl:text-[21px]">
+              {t(`content:approach.${key}.title`)}
+            </h3>
+            <p className="text-[15px] leading-[1.65] text-muted">{t(`content:approach.${key}.text`)}</p>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </section>
   );
 }
 

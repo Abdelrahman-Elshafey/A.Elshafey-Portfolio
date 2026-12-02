@@ -11,13 +11,16 @@
   },
   "approach": {
     "business": {
-      "title": "Prima il business"
+      "title": "Prima il business",
+      "text": "Chiedo cosa porta o fa risparmiare una funzione prima di costruirla – me l'hanno insegnato contabilità e vendite."
     },
     "ownership": {
-      "title": "Responsabilità dall’inizio alla fine"
+      "title": "Responsabilità dall’inizio alla fine",
+      "text": "Database, API, interfaccia, test e deploy: lo costruisco, lo rilascio e lo mantengo in funzione."
     },
     "ai": {
-      "title": "Assistito dall’IA, verificato da me"
+      "title": "Assistito dall’IA, verificato da me",
+      "text": "Gli agenti IA velocizzano la scrittura e la ricerca; ogni modifica è testata e verificata da me."
     }
   },
   "highlights": {

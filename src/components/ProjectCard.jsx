@@ -43,7 +43,7 @@ export default function ProjectCard({ project, featured = false }) {
           so it never tints the picture), and the card's border lighting up near the cursor. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(260px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.2),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(180px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.38),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
       <div
         aria-hidden="true"

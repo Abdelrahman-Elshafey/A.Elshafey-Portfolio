@@ -11,13 +11,16 @@
   },
   "approach": {
     "business": {
-      "title": "Business zuerst"
+      "title": "Business zuerst",
+      "text": "Ich frage, was eine Funktion bringt oder spart, bevor ich sie baue – das habe ich in Buchhaltung und Verkauf gelernt."
     },
     "ownership": {
-      "title": "Verantwortung von A bis Z"
+      "title": "Verantwortung von A bis Z",
+      "text": "Datenbank, API, Oberfläche, Tests und Deployment: Ich baue es, liefere es aus und halte es am Laufen."
     },
     "ai": {
-      "title": "Mit KI gebaut, vom Menschen geprüft"
+      "title": "Mit KI gebaut, vom Menschen geprüft",
+      "text": "KI-Agenten beschleunigen das Schreiben und Recherchieren; jede Änderung wird von mir getestet und geprüft."
     }
   },
   "highlights": {
