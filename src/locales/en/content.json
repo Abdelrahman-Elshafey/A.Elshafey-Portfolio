@@ -2,11 +2,10 @@
   "profile": {
     "role": "Full-Stack Developer",
     "subtitle": "Business-minded Full-Stack Developer",
-    "availability": "Open to full-stack and product engineering roles in Switzerland",
     "location": "Wohlen AG, Switzerland",
     "permit": "Residence permit B",
     "languages": "English B2 · German A2 (learning daily) · Arabic native",
-    "start": "Available immediately · 80–100%",
+    "start": "Available immediately",
     "pitch": "Accounting, sales and running my own businesses taught me why features exist. Now I build them end to end with TypeScript, React, Node.js and PostgreSQL, using AI for speed and tests for safety.",
     "headline": "I turn business problems into working software."
   },

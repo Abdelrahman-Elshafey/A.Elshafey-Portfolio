@@ -13,7 +13,6 @@ import { useCv } from '../lib/cv.js';
 import { CountUp, EASE_OUT, Magnetic, Reveal, RevealGroup, RevealItem, WordsRise } from '../lib/motion.jsx';
 import portrait from '../assets/images/portrait.webp';
 import portfolioShot from '../assets/images/portfolio-desktop.webp';
-import activeDot from '../assets/icons/active-dot.svg';
 import downloadIcon from '../assets/icons/download.svg';
 import linkedinIcon from '../assets/icons/linkedin.svg';
 import githubIcon from '../assets/icons/github-social.svg';
@@ -265,7 +264,7 @@ function Intro() {
             as="p"
             className="-mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[13px] font-medium text-fg 2xl:text-[14px]"
           >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
+            <span aria-hidden="true" className="size-1.5 animate-pulse-soft rounded-full bg-emerald-500" />
             {t('content:profile.start')}
           </RevealItem>
           <RevealItem className="flex w-full items-center gap-2.5 sm:w-auto">
@@ -655,12 +654,8 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2"
+          className="flex min-h-6 items-center justify-end"
         >
-          <p className="inline-flex items-center gap-2 text-[13px] text-soft">
-            <img className="animate-pulse-soft" src={activeDot} alt="" width="6" height="6" />
-            {t('content:profile.availability')}
-          </p>
           <LanguageSwitcher />
         </m.header>
 

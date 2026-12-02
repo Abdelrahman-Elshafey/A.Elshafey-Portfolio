@@ -2,11 +2,10 @@
   "profile": {
     "role": "Full-Stack-Entwickler",
     "subtitle": "Full-Stack-Entwickler mit Business-Verständnis",
-    "availability": "Offen für Stellen in Full-Stack- und Product-Engineering in der Schweiz",
     "location": "Wohlen AG, Schweiz",
     "permit": "Aufenthaltsbewilligung B",
     "languages": "Englisch B2 · Deutsch A2 (lerne täglich) · Arabisch Muttersprache",
-    "start": "Ab sofort verfügbar · 80–100 %",
+    "start": "Ab sofort verfügbar",
     "pitch": "Buchhaltung, Verkauf und eigene Unternehmen haben mir gezeigt, warum es Funktionen gibt. Heute baue ich sie von Anfang bis Ende mit TypeScript, React, Node.js und PostgreSQL – mit KI für Tempo und Tests für Sicherheit.",
     "headline": "Ich mache aus geschäftlichen Problemen funktionierende Software."
   },

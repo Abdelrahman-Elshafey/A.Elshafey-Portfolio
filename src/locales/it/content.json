@@ -2,11 +2,10 @@
   "profile": {
     "role": "Sviluppatore full-stack",
     "subtitle": "Sviluppatore full-stack con mentalità business",
-    "availability": "Aperto a ruoli full-stack e di product engineering in Svizzera",
     "location": "Wohlen AG, Svizzera",
     "permit": "Permesso di dimora B",
     "languages": "Inglese B2 · Tedesco A2 (studio quotidiano) · Arabo madrelingua",
-    "start": "Disponibile da subito · 80–100%",
+    "start": "Disponibile da subito",
     "pitch": "Contabilità, vendite e attività in proprio mi hanno insegnato perché esistono le funzionalità. Oggi le costruisco dall’inizio alla fine con TypeScript, React, Node.js e PostgreSQL, con l’IA per la velocità e i test per la sicurezza.",
     "headline": "Trasformo problemi aziendali in software che funziona."
   },
