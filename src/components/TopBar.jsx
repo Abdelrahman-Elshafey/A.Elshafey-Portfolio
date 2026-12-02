@@ -30,25 +30,43 @@ export function DownloadGlyph({ className = 'size-3.5' }) {
   );
 }
 
-// True while the home page's own CV button (#hero-cv) is on screen. The bar's CV button stays
-// quiet then, so the two don't compete, and fills in once the visitor scrolls past it.
-function useHeroCvVisible(path) {
-  const [visible, setVisible] = useState(false);
+// True once the visitor has scrolled past the home page's own CV button (#hero-cv): the bar's
+// CV button then fills in. Before that it stays quiet, also while the hero's button is still
+// below the bottom of the window (on short screens, or in languages with longer texts).
+// Pages without that button keep the quiet one.
+function useScrolledPastHeroCv(path) {
+  const [passed, setPassed] = useState(false);
 
   useEffect(() => {
     const element = document.getElementById('hero-cv');
     if (!element) {
-      setVisible(false);
+      setPassed(false);
       return undefined;
     }
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: '-64px 0px 0px 0px',
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setPassed(!entry.isIntersecting && entry.boundingClientRect.top < window.innerHeight / 2),
+      { rootMargin: '-64px 0px 0px 0px' },
+    );
     observer.observe(element);
     return () => observer.disconnect();
   }, [path]);
 
-  return visible;
+  return passed;
+}
+
+// Keeps the address in step with the section in view (/#experience, /#contact…; nothing near
+// the top), so a refresh or a copied link lands where the visitor is, not on the last link they
+// clicked. It replaces the address in place: scrolling doesn't fill the back-button history.
+function useHashFollowsSection(section, enabled) {
+  const { key } = useLocation();
+
+  useEffect(() => {
+    if (!enabled) return;
+    const hash = section ? `#${section}` : '';
+    if (window.location.hash === hash) return;
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', pathname + search + hash);
+  }, [section, enabled, key]);
 }
 
 // The sections in the bar: a soft pill follows the cursor between the links, and the active
@@ -127,7 +145,8 @@ export default function TopBar() {
   const { path, to } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const section = useActiveSection(SECTION_IDS, path === '/');
-  const heroCvVisible = useHeroCvVisible(path);
+  const pastHeroCv = useScrolledPastHeroCv(path);
+  useHashFollowsSection(section, path === '/');
   const { progress, scrolled } = useScrolled();
 
   useEffect(() => {
@@ -187,9 +206,9 @@ export default function TopBar() {
             href={profile.cv}
             download={cvFile}
             className={`group hidden h-9 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-[background-color,border-color,color,box-shadow] duration-300 ease-out-soft sm:inline-flex ${
-              heroCvVisible
-                ? 'border-line-strong text-fg hover:border-fg/60 hover:bg-fg/[0.04]'
-                : 'border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover hover:shadow-button'
+              pastHeroCv
+                ? 'border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover hover:shadow-button'
+                : 'border-line-strong text-fg hover:border-fg/60 hover:bg-fg/4'
             }`}
           >
             {t('nav.cv')}

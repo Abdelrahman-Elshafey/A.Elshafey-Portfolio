@@ -11,12 +11,14 @@ export default function LanguageSwitcher() {
 
   // Load the new language's texts first, then change the address, so the page
   // never goes blank (and jumps to the top) while the texts download.
-  async function switchTo(event, other, target) {
+  // The #section is read from the address bar at the click: it follows the scroll, so it can be
+  // newer than the one this link was drawn with.
+  async function switchTo(event, other) {
     const opensNewTab = event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0;
     if (opensNewTab || other === lang) return;
     event.preventDefault();
     await i18n.changeLanguage(other);
-    navigate(target, { preventScrollReset: true });
+    navigate(localizePath(path + window.location.hash, other), { preventScrollReset: true });
   }
 
   return (
@@ -28,7 +30,7 @@ export default function LanguageSwitcher() {
           <Link
             key={other}
             to={target}
-            onClick={(event) => switchTo(event, other, target)}
+            onClick={(event) => switchTo(event, other)}
             hrefLang={other}
             lang={other}
             aria-current={active ? 'true' : undefined}

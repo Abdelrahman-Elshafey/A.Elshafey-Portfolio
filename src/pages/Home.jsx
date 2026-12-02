@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { m } from 'motion/react';
+import { m, useAnimationFrame, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
@@ -114,19 +114,53 @@ function CopySummaryButton() {
   );
 }
 
+// The photo, cropped to its circle. In the image file the circle is 439px wide and sits a little
+// above the centre (504px square, with a faint shadow below it), so the file is enlarged and
+// shifted until the circle exactly fills this round frame, centred.
+function PortraitPhoto({ alt, className, width }) {
+  return (
+    <div className={`relative overflow-hidden rounded-full ${className}`}>
+      <img
+        className="absolute top-[-1.82%] left-[-7.29%] size-[114.81%] max-w-none"
+        src={portrait}
+        alt={alt}
+        width={width}
+        height={width}
+      />
+    </div>
+  );
+}
+
+// Degrees per second: one turn a minute, about three times faster while the mouse is over it.
+const RING_SPEED = { idle: 6, hover: 18 };
+
 // The portrait inside a slowly turning ring of text (role and location), on a soft crimson glow.
 function Portrait({ alt }) {
   const { t } = useTranslation();
   const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
+  const reduceMotion = useReducedMotion();
+  const rotate = useMotionValue(0);
+  const speed = useSpring(RING_SPEED.idle, { stiffness: 40, damping: 20 });
+
+  useAnimationFrame((_, delta) => {
+    if (!reduceMotion) rotate.set((rotate.get() + (speed.get() * delta) / 1000) % 360);
+  });
+
+  const hover = (on) => (event) => {
+    if (event.pointerType === 'mouse') speed.set(on ? RING_SPEED.hover : RING_SPEED.idle);
+  };
+
   return (
     <m.div
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1, ease: EASE_OUT, delay: 0.25 }}
+      onPointerEnter={hover(true)}
+      onPointerLeave={hover(false)}
       className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
     >
       <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent/25 blur-[64px]" />
-      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow text-muted">
+      <m.svg aria-hidden="true" viewBox="0 0 200 200" style={{ rotate }} className="absolute inset-0 size-full text-muted">
         <defs>
           <path id="portrait-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
         </defs>
@@ -135,8 +169,8 @@ function Portrait({ alt }) {
             {ring}
           </textPath>
         </text>
-      </svg>
-      <img className="relative size-[80%] rounded-full" src={portrait} alt={alt} width="360" height="360" />
+      </m.svg>
+      <PortraitPhoto alt={alt} width="414" className="size-[80%]" />
     </m.div>
   );
 }
@@ -151,7 +185,7 @@ function Intro() {
     <div className="flex flex-col gap-8 lg:gap-10">
       <div className="flex items-center gap-4">
         {/* On phones the photo sits next to the name; on wider screens it gets its own column. */}
-        <img className="size-[72px] shrink-0 md:hidden" src={portrait} alt={portraitAlt} width="72" height="72" />
+        <PortraitPhoto alt={portraitAlt} width="83" className="size-[72px] shrink-0 md:hidden" />
         <div className="flex flex-col gap-2 lg:gap-3">
           <h1
             id="intro-title"

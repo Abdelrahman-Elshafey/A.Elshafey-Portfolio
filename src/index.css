@@ -36,7 +36,6 @@
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
   --animate-menu-in: menu-in 0.25s ease;
   --animate-page-in: page-in 0.35s var(--ease-out-soft);
-  --animate-spin-slow: spin 40s linear infinite;
 
   @keyframes pulse-soft {
     50% {

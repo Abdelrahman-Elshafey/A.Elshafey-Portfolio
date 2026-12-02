@@ -7,9 +7,43 @@ import { LANGUAGES, localizePath, stripLanguage, useLocale } from '../lib/locale
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 
+// Where the visitor was on each page, kept for this browser tab: a refresh (or coming back with
+// the browser's back button from another site) returns them to that exact spot.
+const SCROLL_KEY = 'scroll:';
+
+function cameBackToThisPage() {
+  const type = performance.getEntriesByType('navigation')[0]?.type;
+  return type === 'reload' || type === 'back_forward';
+}
+
+// Restores the saved spot once, on the page the tab opens on. Fonts arriving a moment later can
+// move the text a little, so it is put back once more then, unless the visitor scrolled already.
+function restoreScroll(pathname) {
+  const saved = Number(sessionStorage.getItem(SCROLL_KEY + pathname));
+  if (!cameBackToThisPage() || !saved) return false;
+  window.scrollTo({ top: saved, behavior: 'instant' });
+  document.fonts?.ready.then(() => {
+    if (Math.abs(window.scrollY - saved) < 200) window.scrollTo({ top: saved, behavior: 'instant' });
+  });
+  return true;
+}
+
+// The site restores the spot itself, after the page has been drawn (the browser would try
+// before the texts and sections are there).
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+function useRememberScroll() {
+  useEffect(() => {
+    const save = () => sessionStorage.setItem(SCROLL_KEY + window.location.pathname, String(Math.round(window.scrollY)));
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, []);
+}
+
 // Scrolls to the section in the address (#projects, #about…) or to the top.
 // Runs on every link click (`key`), so clicking "Projects" again scrolls there again —
 // except when only the language changed: then the visitor stays where they are.
+// After a refresh it returns to the exact spot the visitor was at instead.
 // Within the same page the scroll glides (CSS smooth scrolling); arriving from another page
 // (e.g. a case study → About) it jumps straight there instead of gliding down from the top.
 // `content` is the page wrapper: while it eases in it sits a few pixels lower, so a jump
@@ -20,11 +54,14 @@ function useScrollOnNavigate(content) {
 
   useEffect(() => {
     const route = stripLanguage(pathname);
-    const page = route + hash;
-    const languageOnly = previous.current?.page === page && previous.current.pathname !== pathname;
+    const firstPage = previous.current === null;
+    // Same page, other language prefix: only the language changed. (The #section in the address
+    // follows the scroll, so it isn't compared.)
+    const languageOnly = previous.current?.route === route && previous.current.pathname !== pathname;
     const samePage = previous.current?.route === route;
-    previous.current = { page, pathname, route };
+    previous.current = { pathname, route };
     if (languageOnly) return;
+    if (firstPage && restoreScroll(pathname)) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = samePage && !reduceMotion ? 'smooth' : 'instant';
@@ -84,6 +121,7 @@ function usePageChange() {
 
 export default function Layout() {
   const content = useRef(null);
+  useRememberScroll();
   useScrollOnNavigate(content);
   useLanguageFromUrl();
   const { route, animate } = usePageChange();
