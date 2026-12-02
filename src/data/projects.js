@@ -124,16 +124,16 @@ export const projects = [
   {
     slug: 'personal-portfolio',
     tags: ['React', 'Tailwind CSS', 'Vite', 'i18next', 'Figma to Code'],
-    github: `${github}/A.Elshafey-Portofolio`,
+    github: `${github}/A.Elshafey-Portfolio`,
     live: 'https://www.aelshafey.com',
     minor: true,
     caseStudy: {
       stack: ['React 19', 'React Router 8', 'Vite 8', 'Tailwind CSS v4', 'Motion', 'react-i18next', 'Figma', 'Vercel'],
       showcase: 'portfolio',
       decisionLinks: [
-        `${github}/A.Elshafey-Portofolio/blob/main/src/index.css`,
-        `${github}/A.Elshafey-Portofolio/blob/main/src/i18n.js`,
-        `${github}/A.Elshafey-Portofolio/blob/main/vercel.json`,
+        `${github}/A.Elshafey-Portfolio/blob/main/src/index.css`,
+        `${github}/A.Elshafey-Portfolio/blob/main/src/i18n.js`,
+        `${github}/A.Elshafey-Portfolio/blob/main/vercel.json`,
       ],
     },
   },
