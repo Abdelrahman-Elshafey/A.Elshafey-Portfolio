@@ -37,16 +37,17 @@ export default function ProjectCard({ project, featured = false }) {
     <article
       ref={spotlight.ref}
       onPointerMove={spotlight.onPointerMove}
-      className={`group flex w-full flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
+      className={`group isolate flex w-full flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
     >
-      {/* A soft crimson light that follows the cursor, and the border lighting up near it. */}
+      {/* A small crimson light that follows the cursor behind the text (the screenshot covers it,
+          so it never tints the picture), and the card's border lighting up near the cursor. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(520px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.07),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(260px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.2),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] bg-[radial-gradient(380px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.95),transparent_70%)] p-px opacity-0 transition-opacity duration-300 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] bg-[radial-gradient(200px_circle_at_var(--x,50%)_var(--y,50%),rgb(239_68_68),transparent_75%)] p-px opacity-0 transition-opacity duration-300 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] group-hover:opacity-100"
       />
       <div className="flex flex-col overflow-hidden">
         <div className="flex flex-1 flex-col transition-[scale] duration-700 ease-out-soft group-hover:scale-[1.02]">
