@@ -22,7 +22,11 @@
     "cvShort": "CV (PDF)",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "email": "Email"
+    "email": "Email",
+    "cvIn": {
+      "en": "CV in English",
+      "de": "CV in German"
+    }
   },
   "home": {
     "facts": "Key facts",

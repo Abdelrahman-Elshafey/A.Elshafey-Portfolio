@@ -22,7 +22,11 @@
     "cvShort": "Lebenslauf (PDF)",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "email": "E-Mail"
+    "email": "E-Mail",
+    "cvIn": {
+      "en": "Lebenslauf auf Englisch",
+      "de": "Lebenslauf auf Deutsch"
+    }
   },
   "home": {
     "facts": "Eckdaten",

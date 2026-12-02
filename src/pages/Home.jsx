@@ -9,6 +9,7 @@ import { approach, businessSkills, coreStack, education, experience, highlights,
 import { projects } from '../data/projects.js';
 import { localizePath, useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
+import { useCv } from '../lib/cv.js';
 import { CountUp, EASE_OUT, Magnetic, Reveal, RevealGroup, RevealItem, WordsRise } from '../lib/motion.jsx';
 import portrait from '../assets/images/portrait.webp';
 import activeDot from '../assets/icons/active-dot.svg';
@@ -21,7 +22,6 @@ import arrowWhite from '../assets/icons/arrow-white.svg';
 const sectionTitle = 'font-serif text-[34px] leading-[1.1] sm:text-[44px] 2xl:text-[56px]';
 const groupLabel = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
 const sectionClasses = 'flex scroll-mt-24 flex-col gap-6 sm:gap-8';
-const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
 
 function CopyEmailButton({ email }) {
@@ -66,6 +66,7 @@ function CopyEmailButton({ email }) {
 // to the hiring manager or into their applicant tracking system. In the page's language.
 function CopySummaryButton() {
   const { t } = useTranslation();
+  const cv = useCv();
   const { lang } = useLocale();
   const [copied, setCopied] = useState(false);
 
@@ -81,7 +82,7 @@ function CopySummaryButton() {
     const summary = [
       `${profile.name} — ${t('content:profile.subtitle')} (${facts})`,
       t('home.summaryLine'),
-      `Portfolio: ${site}${localizePath('/', lang)} · ${t('links.cvShort')}: ${site}${profile.cv} · LinkedIn: ${profile.links.linkedin}`,
+      `Portfolio: ${site}${localizePath('/', lang)} · ${t('links.cvShort')}: ${site}${cv.href} · LinkedIn: ${profile.links.linkedin}`,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(summary);
@@ -207,6 +208,7 @@ function Portrait({ alt }) {
 // Name, the one-line value statement, the facts recruiters screen for, and the CV.
 function Intro() {
   const { t } = useTranslation();
+  const cv = useCv();
   const portraitAlt = t('home.portraitAlt', { name: profile.name });
   const facts = ['location', 'permit', 'languages', 'start'].map((key) => t(`content:profile.${key}`));
 
@@ -259,7 +261,7 @@ function Intro() {
           </RevealItem>
           <RevealItem className="flex w-full items-center gap-2.5 sm:w-auto">
             <Magnetic className="flex flex-1 sm:flex-none">
-              <PillLink id="hero-cv" size="lg" className="w-full justify-center" href={profile.cv} download={cvFile}>
+              <PillLink id="hero-cv" size="lg" className="w-full justify-center" href={cv.href} download={cv.download}>
                 {t('links.cv')}
                 <img src={downloadIcon} alt="" width="16" height="16" />
               </PillLink>
@@ -550,6 +552,7 @@ function Skills() {
 
 function Contact() {
   const { t } = useTranslation();
+  const cv = useCv();
   return (
     <RevealGroup
       as="section"
@@ -586,9 +589,18 @@ function Contact() {
         >
           {t('links.linkedin')} <ExternalArrow />
         </PillLink>
-        <PillLink variant="outline" size="lg" className="justify-center" href={profile.cv} download={cvFile}>
+        <PillLink variant="outline" size="lg" className="justify-center" href={cv.href} download={cv.download}>
           {t('links.cv')}
         </PillLink>
+        {/* The CV in the other language (German on the English, French and Italian pages; English on /de). */}
+        <a
+          href={cv.other.href}
+          download={cv.other.download}
+          hrefLang={cv.other.lang}
+          className="group inline-flex min-h-6 items-center justify-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg"
+        >
+          <Underline>{t(`links.cvIn.${cv.other.lang}`)}</Underline>
+        </a>
         <CopyEmailButton email={profile.email} />
       </RevealItem>
       <RevealItem>

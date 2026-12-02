@@ -2,7 +2,6 @@
 export const profile = {
   name: 'Abdelrahman Elshafey',
   email: 'abdelrahmanhamedg@gmail.com',
-  cv: '/cv/Abdelrahman-Elshafey-CV.pdf',
   links: {
     github: 'https://github.com/Abdelrahman-Elshafey',
     linkedin: 'https://www.linkedin.com/in/abdelrahman-elshafey-466752176/',

@@ -6,10 +6,10 @@ import Logo from './Logo.jsx';
 import { profile } from '../data/profile.js';
 import { useLocale } from '../lib/locale.js';
 import { useActiveSection } from '../lib/useActiveSection.js';
+import { useCv } from '../lib/cv.js';
 import { pageContainer } from './ui.jsx';
 
 const DESKTOP_QUERY = '(min-width: 961px)';
-const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
 
 // Everything is one page: the links scroll to its sections. The highlighted item follows
 // the section in view; on a case-study page ("/projects/<slug>") it's Projects.
@@ -146,6 +146,7 @@ export default function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const section = useActiveSection(SECTION_IDS, path === '/');
   const pastHeroCv = useScrolledPastHeroCv(path);
+  const cv = useCv();
   useHashFollowsSection(section, path === '/');
   const { progress, scrolled } = useScrolled();
 
@@ -203,8 +204,8 @@ export default function TopBar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end lg:ml-0">
           <a
-            href={profile.cv}
-            download={cvFile}
+            href={cv.href}
+            download={cv.download}
             className={`group hidden h-9 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-[background-color,border-color,color,box-shadow] duration-300 ease-out-soft sm:inline-flex ${
               pastHeroCv
                 ? 'border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover hover:shadow-button'
@@ -254,8 +255,8 @@ export default function TopBar() {
         </nav>
         <div className="flex flex-col gap-3">
           <a
-            href={profile.cv}
-            download={cvFile}
+            href={cv.href}
+            download={cv.download}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-[15px] font-medium text-white"
           >
             {t('links.cv')}

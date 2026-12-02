@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { profile } from '../data/profile.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
+import { useCv } from '../lib/cv.js';
 
 // The page width shared by the top bar and the content, so their edges line up.
 // The content grows to 1440px (1600px on very large screens); side spacing grows with the window.
@@ -159,11 +160,12 @@ export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 
 // Name on the left; the ways to reach me on the right (recruiters often scroll down for these).
 export function PageFooter() {
   const { t } = useTranslation();
+  const cv = useCv();
   const links = [
     { key: 'email', href: `mailto:${profile.email}` },
     { key: 'linkedin', href: profile.links.linkedin, external: true },
     { key: 'github', href: profile.links.github, external: true },
-    { key: 'cvShort', href: profile.cv, download: 'Abdelrahman-Elshafey-CV.pdf' },
+    { key: 'cvShort', href: cv.href, download: cv.download },
   ];
 
   return (
