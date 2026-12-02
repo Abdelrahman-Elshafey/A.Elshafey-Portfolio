@@ -5,6 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { profile } from '../data/profile.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
+// The page width shared by the top bar and the content, so their edges line up.
+// The content grows to 1440px (1600px on very large screens); side spacing grows with the window.
+export const pageContainer = 'mx-auto w-full max-w-[1568px] px-[clamp(16px,4vw,64px)] 3xl:max-w-[1728px]';
+
 const cardBase =
   'relative overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 ease-out-soft';
 const cardQuiet = 'hover:border-line-hover';
@@ -131,7 +135,7 @@ export function BackLink({ to, children }) {
 }
 
 // Back link + small label, then the page title and intro (Projects and case study pages).
-export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 'text-[clamp(36px,5vw,56px)]' }) {
+export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 'text-[clamp(36px,4.4vw,80px)]' }) {
   return (
     <header className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-muted">
@@ -143,7 +147,7 @@ export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 
       </div>
       <div className="flex flex-col gap-3">
         <h1 className={`font-serif font-medium leading-[1.04] ${titleSize}`}>{title}</h1>
-        <p className="text-[16px] leading-[1.6] text-muted">{intro}</p>
+        <p className="max-w-[75ch] text-[16px] leading-[1.6] text-muted 2xl:text-[18px]">{intro}</p>
       </div>
     </header>
   );

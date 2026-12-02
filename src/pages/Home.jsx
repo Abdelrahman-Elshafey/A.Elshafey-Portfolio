@@ -16,7 +16,7 @@ import githubIcon from '../assets/icons/github-social.svg';
 import arrowWhite from '../assets/icons/arrow-white.svg';
 
 // Serif only for the name and the section titles; everything else is Inter.
-const sectionTitle = 'font-serif text-[34px] leading-[1.15] sm:text-[44px]';
+const sectionTitle = 'font-serif text-[34px] leading-[1.1] sm:text-[44px] 2xl:text-[56px]';
 const groupLabel = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
 const sectionClasses = 'flex scroll-mt-24 flex-col gap-6 sm:gap-8';
 const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
@@ -112,6 +112,28 @@ function CopySummaryButton() {
   );
 }
 
+// The portrait inside a slowly turning ring of text (role and location), on a soft crimson glow.
+function Portrait({ alt }) {
+  const { t } = useTranslation();
+  const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
+  return (
+    <div className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]">
+      <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent/25 blur-[64px]" />
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow text-muted">
+        <defs>
+          <path id="portrait-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
+        </defs>
+        <text fill="currentColor" fontSize="9" fontWeight="500" style={{ textTransform: 'uppercase' }}>
+          <textPath href="#portrait-ring" textLength="562" lengthAdjust="spacing">
+            {ring}
+          </textPath>
+        </text>
+      </svg>
+      <img className="relative size-[80%] rounded-full" src={portrait} alt={alt} width="360" height="360" />
+    </div>
+  );
+}
+
 // Name, the one-line value statement, the facts recruiters screen for, and the CV.
 function Intro() {
   const { t } = useTranslation();
@@ -119,56 +141,60 @@ function Intro() {
   const facts = ['location', 'permit', 'languages'].map((key) => t(`content:profile.${key}`));
 
   return (
-    <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
-      <div className="flex min-w-0 flex-col items-start gap-6">
-        <div className="flex items-center gap-4">
-          {/* On phones the photo sits next to the name; on wider screens it gets its own column. */}
-          <img className="size-[72px] shrink-0 md:hidden" src={portrait} alt={portraitAlt} width="72" height="72" />
-          <div className="flex flex-col gap-1.5">
-            <h1 id="intro-title" className="font-serif text-[clamp(40px,6vw,72px)] font-medium leading-[1]">
-              {profile.name}
-            </h1>
-            <p className="text-[15px] font-medium text-muted sm:text-[17px]">{t('content:profile.subtitle')}</p>
-          </div>
+    <div className="flex flex-col gap-8 lg:gap-10">
+      <div className="flex items-center gap-4">
+        {/* On phones the photo sits next to the name; on wider screens it gets its own column. */}
+        <img className="size-[72px] shrink-0 md:hidden" src={portrait} alt={portraitAlt} width="72" height="72" />
+        <div className="flex flex-col gap-2 lg:gap-3">
+          <h1
+            id="intro-title"
+            className="font-serif text-[clamp(40px,6.6vw,128px)] font-medium leading-[0.95] tracking-[-0.01em]"
+          >
+            {profile.name}
+          </h1>
+          <p className="text-[15px] font-medium text-muted sm:text-[17px] 2xl:text-[19px]">
+            {t('content:profile.subtitle')}
+          </p>
         </div>
-        <p className="max-w-[26ch] text-[clamp(24px,3vw,34px)] font-semibold leading-[1.2] tracking-[-0.01em]">
-          {t('content:profile.headline')}
-        </p>
-        <p className="max-w-[60ch] text-[16px] leading-[1.7] text-muted">{t('content:profile.pitch')}</p>
-        {/* Each fact wraps as a whole (a long one still wraps inside itself on narrow phones). */}
-        <p aria-label={t('home.facts')} className="flex flex-wrap gap-x-2 gap-y-1 text-[13px] leading-[1.6] text-muted">
-          {facts.map((fact, index) => (
-            <span key={fact}>
-              {index > 0 && (
-                <span aria-hidden="true" className="pr-2 text-faint">
-                  ·
-                </span>
-              )}
-              {fact}
-            </span>
-          ))}
-        </p>
-        <div className="flex w-full items-center gap-2.5 sm:w-auto">
-          <PillLink id="hero-cv" size="lg" className="flex-1 justify-center sm:flex-none" href={profile.cv} download={cvFile}>
-            {t('links.cv')}
-            <img src={downloadIcon} alt="" width="16" height="16" />
-          </PillLink>
-          <IconButton href={profile.links.linkedin} label={t('links.linkedin')} className="group">
-            <MutedIcon src={linkedinIcon} size="18" />
-          </IconButton>
-          <IconButton href={profile.links.github} label={t('links.github')} className="group">
-            <MutedIcon src={githubIcon} size="18" />
-          </IconButton>
-        </div>
-        <CopySummaryButton />
       </div>
-      <img
-        className="hidden md:block md:size-[200px] lg:size-[240px]"
-        src={portrait}
-        alt={portraitAlt}
-        width="240"
-        height="240"
-      />
+      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
+        <div className="flex min-w-0 flex-col items-start gap-6">
+          <p className="max-w-[22ch] text-[clamp(24px,2.9vw,56px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            {t('content:profile.headline')}
+          </p>
+          <p className="max-w-[60ch] text-[16px] leading-[1.7] text-muted 2xl:text-[18px]">{t('content:profile.pitch')}</p>
+          {/* Each fact wraps as a whole (a long one still wraps inside itself on narrow phones). */}
+          <p
+            aria-label={t('home.facts')}
+            className="flex flex-wrap gap-x-2 gap-y-1 text-[13px] leading-[1.6] text-muted 2xl:text-[14px]"
+          >
+            {facts.map((fact, index) => (
+              <span key={fact}>
+                {index > 0 && (
+                  <span aria-hidden="true" className="pr-2 text-faint">
+                    ·
+                  </span>
+                )}
+                {fact}
+              </span>
+            ))}
+          </p>
+          <div className="flex w-full items-center gap-2.5 sm:w-auto">
+            <PillLink id="hero-cv" size="lg" className="flex-1 justify-center sm:flex-none" href={profile.cv} download={cvFile}>
+              {t('links.cv')}
+              <img src={downloadIcon} alt="" width="16" height="16" />
+            </PillLink>
+            <IconButton href={profile.links.linkedin} label={t('links.linkedin')} className="group">
+              <MutedIcon src={linkedinIcon} size="18" />
+            </IconButton>
+            <IconButton href={profile.links.github} label={t('links.github')} className="group">
+              <MutedIcon src={githubIcon} size="18" />
+            </IconButton>
+          </div>
+          <CopySummaryButton />
+        </div>
+        <Portrait alt={portraitAlt} />
+      </div>
     </div>
   );
 }
@@ -183,10 +209,10 @@ function Highlights() {
     >
       {highlights.map((item) => (
         <li key={item.key} className="flex flex-col gap-2">
-          <p className="text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums sm:text-[40px]">
+          <p className="text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums sm:text-[40px] 2xl:text-[52px]">
             {item.title}
           </p>
-          <p className="max-w-[28ch] text-[13px] leading-[1.5] text-muted">{t(`content:highlights.${item.key}`)}</p>
+          <p className="max-w-[30ch] text-[13px] leading-[1.5] text-muted 2xl:text-[14px]">{t(`content:highlights.${item.key}`)}</p>
         </li>
       ))}
     </ul>
@@ -398,13 +424,18 @@ function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="flex scroll-mt-24 flex-col gap-6 border-t border-line pt-12"
+      className="relative isolate flex min-h-[min(60vh,720px)] scroll-mt-24 flex-col justify-center gap-8 overflow-hidden rounded-3xl border border-line bg-surface px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
     >
-      <div className="flex flex-col gap-3">
-        <h2 id="contact-title" className={sectionTitle}>
+      {/* A soft crimson glow in the corner. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-1/2 -right-1/4 -z-10 aspect-square w-[80%] rounded-full bg-accent/15 blur-[120px]"
+      />
+      <div className="flex flex-col gap-4">
+        <h2 id="contact-title" className="max-w-[20ch] font-serif text-[clamp(36px,4.6vw,80px)] leading-[1.02]">
           {t('home.ctaTitle')}
         </h2>
-        <p className="max-w-[60ch] text-[16px] leading-[1.6] text-muted">{t('home.ctaText')}</p>
+        <p className="max-w-[60ch] text-[16px] leading-[1.6] text-muted 2xl:text-[18px]">{t('home.ctaText')}</p>
       </div>
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <PillLink size="lg" className="justify-center" href={`mailto:${profile.email}`}>
@@ -436,7 +467,7 @@ export default function Home() {
   usePageMeta();
 
   return (
-    <div className="flex flex-col gap-16 sm:gap-24">
+    <div className="flex flex-col gap-16 sm:gap-24 2xl:gap-32">
       <div className="flex flex-col gap-10 sm:gap-12">
         <header className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="inline-flex items-center gap-2 text-[13px] text-soft">

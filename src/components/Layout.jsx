@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import TopBar from './TopBar.jsx';
+import { pageContainer } from './ui.jsx';
 import { LANGUAGES, localizePath, stripLanguage, useLocale } from '../lib/locale.js';
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? '';
@@ -92,12 +93,12 @@ export default function Layout() {
       <LanguageLinks />
       <TopBar />
       {/* The top bar is fixed: the page starts below it. */}
-      <main className="relative px-4 pt-24 pb-6 sm:px-6 sm:pt-28 lg:px-8 lg:pb-10">
+      <main className="relative pt-24 pb-6 sm:pt-28 lg:pb-10">
         {/* Keyed by page: switching pages (not sections or languages) replays the ease-in. */}
         <div
           key={route}
           ref={content}
-          className={`mx-auto max-w-[1080px] 3xl:max-w-[1240px] ${animate ? 'animate-page-in' : ''}`}>
+          className={`${pageContainer} ${animate ? 'animate-page-in' : ''}`}>
           <Outlet />
         </div>
       </main>

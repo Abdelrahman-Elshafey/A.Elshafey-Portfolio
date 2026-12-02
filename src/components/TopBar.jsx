@@ -5,6 +5,7 @@ import Logo from './Logo.jsx';
 import { profile } from '../data/profile.js';
 import { useLocale } from '../lib/locale.js';
 import { useActiveSection } from '../lib/useActiveSection.js';
+import { pageContainer } from './ui.jsx';
 
 const DESKTOP_QUERY = '(min-width: 961px)';
 const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
@@ -95,7 +96,7 @@ export default function TopBar() {
       data-open={menuOpen}
       className="group/bar fixed inset-x-0 top-0 z-20 border-b border-line bg-page/85 backdrop-blur-[14px] data-[open=true]:bottom-0 data-[open=true]:bg-page"
     >
-      <div className="mx-auto flex h-16 max-w-[1144px] items-center gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8 3xl:max-w-[1304px]">
+      <div className={`${pageContainer} flex h-16 items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]`}>
         <Link
           to={to('/')}
           aria-label={t('nav.homeLink', { name: profile.name })}
@@ -162,7 +163,7 @@ export default function TopBar() {
       {/* The phone and tablet menu: big section links, then the ways to reach me. */}
       <div
         id="site-menu"
-        className="hidden h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto px-4 pt-8 pb-10 group-data-[open=true]/bar:flex group-data-[open=true]/bar:animate-menu-in sm:px-6 lg:hidden"
+        className="hidden h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto px-[clamp(16px,4vw,64px)] pt-8 pb-10 group-data-[open=true]/bar:flex group-data-[open=true]/bar:animate-menu-in lg:hidden"
       >
         <nav aria-label={t('nav.main')}>
           <ul className="flex flex-col">

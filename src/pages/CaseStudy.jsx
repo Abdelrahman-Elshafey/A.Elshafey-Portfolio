@@ -10,7 +10,7 @@ import { usePageMeta } from '../lib/usePageMeta.js';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
 const label = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
-const sectionTitle = 'font-serif text-[28px] leading-[1.15] sm:text-[34px]';
+const sectionTitle = 'font-serif text-[28px] leading-[1.15] sm:text-[34px] 2xl:text-[44px]';
 
 function getNextCaseStudy(slug) {
   const studies = projects.filter((project) => project.caseStudy);
@@ -63,7 +63,7 @@ export default function CaseStudy() {
           meta={text('category')}
           title={text('caseStudy.title')}
           intro={text('caseStudy.intro')}
-          titleSize="text-[clamp(34px,4.6vw,52px)]"
+          titleSize="text-[clamp(34px,4.2vw,72px)]"
         />
 
         <section
