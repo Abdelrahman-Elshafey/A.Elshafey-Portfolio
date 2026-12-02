@@ -12,7 +12,7 @@ export const pageContainer = 'mx-auto w-full max-w-[1568px] px-[clamp(16px,4vw,6
 const cardBase =
   'relative overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 ease-out-soft';
 const cardQuiet = 'hover:border-line-hover';
-const cardInteractive = 'group hover:-translate-y-[3px] hover:border-line-strong hover:shadow-glow';
+const cardInteractive = 'group hover:-translate-y-[3px] hover:border-accent/60 hover:shadow-glow';
 
 // interactive: the card is clickable (lifts, with a soft shadow). Otherwise: a quiet border change.
 export function cardClasses({ interactive = false } = {}) {

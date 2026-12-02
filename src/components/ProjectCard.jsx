@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import ProjectPreview from './ProjectPreview.jsx';
@@ -7,19 +6,6 @@ import { useLocale } from '../lib/locale.js';
 import githubIcon from '../assets/icons/github.svg';
 import externalLinkIcon from '../assets/icons/external-link.svg';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
-
-// Where the cursor is over the card, as CSS variables for the spotlight and the border glow.
-function useSpotlight() {
-  const ref = useRef(null);
-  function onPointerMove(event) {
-    const card = ref.current;
-    if (!card || event.pointerType !== 'mouse') return;
-    const box = card.getBoundingClientRect();
-    card.style.setProperty('--x', `${event.clientX - box.left}px`);
-    card.style.setProperty('--y', `${event.clientY - box.top}px`);
-  }
-  return { ref, onPointerMove };
-}
 
 const badge = 'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium';
 
@@ -31,28 +17,28 @@ export default function ProjectCard({ project, featured = false }) {
   const { to } = useLocale();
   const title = t('title');
   const hasCaseStudy = Boolean(project.caseStudy);
-  const spotlight = useSpotlight();
 
   return (
     <article
-      ref={spotlight.ref}
-      onPointerMove={spotlight.onPointerMove}
-      className={`group isolate flex w-full flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
+      className={`group flex w-full flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
     >
-      {/* A small crimson light that follows the cursor behind the text (the screenshot covers it,
-          so it never tints the picture), and the card's border lighting up near the cursor. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(180px_circle_at_var(--x,50%)_var(--y,50%),rgb(220_38_38/0.38),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] bg-[radial-gradient(200px_circle_at_var(--x,50%)_var(--y,50%),rgb(239_68_68),transparent_75%)] p-px opacity-0 transition-opacity duration-300 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] group-hover:opacity-100"
-      />
-      <div className="flex flex-col overflow-hidden">
-        <div className="flex flex-1 flex-col transition-[scale] duration-700 ease-out-soft group-hover:scale-[1.02]">
+      <div className="relative flex flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col transition-[scale] duration-700 ease-out-soft group-hover:scale-[1.03]">
           <ProjectPreview type={project.preview} featured={featured} />
         </div>
+        {hasCaseStudy && (
+          // On hover (mouse only) the screenshot dims and a "View case study" pill rises over it.
+          // Only a visual cue: the whole card is already the link.
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden place-items-center bg-black/0 transition-colors duration-300 pointer-fine:grid group-hover:bg-black/35"
+          >
+            <span className="inline-flex translate-y-3 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-[14px] font-medium text-white opacity-0 shadow-button transition-[opacity,translate] duration-300 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100">
+              {ui('card.viewCaseStudy')}
+              <span className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5">→</span>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className={`flex flex-1 flex-col gap-4 p-5 sm:p-6 ${featured ? 'md:justify-center md:p-8' : ''}`}>
@@ -107,10 +93,11 @@ export default function ProjectCard({ project, featured = false }) {
         <TagList items={project.tags} />
 
         {hasCaseStudy && (
-          // The whole card is already a link (the title's), so this is only a visual cue.
+          // The whole card is already a link (the title's), so this is only a visual cue. With a mouse
+          // the pill over the screenshot takes its place.
           <span
             aria-hidden="true"
-            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-fg"
+            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-fg pointer-fine:hidden"
           >
             {ui('card.viewCaseStudy')}
             <ArrowIcon src={arrowUpRight} />
