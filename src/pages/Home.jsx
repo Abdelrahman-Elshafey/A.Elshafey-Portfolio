@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { animate, m, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -169,8 +169,9 @@ function useTurningRing(ref) {
 }
 
 // The portrait inside a slowly turning ring of text (role and location), on a soft crimson glow.
-function Portrait({ alt }) {
+function Portrait({ alt, className }) {
   const { t } = useTranslation();
+  const ringId = useId();
   const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
   const box = useRef(null);
   const { rotate, onPointerEnter, onPointerLeave } = useTurningRing(box);
@@ -183,15 +184,15 @@ function Portrait({ alt }) {
       transition={{ duration: 1, ease: EASE_OUT, delay: 0.1 }}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
+      className={`relative place-items-center ${className}`}
     >
       <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent/25 blur-[64px]" />
       <m.svg aria-hidden="true" viewBox="0 0 200 200" style={{ rotate }} className="absolute inset-0 size-full text-muted">
         <defs>
-          <path id="portrait-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
+          <path id={ringId} d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" />
         </defs>
         <text fill="currentColor" fontSize="9" fontWeight="500" style={{ textTransform: 'uppercase' }}>
-          <textPath href="#portrait-ring" textLength="562" lengthAdjust="spacing">
+          <textPath href={`#${ringId}`} textLength="562" lengthAdjust="spacing">
             {ring}
           </textPath>
         </text>
@@ -210,9 +211,9 @@ function Intro() {
 
   return (
     <div className="flex flex-col gap-8 lg:gap-10">
+      {/* On phones the turning portrait sits above the name; on wider screens it has its own column. */}
+      <Portrait alt={portraitAlt} className="grid size-[200px] md:hidden" />
       <div className="flex items-center gap-4">
-        {/* On phones the photo sits next to the name; on wider screens it gets its own column. */}
-        <PortraitPhoto alt={portraitAlt} width="83" className="size-[72px] shrink-0 md:hidden" />
         <div className="flex flex-col gap-2 lg:gap-3">
           <h1
             id="intro-title"
@@ -275,7 +276,10 @@ function Intro() {
             </IconButton>
           </div>
         </div>
-        <Portrait alt={portraitAlt} />
+        <Portrait
+          alt={portraitAlt}
+          className="hidden md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
+        />
       </div>
     </div>
   );
@@ -403,7 +407,7 @@ function Projects() {
             </h3>
             <p className="text-[14px] leading-[1.6] text-muted">{t('projects.portfolioNote')}</p>
           </div>
-          {/* Clicks pass through to the card's link, except on the Code button. */}
+          {/* Clicks pass through to the card's link, except on the GitHub button. */}
           <div className="pointer-events-none relative z-10 flex shrink-0 items-center gap-2">
             <span
               aria-hidden="true"
@@ -412,9 +416,13 @@ function Projects() {
               {t('projects.portfolioCase')}
               <span className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5">→</span>
             </span>
-            <PillLink variant="outline" size="sm" className="pointer-events-auto" href={portfolio.github} target="_blank" rel="noreferrer">
-              {t('projects.portfolioCode')} <ExternalArrow />
-            </PillLink>
+            <IconButton
+              href={portfolio.github}
+              label={t('card.codeOnGithub', { title: t('content:projects.personal-portfolio.title') })}
+              className="pointer-events-auto"
+            >
+              <GithubIcon size={16} />
+            </IconButton>
           </div>
         </Reveal>
       )}
@@ -618,15 +626,6 @@ function Contact() {
         <PillLink variant="outline" size="lg" className="justify-center" href={cv.href} download={cv.download}>
           {t('links.cv')}
         </PillLink>
-        {/* The CV in the other language (German on the English, French and Italian pages; English on /de). */}
-        <a
-          href={cv.other.href}
-          download={cv.other.download}
-          hrefLang={cv.other.lang}
-          className="group inline-flex min-h-6 items-center justify-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg"
-        >
-          <Underline>{t(`links.cvIn.${cv.other.lang}`)}</Underline>
-        </a>
         <CopyEmailButton email={profile.email} />
       </RevealItem>
       <RevealItem>

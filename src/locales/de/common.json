@@ -22,11 +22,7 @@
     "cvShort": "Lebenslauf (PDF)",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "email": "E-Mail",
-    "cvIn": {
-      "en": "Lebenslauf auf Englisch",
-      "de": "Lebenslauf auf Deutsch"
-    }
+    "email": "E-Mail"
   },
   "home": {
     "facts": "Eckdaten",
@@ -57,8 +53,7 @@
     "portfolioLabel": "Diese Website",
     "portfolioTitle": "Auch dieses Portfolio ist ein Projekt",
     "portfolioNote": "Von mir gestaltet und gebaut mit React und Tailwind CSS v4, mit Motion-Animationen, vier Sprachen und einer strikten Sicherheitsrichtlinie.",
-    "portfolioCase": "Projekt ansehen",
-    "portfolioCode": "Code"
+    "portfolioCase": "Projekt ansehen"
   },
   "card": {
     "viewCaseStudy": "Projekt ansehen",
