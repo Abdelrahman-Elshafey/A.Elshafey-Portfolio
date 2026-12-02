@@ -1,13 +1,15 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx';
 import CaseStudyShowcase from '../components/CaseStudyShowcase.jsx';
-import { ArrowIcon, Card, ExternalArrow, PageFooter, PageHeader, PillLink, TagList, cardClasses } from '../components/ui.jsx';
+import { ArrowIcon, ExternalArrow, PageFooter, PageHeader, PillLink, TagList, cardClasses } from '../components/ui.jsx';
 import { getProject, projects } from '../data/projects.js';
 import { useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
-const label = 'text-[12px] font-medium tracking-wide text-muted uppercase';
+const label = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
+const sectionTitle = 'font-serif text-[28px] leading-[1.15] sm:text-[34px]';
 
 function getNextCaseStudy(slug) {
   const studies = projects.filter((project) => project.caseStudy);
@@ -16,6 +18,18 @@ function getNextCaseStudy(slug) {
   return next.slug === slug ? null : next;
 }
 
+function Section({ id, title, children }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-5">
+      <h2 id={id} className={sectionTitle}>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+// A case study reads Problem → Architecture → What I built → Screenshots → Results → Key decisions → Next steps.
 export default function CaseStudy() {
   const { t } = useTranslation();
   const { to } = useLocale();
@@ -32,56 +46,69 @@ export default function CaseStudy() {
     return <Navigate to={to('/#projects')} replace />;
   }
 
+  const { caseStudy } = project;
   const overview = text('caseStudy.overview', { returnObjects: true });
+  const results = text('caseStudy.results', { returnObjects: true });
+  const decisions = text('caseStudy.decisions', { returnObjects: true });
+  const nextSteps = text('caseStudy.next', { returnObjects: true, defaultValue: [] });
   const next = getNextCaseStudy(slug);
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-6">
-      <PageHeader
-        backTo={to('/#projects')}
-        backLabel={t('caseStudy.back')}
-        meta={text('category')}
-        title={text('caseStudy.title')}
-        intro={text('caseStudy.intro')}
-        titleSize="text-[clamp(34px,4.6vw,52px)]"
-      />
+    <div className="flex flex-col gap-14 sm:gap-20">
+      <div className="flex flex-col gap-8">
+        <PageHeader
+          backTo={to('/#projects')}
+          backLabel={t('caseStudy.back')}
+          meta={text('category')}
+          title={text('caseStudy.title')}
+          intro={text('caseStudy.intro')}
+          titleSize="text-[clamp(34px,4.6vw,52px)]"
+        />
 
-      <Card
-        as="section"
-        aria-label={t('caseStudy.keyDetails')}
-        className="flex flex-wrap items-center gap-6 p-5 md:min-h-[100px] md:flex-nowrap"
-      >
-        <div className="flex w-full flex-col gap-3 md:w-[182px] md:shrink-0">
-          <p className={label}>{t('caseStudy.role')}</p>
-          <p className="text-[15px] font-medium">{text('caseStudy.role')}</p>
+        <section
+          aria-label={t('caseStudy.keyDetails')}
+          className="flex flex-col gap-5 border-y border-line py-5 md:flex-row md:items-center md:gap-10"
+        >
+          <div className="flex flex-col gap-1.5 md:w-[200px] md:shrink-0">
+            <p className={label}>{t('caseStudy.role')}</p>
+            <p className="text-[15px] font-medium">{text('caseStudy.role')}</p>
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <p className={label}>{t('caseStudy.stack')}</p>
+            <TagList items={caseStudy.stack} large className="gap-1.5" />
+          </div>
+        </section>
+      </div>
+
+      <Section id="problem-title" title={t('caseStudy.problemTitle')}>
+        <p className="max-w-[70ch] text-[18px] leading-[1.7] text-soft">{text('caseStudy.problem')}</p>
+      </Section>
+
+      {caseStudy.architecture && (
+        <Section id="architecture-title" title={t('caseStudy.architectureTitle')}>
+          <ArchitectureDiagram steps={caseStudy.architecture} label={t('caseStudy.architectureTitle')} />
+        </Section>
+      )}
+
+      <Section id="built-title" title={t('caseStudy.builtTitle')}>
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-2 xl:gap-12">
+          {overview.map((column) => (
+            <div key={column.heading} className="flex flex-col gap-2.5">
+              <h3 className="text-[17px] font-semibold">{column.heading}</h3>
+              <p className="text-[15px] leading-[1.75] text-muted">{column.body}</p>
+            </div>
+          ))}
         </div>
-        <div aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-line md:block" />
-        <div className="flex min-w-0 flex-1 basis-[260px] flex-col gap-2.5 md:basis-auto">
-          <p className={label}>{t('caseStudy.stack')}</p>
-          <TagList items={project.caseStudy.stack} large className="gap-1.5" />
-        </div>
-      </Card>
+      </Section>
 
-      <Card
-        as="section"
-        aria-labelledby="business-title"
-        className="flex flex-col gap-4 border-accent/40 bg-[radial-gradient(120%_140%_at_100%_0%,rgb(220_38_38/0.07),transparent_55%)] p-6 sm:p-8"
-      >
-        <h2 id="business-title" className="flex items-center gap-3 font-serif text-[24px] leading-[1.1] md:text-[28px]">
-          <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent" />
-          {t('caseStudy.businessTitle')}
-        </h2>
-        <p className="max-w-[80ch] text-[16px] leading-[1.7] text-soft">{text('caseStudy.business')}</p>
-      </Card>
-
-      <section className="flex flex-col gap-3" aria-labelledby="showcase-title">
+      <section className="flex flex-col gap-4" aria-labelledby="showcase-title">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <h2 id="showcase-title" className="font-serif text-[24px] leading-[30px] sm:text-[28px]">
+          <h2 id="showcase-title" className={sectionTitle}>
             {t('caseStudy.showcase')}
           </h2>
           <p className={label}>{text('caseStudy.showcaseCaption')}</p>
         </div>
-        <CaseStudyShowcase type={project.caseStudy.showcase} />
+        <CaseStudyShowcase type={caseStudy.showcase} />
         {(project.live || project.github) && (
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {project.live && (
@@ -104,42 +131,79 @@ export default function CaseStudy() {
         )}
       </section>
 
-      <Card as="section" aria-labelledby="overview-title" className="flex flex-col gap-5 p-6 sm:p-8">
-        <h2
-          id="overview-title"
-          className="flex items-center gap-3 font-serif text-[24px] leading-[1.1] md:text-[28px]"
-        >
-          <span aria-hidden="true" className="h-px w-6 shrink-0 bg-accent" />
-          {text('caseStudy.overviewTitle')}
-        </h2>
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:gap-10">
-          {overview.map((column) => (
-            <div key={column.heading} className="flex flex-col gap-2">
-              <h3 className="text-[16px] font-semibold">{column.heading}</h3>
-              <p className="text-[15px] leading-[1.7] text-muted">{column.body}</p>
-            </div>
+      <Section id="results-title" title={t('caseStudy.resultsTitle')}>
+        <ul className="flex flex-col gap-4">
+          {results.map((result) => (
+            <li key={result} className="flex gap-3.5 text-[16px] leading-[1.6]">
+              <span aria-hidden="true" className="mt-[3px] text-[14px] font-semibold text-accent">
+                ✓
+              </span>
+              {result}
+            </li>
           ))}
-        </div>
-      </Card>
+        </ul>
+      </Section>
 
-      {next && (
-        <Link
-          to={to(`/projects/${next.slug}`)}
-          className={`flex items-center justify-between gap-6 p-5 sm:px-7 sm:py-6 ${cardClasses({ interactive: true })}`}
-        >
-          <div className="flex min-w-0 flex-col gap-2">
-            <p className={label}>{t('caseStudy.next')}</p>
-            <p className="font-serif text-[clamp(24px,3vw,32px)] leading-[1.15]">
-              {t(`content:projects.${next.slug}.caseStudy.title`)}
-            </p>
-          </div>
-          <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-raised transition-colors group-hover:border-accent group-hover:bg-accent/10">
-            <ArrowIcon src={arrowUpRight} size={16} />
-          </span>
-        </Link>
+      <Section id="decisions-title" title={t('caseStudy.decisionsTitle')}>
+        <ol className="flex flex-col divide-y divide-line border-y border-line">
+          {decisions.map((decision, index) => (
+            <li key={decision.title} className="flex flex-col gap-1.5 py-5 md:flex-row md:gap-10">
+              <p className="text-[13px] font-semibold text-accent tabular-nums md:w-8 md:shrink-0 md:pt-0.5">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <div className="flex flex-1 flex-col gap-1.5">
+                <h3 className="text-[17px] font-semibold">{decision.title}</h3>
+                <p className="max-w-[75ch] text-[15px] leading-[1.65] text-muted">{decision.why}</p>
+                {caseStudy.decisionLinks?.[index] && (
+                  <a
+                    href={caseStudy.decisionLinks[index]}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 self-start pt-1 text-[13px] font-medium text-soft transition-colors hover:text-fg"
+                  >
+                    {t('caseStudy.decisionLink')} <ExternalArrow />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {nextSteps.length > 0 && (
+        <Section id="next-title" title={t('caseStudy.nextTitle')}>
+          <ul className="flex flex-col gap-3">
+            {nextSteps.map((step) => (
+              <li key={step} className="flex gap-3.5 text-[16px] leading-[1.6] text-soft">
+                <span aria-hidden="true" className="mt-[1px] text-faint">
+                  →
+                </span>
+                {step}
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
 
-      <PageFooter />
+      <div className="flex flex-col gap-6">
+        {next && (
+          <Link
+            to={to(`/projects/${next.slug}`)}
+            className={`flex items-center justify-between gap-6 p-5 sm:px-7 sm:py-6 ${cardClasses({ interactive: true })}`}
+          >
+            <div className="flex min-w-0 flex-col gap-2">
+              <p className={label}>{t('caseStudy.next')}</p>
+              <p className="text-[clamp(19px,2.2vw,24px)] font-semibold leading-[1.25] tracking-[-0.01em]">
+                {t(`content:projects.${next.slug}.caseStudy.title`)}
+              </p>
+            </div>
+            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-raised transition-colors group-hover:border-line-strong">
+              <ArrowIcon src={arrowUpRight} size={16} />
+            </span>
+          </Link>
+        )}
+        <PageFooter />
+      </div>
     </div>
   );
 }

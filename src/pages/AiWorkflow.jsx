@@ -42,7 +42,7 @@ export default function AiWorkflow() {
               <p aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </p>
-              <h3 className="font-serif text-[26px] font-medium leading-[1.15]">{step.title}</h3>
+              <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em]">{step.title}</h3>
               <p className="text-[15px] leading-[1.7] text-muted">{step.body}</p>
             </Card>
           ))}
@@ -53,7 +53,7 @@ export default function AiWorkflow() {
         <Card
           as="section"
           aria-labelledby="team-title"
-          className="flex flex-col gap-5 border-accent/40 bg-[radial-gradient(120%_140%_at_100%_0%,rgb(220_38_38/0.07),transparent_55%)] p-6 sm:p-8"
+          className="flex flex-col gap-5 p-6 sm:p-8"
         >
           <SectionTitle id="team-title">{t('aiPage.teamTitle')}</SectionTitle>
           <ul className="flex flex-col gap-4">
@@ -75,7 +75,7 @@ export default function AiWorkflow() {
                   href={source.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 py-3 text-[15px] text-soft transition-colors hover:text-white"
+                  className="group flex items-center justify-between gap-4 py-3 text-[15px] text-soft transition-colors hover:text-fg"
                 >
                   {t(`content:aiWorkflow.sources.${source.key}`)}
                   <ExternalArrow />

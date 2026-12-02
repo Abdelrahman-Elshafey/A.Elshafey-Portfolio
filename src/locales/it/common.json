@@ -8,7 +8,7 @@
     "home": "Home",
     "projects": "Progetti",
     "experience": "Esperienza",
-    "about": "Competenze & profilo",
+    "about": "Competenze",
     "contact": "Contatti",
     "homeLink": "{{name}} — home",
     "openMenu": "Apri il menu",
@@ -32,9 +32,7 @@
     "workTitle": "Esperienza professionale",
     "educationTitle": "Formazione & lingue",
     "present": "oggi",
-    "aboutTitle": "Competenze & profilo",
-    "expertiseTitle": "Competenze",
-    "aboutMe": "Chi sono",
+    "aboutTitle": "Competenze",
     "ctaTitle": "Cercate uno sviluppatore che capisca il business?",
     "ctaText": "Sono aperto a ruoli full-stack e di product engineering in Svizzera. Scrivetemi un’e-mail o contattatemi su LinkedIn.",
     "ctaButton": "Scrivetemi",
@@ -45,13 +43,17 @@
   },
   "projects": {
     "title": "Progetti",
-    "intro": "Tre app full-stack che ho sviluppato e pubblicato, una delle quali in team, più questo sito. Due sono online sul mio server."
+    "intro": "Tre app full-stack che ho sviluppato e pubblicato, una delle quali in team, più questo sito. Due sono online sul mio server.",
+    "portfolioNote": "Anche questo sito è un progetto: React, Tailwind CSS v4 e quattro lingue.",
+    "portfolioCase": "Caso studio",
+    "portfolioCode": "Codice"
   },
   "card": {
     "viewCaseStudy": "Vedi il caso studio",
     "teamProject": "Progetto di team",
     "codeOnGithub": "{{title}}: codice su GitHub",
-    "liveApp": "{{title}}: app online"
+    "liveApp": "{{title}}: app online",
+    "live": "Online"
   },
   "caseStudy": {
     "back": "Torna ai progetti",
@@ -62,7 +64,13 @@
     "repo": "Repository GitHub",
     "showcase": "Screenshot",
     "next": "Prossimo caso studio",
-    "businessTitle": "Il lato business"
+    "problemTitle": "Il problema",
+    "builtTitle": "Cosa ho costruito",
+    "resultsTitle": "Risultati",
+    "decisionsTitle": "Decisioni chiave",
+    "nextTitle": "Prossimi passi",
+    "architectureTitle": "Architettura",
+    "decisionLink": "Leggi la decisione"
   },
   "aiPage": {
     "back": "Torna a «Come lavoro»",

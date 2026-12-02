@@ -34,8 +34,8 @@ export default function LanguageSwitcher() {
             aria-current={active ? 'true' : undefined}
             className={`min-w-8 rounded-md border px-2 py-1 text-center text-[11px] font-medium uppercase transition-colors duration-200 ${
               active
-                ? 'border-accent/30 bg-accent/10 text-white'
-                : 'border-line text-muted hover:border-accent/30 hover:text-white'
+                ? 'border-accent/30 bg-accent/10 text-fg'
+                : 'border-line text-muted hover:border-accent/30 hover:text-fg'
             }`}
           >
             {other}

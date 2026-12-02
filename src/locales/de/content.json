@@ -6,24 +6,18 @@
     "location": "Wohlen AG, Schweiz",
     "permit": "Aufenthaltsbewilligung B",
     "languages": "Englisch B2 · Deutsch A2 (im Aufbau) · Arabisch Muttersprache",
-    "pitch": "Ich mache aus geschäftlichen Problemen funktionierende Software. Jahre in Buchhaltung, Lohnwesen, Verkauf und mit eigenen Unternehmen haben mir gezeigt, warum es jede Funktion gibt. Heute baue ich diese Funktionen von Anfang bis Ende mit TypeScript, React, Node.js und PostgreSQL – mit KI für Tempo und Tests für Qualität.",
-    "about": [
-      "Ich komme aus der Wirtschaft zur Softwareentwicklung. Nach einem Bachelor of Commerce in Rechnungswesen habe ich Lohnbuchhaltung und Kosten für ein Unternehmen mit rund 20 Mitarbeitenden betreut, einen Amazon-Shop geführt, der in seiner Kategorie zu den Top-Sellern gehörte, und ich führe bis heute mein eigenes Personal-Training-Geschäft mit über 40 Kundinnen und Kunden. Ich weiss, wie Finanzen, Verkauf und Betrieb denken, wofür Kunden wirklich bezahlen und wie man technische Abwägungen in geschäftlichen Begriffen erklärt.",
-      "Seit KI einen grossen Teil des Codes schreiben kann, liegt der Wert darin, zu wissen, was gebaut werden soll, und sicherzustellen, dass es stimmt. Genau dort arbeite ich am besten: Ich übersetze ein geschäftliches Bedürfnis in klare Anforderungen, setze es von Anfang bis Ende mit TypeScript, React, Node.js und PostgreSQL um und nutze KI-Coding-Agents für Tempo, während Tests, Typen und sorgfältige Reviews dafür sorgen, dass das Ergebnis korrekt, sicher und leicht änderbar bleibt."
-    ]
+    "pitch": "Buchhaltung, Verkauf und eigene Unternehmen haben mir gezeigt, warum es Funktionen gibt. Heute baue ich sie von Anfang bis Ende mit TypeScript, React, Node.js und PostgreSQL – mit KI für Tempo und Tests für Sicherheit.",
+    "headline": "Ich mache aus geschäftlichen Problemen funktionierende Software."
   },
   "approach": {
     "business": {
-      "title": "Business zuerst",
-      "body": "Ich beginne beim Problem, bei den Zahlen und bei den Menschen, die es nutzen werden. Jahre in Buchhaltung, Lohnwesen, Verkauf und mit eigenen Unternehmen haben mich gelehrt, zuerst zu fragen, warum es eine Funktion braucht."
+      "title": "Business zuerst"
     },
     "ownership": {
-      "title": "Verantwortung von A bis Z",
-      "body": "Datenbank, API, Oberfläche, Server und Backups: Ich baue und betreibe das Ganze selbst, damit bei keiner Übergabe etwas verloren geht."
+      "title": "Verantwortung von A bis Z"
     },
     "ai": {
-      "title": "Mit KI gebaut, vom Menschen geprüft",
-      "body": "Ich arbeite täglich mit KI-Coding-Agents und mehreren Modellen, um schneller zu liefern. Ich prüfe jede Änderung, und Typen, Tests (allein bei FreuTransfer rund 490) und schriftlich festgehaltene Architekturentscheide sorgen dafür, dass korrekt und sicher ist, was live geht."
+      "title": "Mit KI gebaut, vom Menschen geprüft"
     }
   },
   "highlights": {
@@ -41,17 +35,17 @@
     "seller": {
       "role": "Online-Händler (Amazon)",
       "org": "Selbstständig",
-      "detail": "Einkauf, Produktlistings und Logistik; Top-Seller in meiner Kategorie. Hat mich gelehrt, wie ein Kunde zu denken und die Margen im Blick zu behalten."
+      "detail": "Einkauf, Produktlistings und Logistik; Top-Seller in meiner Kategorie."
     },
     "trainer": {
       "role": "Personal Trainer",
       "org": "Selbstständig",
-      "detail": "Über 40 Kundinnen und Kunden; eigener Verkauf und eigene Preisgestaltung. Hat mich gelehrt, genau hinzuhören, was Menschen wirklich brauchen, und sie langfristig zu halten."
+      "detail": "Über 40 Kundinnen und Kunden; eigener Verkauf und eigene Preisgestaltung."
     },
     "accounting": {
       "role": "Administration & Buchhaltung",
       "org": "The Brothers Company",
-      "detail": "Lohnbuchhaltung und Kostenkontrolle für rund 20 Mitarbeitende. Hat mich gelehrt, warum Zahlen exakt sein müssen und wie Finanzabteilungen arbeiten."
+      "detail": "Lohnbuchhaltung und Kostenkontrolle für rund 20 Mitarbeitende."
     }
   },
   "education": {
@@ -98,12 +92,11 @@
     "urconnection": {
       "title": "UrConnections — Community-Plattform",
       "category": "FULL-STACK / SOCIAL APP",
-      "summary": "Lern- und Interessengruppen nach Thema, Ort und Plattform finden. Ein TypeScript-Monorepo mit eigener Express-API, PostgreSQL, Authentifizierung und Docker, selbst gehostet auf einem VPS.",
+      "summary": "Lern- und Hobbygruppen sind über WhatsApp, Discord und Telegram verstreut. UrConnections macht sie nach Thema und Stadt durchsuchbar, auf einem Stack, den ich selbst betreibe.",
       "caseStudy": {
         "title": "UrConnections — Full-Stack-Community-Plattform",
         "intro": "Lern- und Interessengruppen nach Thema, Land, Stadt und Plattform (WhatsApp, Discord, Telegram …) finden, eigene Gruppen erstellen und das eigene Profil verwalten. Von einem Supabase-Prototyp zu einem vollständig selbst gehosteten TypeScript-Stack neu aufgebaut.",
         "role": "Full-Stack-Entwickler",
-        "overviewTitle": "Projektüberblick & Herausforderung",
         "overview": [
           {
             "heading": "Vom Supabase-Prototyp zum eigenen Stack",
@@ -115,18 +108,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",
-        "business": "Lern- und Hobbygruppen sind über WhatsApp, Discord und Telegram verstreut, und man kann sie nicht nach Thema oder Stadt durchsuchen. Ich habe UrConnections als Produkt behandelt, nicht als Demo: Die Geschäftsregeln (nur Ersteller bearbeiten ihre Gruppen, plattformspezifische Linkprüfungen) liegen in der API, und schnellere Seiten (Lighthouse mobil von den 80ern auf 96) halten Besucher, bis sie eine Gruppe finden."
-      }
+        "problem": "Wer eine Lerngruppe oder einen Hobbykreis sucht, findet sie verstreut über Chat-Apps, ohne Suche nach Thema oder Stadt. Die erste Version hat die Idee auf Supabase bewiesen. Um das Produkt, seine Regeln und seine Kosten selbst in der Hand zu haben, habe ich es auf meinem eigenen Stack neu gebaut.",
+        "results": [
+          "Version 2 seit Oktober 2026 live auf meinem eigenen Server; die Supabase-Version ist abgelöst.",
+          "Lighthouse-Score mobil von den 80ern auf 96, dank Seiten und Daten, die erst bei Bedarf laden.",
+          "Eine Wiederherstellung aus dem externen Backup wurde in einer Übung getestet, nicht nur angenommen."
+        ],
+        "decisions": [
+          {
+            "title": "Sessions in der Datenbank statt Tokens im Browser",
+            "why": "Ein zufälliges Token in einem httpOnly-Cookie: Skripte können es nicht lesen, und Abmelden widerruft es wirklich."
+          },
+          {
+            "title": "Ein Schema für Formular und API",
+            "why": "Gemeinsame zod-Schemas prüfen das React-Formular und die API-Anfrage gleich und liefern beiden ihre Typen."
+          },
+          {
+            "title": "Eine Domain für Website und API",
+            "why": "Caddy leitet /api an die API und alles andere an die Website: kein CORS, einfache Cookies."
+          }
+        ],
+        "next": [
+          "Gruppenmitglieder: beitreten, austreten und Mitgliederzahlen.",
+          "Volltextsuche für bessere Treffer.",
+          "Gruppen melden, mit einer einfachen Prüfung durch Admins."
+        ]
+      },
+      "proofLabel": "Lighthouse-Score mobil, vorher in den 80ern"
     },
     "harmonysmiles": {
       "title": "HarmonySmiles — Buchungssystem für eine Praxis",
       "category": "FULL-STACK / BUCHUNGEN IM GESUNDHEITSWESEN",
-      "summary": "Online-Terminbuchung und ein Admin-Dashboard für eine Zahnarztpraxis in der Schweiz. Ich habe die TypeScript-REST-API mit Express und PostgreSQL, den Live-Buchungsablauf und die Admin-Seiten entwickelt und alles auf Render bereitgestellt.",
+      "summary": "Doppelbuchungen kosten eine Praxis Zeit und Patienten. Meine API und Datenbank machen sie unmöglich, und ein Dashboard organisiert den Praxisalltag.",
       "caseStudy": {
         "title": "HarmonySmiles — Buchungssystem für eine Zahnarztpraxis",
         "intro": "Online-Terminbuchung für eine Zahnarztpraxis in der Schweiz – mit Live-Verfügbarkeit für Patientinnen und Patienten und einem sicheren Dashboard, in dem das Praxisteam Termine und Patientendaten verwaltet. Ein Teamprojekt: Ich habe das Backend, den Buchungsablauf und das Admin-Dashboard entwickelt.",
         "role": "Backend- & Full-Stack-Entwickler",
-        "overviewTitle": "Projektüberblick & technische Highlights",
         "overview": [
           {
             "heading": "Buchungen ohne Doppelbelegung",
@@ -138,18 +155,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",
-        "business": "Für eine Praxis bedeutet eine Doppelbuchung einen verärgerten Patienten und verlorene Zeit. Ich habe die Regeln der Praxis (30-Minuten-Termine, Zürcher Zeit, Wochenenden geschlossen, Buchung bis einen Monat im Voraus) in die API übersetzt, Doppelbuchungen in der Datenbank unmöglich gemacht und dem Team ein Dashboard gegeben, um Termine zu bestätigen, abzusagen und als erledigt oder nicht erschienen zu markieren."
-      }
+        "problem": "Eine Zahnarztpraxis in der Schweiz brauchte Online-Buchungen, die ihre Öffnungszeiten respektieren und denselben Termin nie zwei Patienten geben, dazu einen Ort, an dem das Team Termine und Patientendaten verwaltet.",
+        "results": [
+          "Jede API-Route der Spezifikation gebaut und auf Render veröffentlicht, zusammen mit Datenbank und Website.",
+          "Doppelbuchungen auf Datenbankebene unmöglich, während ein abgesagter Termin wieder buchbar wird.",
+          "Das Team bestätigt, storniert und schliesst Termine in einem Dashboard ab; verpasste Termine werden automatisch als nicht erschienen markiert."
+        ],
+        "decisions": [
+          {
+            "title": "Ein partieller Unique-Index gegen Doppelbuchungen",
+            "why": "Nur offene und bestätigte Termine blockieren einen Slot, also gilt die Regel auch, wenn zwei Anfragen gleichzeitig kommen."
+          },
+          {
+            "title": "Handgeschriebenes, parametrisiertes SQL",
+            "why": "Kein ORM: Jede Abfrage ist reines SQL mit Parametern, gut lesbar und sicher vor Injection."
+          },
+          {
+            "title": "Praxiszeit statt Serverzeit",
+            "why": "Jede Datumsregel wird in Europe/Zurich berechnet, damit ein Server in einer anderen Zeitzone keinen Termin um einen Tag verschiebt."
+          }
+        ],
+        "next": [
+          "Automatisierte Tests für die Buchungsregeln.",
+          "Ein geplanter Job für nicht erschienene Termine statt der Aktualisierung beim Lesen.",
+          "Das Kontaktformular anbinden, das noch statisch ist."
+        ]
+      },
+      "proofLabel": "Doppelbuchungen möglich: die Datenbank lehnt sie ab"
     },
     "freutransfer": {
       "title": "FreuTransfer — Überweisungskosten-Vergleich",
       "category": "FULL-STACK / FINTECH",
-      "summary": "Zeigt, was bei einer Überweisung zwischen der Schweiz und dem Euroraum wirklich ankommt und wie viel der Kosten im Wechselkurs versteckt ist. Ein TypeScript-Monorepo mit Express, PostgreSQL und React, live auf meinem eigenen VPS.",
+      "summary": "Überweisungen verstecken ihre echten Kosten im Wechselkurs. FreuTransfer zeigt, was bei 5 Anbietern wirklich ankommt, CHF ⇄ EUR, auf den Rappen genau.",
       "caseStudy": {
         "title": "FreuTransfer — Vergleich von Überweisungskosten",
         "intro": "Auch eine Überweisung mit kleiner oder gar keiner sichtbaren Gebühr kann teuer sein, weil der Anbieter zu einem schlechteren Kurs als dem Marktkurs umrechnet. FreuTransfer reiht Wise, Revolut, Yuh, PostFinance und Western Union danach, was wirklich ankommt, für CHF → EUR und EUR → CHF, und teilt die Kosten in das, was man sieht, und das, was man nicht sieht. Auf Englisch, Deutsch, Französisch und Italienisch.",
         "role": "Full-Stack-Entwickler",
-        "overviewTitle": "Projektüberblick & technische Highlights",
         "overview": [
           {
             "heading": "Eine Formel, genau auf den Rappen",
@@ -161,8 +202,33 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",
-        "business": "Die meisten vergleichen Überweisungsgebühren, doch die echten Kosten stecken in der Wechselkursmarge. Mein Hintergrund im Rechnungswesen hat die Kernregel geprägt: Jeder Anbieter wird am selben fairen Kurs gemessen, jeder Betrag bleibt exakt und wird erst am Schluss einmal gerundet. So sieht man in Franken und Euro, welcher Anbieter wirklich am meisten Geld übrig lässt – mit Quelle und Datum für jeden Preis, damit man den Zahlen vertrauen kann."
-      }
+        "problem": "Man vergleicht sichtbare Gebühren und übersieht den Aufschlag im Wechselkurs, den keine Quittung zeigt. Ich wollte ein Werkzeug, das in Franken und Euro zeigt, welcher Anbieter wirklich am meisten Geld übrig lässt – und jeden Preis bis zu seiner Quelle nachvollziehbar macht.",
+        "results": [
+          "Seit November 2026 live in vier Sprachen, mit öffentlicher API und OpenAPI-Beschreibung.",
+          "Rund 490 automatisierte Tests; jede Änderung besteht Linter, die Suche nach ungenutztem Code, die Typprüfung und die Tests, bevor sie live geht.",
+          "Eine tägliche Prüfung von aussen meldet mir jedes Problem per E-Mail, und Backups werden täglich extern gesichert."
+        ],
+        "decisions": [
+          {
+            "title": "Geprüfte Preise, kein Scraping",
+            "why": "Der faire Kurs kommt von der Europäischen Zentralbank über Frankfurter; die Preise der Anbieter werden von Hand geprüft, jeweils mit Quelle und Datum."
+          },
+          {
+            "title": "Kein offener Port auf dem Server",
+            "why": "Die Website ist nur über einen ausgehenden Cloudflare Tunnel erreichbar, was eine ganze Klasse von Angriffen ausschliesst."
+          },
+          {
+            "title": "Ein Schema, drei Zwecke",
+            "why": "Die Zod-Schemas prüfen die Anfragen, liefern der Seite ihre TypeScript-Typen und erzeugen die OpenAPI-Beschreibung."
+          }
+        ],
+        "next": [
+          "Kurse im Tagesverlauf, nicht nur der tägliche Referenzkurs.",
+          "Ein Empfangsmodus: Wie viel muss ich senden, damit ein bestimmter Betrag ankommt?",
+          "Weitere Währungspaare und Preisalarme."
+        ]
+      },
+      "proofLabel": "automatisierte Tests, auch gegen echtes Postgres in Containern"
     },
     "personal-portfolio": {
       "title": "Persönliches Portfolio — Vom Design zum Code",
@@ -172,7 +238,6 @@
         "title": "Persönliches Portfolio — Vom Design zum Code",
         "intro": "Die Website, auf der Sie sich gerade befinden. Ein professionelles Figma-Design, umgesetzt als schnelle, responsive React-Website, die dem Design vom kleinen Smartphone bis zum grossen Monitor treu bleibt.",
         "role": "Frontend-Entwickler",
-        "overviewTitle": "Projektüberblick & technische Highlights",
         "overview": [
           {
             "heading": "Dem Design treu",
@@ -184,7 +249,26 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",
-        "business": "Recruiter verbringen nur Sekunden mit einem Portfolio, deshalb zeigt diese Website zuerst, worauf sie achten: Name, Wohnort, Bewilligung, Lebenslauf und Arbeitsproben. Sie ist auf Englisch und in drei Landessprachen der Schweiz verfügbar, denn das ist der Markt, in dem ich mich bewerbe."
+        "problem": "Recruiter verbringen nur Sekunden mit einem Portfolio. Die Website muss beantworten, wer ich bin, wo ich arbeiten darf und was ich gebaut habe, bevor jemand scrollt – in den Sprachen des Schweizer Markts.",
+        "results": [
+          "Name, Bewilligung, Sprachen und Lebenslauf auf dem ersten Bildschirm, auch auf dem Handy.",
+          "Vier Sprachen mit je eigener Adresse, dazu Sitemap und Linkvorschauen.",
+          "Bilder als WebP von rund 1,5 MB auf 130 KB verkleinert, und eine strikte Content Security Policy."
+        ],
+        "decisions": [
+          {
+            "title": "Design-Tokens in Tailwind v4",
+            "why": "Farben, Schriften und Breakpoints sind einmal definiert, also kommen helles und dunkles Design aus derselben Quelle."
+          },
+          {
+            "title": "Sprachen laden bei Bedarf",
+            "why": "Englisch kommt mit der Seite; Deutsch, Französisch und Italienisch laden erst, wenn jemand sie öffnet."
+          },
+          {
+            "title": "Sicherheits-Header bei jeder Antwort",
+            "why": "Eine strikte Content Security Policy und weitere Header setzt der Host für jede Seite."
+          }
+        ]
       }
     }
   },

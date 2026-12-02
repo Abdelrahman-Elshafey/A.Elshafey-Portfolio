@@ -6,24 +6,18 @@
     "location": "Wohlen AG, Switzerland",
     "permit": "Residence permit B",
     "languages": "English B2 · German A2 (learning) · Arabic native",
-    "pitch": "I turn business problems into working software. Years in accounting, payroll, sales and running my own businesses taught me why each feature exists. Now I build those features end to end with TypeScript, React, Node.js and PostgreSQL, using AI to move fast and tests to keep it right.",
-    "about": [
-      "I came to software from business. After a Bachelor of Commerce in Accounting, I handled payroll and costs for a company of about 20 people, ran an Amazon store that became a top seller in its category, and still run my own personal-training business with 40+ clients. I know how finance, sales and operations think, what customers actually pay for, and how to explain technical trade-offs in business terms.",
-      "Now that AI can write much of the code, the valuable part is knowing what to build and making sure it is right. That is where I work best: I turn a business need into clear requirements, build it end to end in TypeScript, React, Node.js and PostgreSQL, and use AI coding agents to move fast, while tests, types and careful review keep the result correct, secure and easy to change."
-    ]
+    "pitch": "Accounting, sales and running my own businesses taught me why features exist. Now I build them end to end with TypeScript, React, Node.js and PostgreSQL, using AI for speed and tests for safety.",
+    "headline": "I turn business problems into working software."
   },
   "approach": {
     "business": {
-      "title": "Business first",
-      "body": "I start from the problem, the numbers and the people who will use it. Years in accounting, payroll, sales and my own businesses taught me to ask why a feature is needed before I build it."
+      "title": "Business first"
     },
     "ownership": {
-      "title": "End-to-end ownership",
-      "body": "Database, API, interface, servers and backups: I build and run the whole thing myself, so nothing gets lost between handovers."
+      "title": "End-to-end ownership"
     },
     "ai": {
-      "title": "AI-assisted, human-verified",
-      "body": "I work with AI coding agents and several models every day to ship faster. I review every change, and types, tests (about 490 on FreuTransfer alone) and written architecture decisions make sure what goes live is correct and secure."
+      "title": "AI-assisted, human-verified"
     }
   },
   "highlights": {
@@ -41,17 +35,17 @@
     "seller": {
       "role": "Online Seller (Amazon)",
       "org": "Self-employed",
-      "detail": "Sourcing, listings and logistics; top seller in my category. Taught me to think like a customer and to watch the margins."
+      "detail": "Sourcing, listings and logistics; top seller in my category."
     },
     "trainer": {
       "role": "Personal Trainer",
       "org": "Self-employed",
-      "detail": "40+ clients; my own sales and pricing. Taught me to listen for what people actually need, and to keep them coming back."
+      "detail": "40+ clients; my own sales and pricing."
     },
     "accounting": {
       "role": "Administration & Accounting",
       "org": "The Brothers Company",
-      "detail": "Payroll and cost tracking for about 20 staff. Taught me why numbers must be exact and how finance teams work."
+      "detail": "Payroll and cost tracking for about 20 staff."
     }
   },
   "education": {
@@ -98,12 +92,11 @@
     "urconnection": {
       "title": "UrConnections — Community Platform",
       "category": "FULL-STACK / SOCIAL APP",
-      "summary": "Find study and interest groups by topic, place and platform. A TypeScript monorepo with its own Express API, PostgreSQL, authentication and Docker, self-hosted on a VPS.",
+      "summary": "Study and hobby groups are scattered across WhatsApp, Discord and Telegram. UrConnections makes them searchable by topic and city, on a stack I host myself.",
       "caseStudy": {
         "title": "UrConnections — Full-Stack Community Platform",
         "intro": "Find study and interest groups by topic, country, city and platform (WhatsApp, Discord, Telegram…), create your own, and manage your profile. Rebuilt from a Supabase prototype into a fully self-hosted TypeScript stack.",
         "role": "Full-Stack Developer",
-        "overviewTitle": "Project Overview & Challenge",
         "overview": [
           {
             "heading": "From a Supabase prototype to my own stack",
@@ -115,18 +108,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
-        "business": "Study and hobby groups are scattered across WhatsApp, Discord and Telegram, with no way to search them by topic or city. I treated UrConnections as a product, not a demo: the business rules (only creators edit their groups, platform-specific link checks) live in the API, and faster pages (Lighthouse mobile from the 80s to 96) keep visitors from leaving before they find a group."
-      }
+        "problem": "People looking for a study group or a hobby circle find them scattered across chat apps, with no way to search by topic or city. The first version proved the idea on Supabase. To own the product, its rules and its costs, I rebuilt it on my own stack.",
+        "results": [
+          "Version 2 live on my own server since October 2026; the Supabase version retired.",
+          "Lighthouse mobile score up from the 80s to 96 after lazy-loading pages and data.",
+          "A restore from the off-site backup tested in a drill, not just assumed."
+        ],
+        "decisions": [
+          {
+            "title": "Sessions in the database, not tokens in the browser",
+            "why": "A random token in an httpOnly cookie: scripts can’t read it, and signing out really revokes it."
+          },
+          {
+            "title": "One schema for the form and the API",
+            "why": "Shared zod schemas validate the React form and the API request the same way, and give both their types."
+          },
+          {
+            "title": "One domain for the site and the API",
+            "why": "Caddy sends /api to the API and everything else to the site: no CORS, simple cookies."
+          }
+        ],
+        "next": [
+          "Group members: join, leave and member counts.",
+          "Full-text search for better results.",
+          "Reporting a group, with a simple admin review."
+        ]
+      },
+      "proofLabel": "Lighthouse mobile score, up from the 80s"
     },
     "harmonysmiles": {
       "title": "HarmonySmiles — Clinic Booking System",
       "category": "FULL-STACK / HEALTHCARE BOOKING",
-      "summary": "Online booking and an admin dashboard for a dental clinic in Switzerland. I built the TypeScript REST API on Express and PostgreSQL, the live booking flow and the admin pages, and deployed it on Render.",
+      "summary": "Double bookings cost a clinic time and patients. My API and database make them impossible, and a dashboard runs the clinic’s day.",
       "caseStudy": {
         "title": "HarmonySmiles — Dental Clinic Booking System",
         "intro": "Online appointment booking for a dental clinic in Switzerland, with live availability for patients and a secure dashboard where staff manage appointments and patient records. A team project: I built the backend, the booking flow and the admin dashboard.",
         "role": "Backend & Full-Stack Developer",
-        "overviewTitle": "Project Overview & Technical Highlights",
         "overview": [
           {
             "heading": "Booking that can’t double-book",
@@ -138,18 +155,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
-        "business": "For a clinic, a double booking means an unhappy patient and lost time. I turned the clinic’s own rules (30-minute slots, Zurich time, weekends closed, booking up to one month ahead) into the API, made double-booking impossible in the database, and gave the staff a dashboard to confirm, cancel and mark visits as completed or no-show."
-      }
+        "problem": "A dental clinic in Switzerland needed online booking that respects its opening hours and can never give the same slot to two patients, plus one place where the team manages appointments and patient records.",
+        "results": [
+          "Every API route of the specification built and deployed on Render, together with the database and the website.",
+          "Double booking impossible at the database level, while a cancelled slot can be booked again.",
+          "Staff confirm, cancel and complete visits in one dashboard; missed appointments become no-shows automatically."
+        ],
+        "decisions": [
+          {
+            "title": "A partial unique index against double booking",
+            "why": "Only pending and confirmed appointments block a slot, so the rule holds even when two requests arrive at once."
+          },
+          {
+            "title": "Hand-written, parameterized SQL",
+            "why": "No ORM: every query is plain SQL with parameters, easy to read and safe from injection."
+          },
+          {
+            "title": "Clinic time, not server time",
+            "why": "Every date rule is calculated in Europe/Zurich, so a server in another time zone can’t shift a booking by a day."
+          }
+        ],
+        "next": [
+          "Automated tests for the booking rules.",
+          "A scheduled job for no-shows instead of the update on read.",
+          "Connecting the contact form, which is still static."
+        ]
+      },
+      "proofLabel": "double bookings possible: the database rejects them"
     },
     "freutransfer": {
       "title": "FreuTransfer — Transfer Cost Comparer",
       "category": "FULL-STACK / FINTECH",
-      "summary": "Shows what really arrives when you send money between Switzerland and the euro area, and how much of the cost hides in the exchange rate. A TypeScript monorepo with Express, PostgreSQL and React, live on my own VPS.",
+      "summary": "Bank transfers hide their real cost in the exchange rate. FreuTransfer shows what actually arrives with 5 providers, CHF ⇄ EUR, exact to the cent.",
       "caseStudy": {
         "title": "FreuTransfer — Money Transfer Cost Comparer",
         "intro": "A transfer with a small or no visible fee can still cost a lot, because the provider converts at a worse rate than the market’s. FreuTransfer ranks Wise, Revolut, Yuh, PostFinance and Western Union by what actually arrives, for CHF → EUR and EUR → CHF, and splits each cost into what you see and what you don’t. In English, German, French and Italian.",
         "role": "Full-Stack Developer",
-        "overviewTitle": "Project Overview & Technical Highlights",
         "overview": [
           {
             "heading": "One formula, exact to the cent",
@@ -161,8 +202,33 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
-        "business": "Most people compare transfer fees, but the real cost hides in the exchange-rate margin. My accounting background shaped the core rule: measure every provider against the same fair rate, keep every amount exact, and round once at the end. The result tells a customer, in francs and euros, which provider really leaves them the most money, with a source and a date for every price so the numbers can be trusted."
-      }
+        "problem": "People compare visible fees and miss the markup hidden in the exchange rate, which no receipt shows. I wanted a tool that shows, in francs and euros, which provider really leaves you the most money, with every price traceable to its source.",
+        "results": [
+          "Live since November 2026 in four languages, with a public API and its OpenAPI description.",
+          "About 490 automated tests; every change passes lint, an unused-code scan, the type check and the tests before it ships.",
+          "A daily check from outside e-mails me on any problem, and backups are copied off-site every day."
+        ],
+        "decisions": [
+          {
+            "title": "Verified prices, no scraping",
+            "why": "The fair rate comes from the European Central Bank via Frankfurter; provider prices are checked by hand, each with a source and a date."
+          },
+          {
+            "title": "No open port on the server",
+            "why": "The site is reached only through an outbound Cloudflare Tunnel, which removes a whole class of attacks."
+          },
+          {
+            "title": "One schema, three uses",
+            "why": "The Zod schemas validate requests, give the page its TypeScript types and generate the OpenAPI description."
+          }
+        ],
+        "next": [
+          "Rates during the day, not only the daily reference rate.",
+          "A receive mode: how much must I send for a given amount to arrive?",
+          "More corridors and price alerts."
+        ]
+      },
+      "proofLabel": "automated tests, with real Postgres in containers"
     },
     "personal-portfolio": {
       "title": "Personal Portfolio — Design to Code",
@@ -172,7 +238,6 @@
         "title": "Personal Portfolio — Design to Code",
         "intro": "The site you are on. A designer’s Figma file, built as a fast, responsive React site that stays faithful to the design from small phones to wide monitors.",
         "role": "Frontend Developer",
-        "overviewTitle": "Project Overview & Technical Highlights",
         "overview": [
           {
             "heading": "Faithful to the design",
@@ -184,7 +249,26 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
-        "business": "Recruiters spend seconds on a portfolio, so this site leads with what they screen for: name, location, permit, CV and proof of work. It is available in English and three of Switzerland’s national languages, because that is the market I am applying in."
+        "problem": "Recruiters spend seconds on a portfolio. The site has to answer who I am, where I can work and what I have built before anyone scrolls, in the languages of the Swiss market.",
+        "results": [
+          "Name, permit, languages and the CV in the first screen, on phones too.",
+          "Four languages, each with its own address, plus a sitemap and link previews.",
+          "Images cut from about 1.5 MB to 130 KB as WebP, and a strict Content Security Policy."
+        ],
+        "decisions": [
+          {
+            "title": "Design tokens in Tailwind v4",
+            "why": "Colors, fonts and breakpoints are defined once, so the light and dark themes come from the same source."
+          },
+          {
+            "title": "Languages load on demand",
+            "why": "English ships with the page; German, French and Italian download only when someone opens them."
+          },
+          {
+            "title": "Security headers on every response",
+            "why": "A strict Content Security Policy and other headers are set by the host for every page."
+          }
+        ]
       }
     }
   },

@@ -6,24 +6,18 @@
     "location": "Wohlen AG, Svizzera",
     "permit": "Permesso di dimora B",
     "languages": "Inglese B2 · Tedesco A2 (in apprendimento) · Arabo madrelingua",
-    "pitch": "Trasformo problemi aziendali in software che funziona. Anni di contabilità, paghe, vendite e attività in proprio mi hanno insegnato perché esiste ogni funzionalità. Oggi costruisco queste funzionalità dall’inizio alla fine con TypeScript, React, Node.js e PostgreSQL, usando l’IA per andare veloce e i test per non sbagliare.",
-    "about": [
-      "Sono arrivato al software dal mondo aziendale. Dopo un Bachelor of Commerce in contabilità ho gestito paghe e costi per un’azienda di circa 20 persone, ho portato un negozio Amazon tra i più venduti della sua categoria e gestisco tuttora la mia attività di personal training con oltre 40 clienti. So come ragionano finanza, vendite e operations, per cosa pagano davvero i clienti e come spiegare scelte tecniche in termini di business.",
-      "Ora che l’IA può scrivere gran parte del codice, il valore sta nel sapere cosa costruire e nel verificare che sia giusto. È lì che lavoro meglio: traduco un’esigenza aziendale in requisiti chiari, la realizzo dall’inizio alla fine in TypeScript, React, Node.js e PostgreSQL e uso agenti di coding IA per andare veloce, mentre test, tipi e revisioni attente mantengono il risultato corretto, sicuro e facile da modificare."
-    ]
+    "pitch": "Contabilità, vendite e attività in proprio mi hanno insegnato perché esistono le funzionalità. Oggi le costruisco dall’inizio alla fine con TypeScript, React, Node.js e PostgreSQL, con l’IA per la velocità e i test per la sicurezza.",
+    "headline": "Trasformo problemi aziendali in software che funziona."
   },
   "approach": {
     "business": {
-      "title": "Prima il business",
-      "body": "Parto dal problema, dai numeri e dalle persone che useranno il prodotto. Anni di contabilità, paghe, vendite e attività in proprio mi hanno insegnato a chiedermi perché serve una funzionalità prima di costruirla."
+      "title": "Prima il business"
     },
     "ownership": {
-      "title": "Responsabilità dall’inizio alla fine",
-      "body": "Database, API, interfaccia, server e backup: costruisco e gestisco tutto io, così nulla si perde nei passaggi di consegna."
+      "title": "Responsabilità dall’inizio alla fine"
     },
     "ai": {
-      "title": "Assistito dall’IA, verificato da me",
-      "body": "Lavoro ogni giorno con agenti di coding IA e più modelli per rilasciare più in fretta. Controllo ogni modifica, e tipi, test (circa 490 solo su FreuTransfer) e decisioni di architettura scritte garantiscono che ciò che va online sia corretto e sicuro."
+      "title": "Assistito dall’IA, verificato da me"
     }
   },
   "highlights": {
@@ -41,17 +35,17 @@
     "seller": {
       "role": "Venditore online (Amazon)",
       "org": "Indipendente",
-      "detail": "Approvvigionamento, schede prodotto e logistica; top seller nella mia categoria. Mi ha insegnato a pensare come un cliente e a tenere d’occhio i margini."
+      "detail": "Approvvigionamento, schede prodotto e logistica; top seller nella mia categoria."
     },
     "trainer": {
       "role": "Personal trainer",
       "org": "Indipendente",
-      "detail": "Oltre 40 clienti; vendite e prezzi gestiti in autonomia. Mi ha insegnato ad ascoltare ciò di cui le persone hanno davvero bisogno e a fidelizzarle."
+      "detail": "Oltre 40 clienti; vendite e prezzi gestiti in autonomia."
     },
     "accounting": {
       "role": "Amministrazione & contabilità",
       "org": "The Brothers Company",
-      "detail": "Paghe e controllo dei costi per circa 20 dipendenti. Mi ha insegnato perché i numeri devono essere esatti e come lavorano i reparti finanziari."
+      "detail": "Paghe e controllo dei costi per circa 20 dipendenti."
     }
   },
   "education": {
@@ -98,12 +92,11 @@
     "urconnection": {
       "title": "UrConnections — Piattaforma per community",
       "category": "FULL-STACK / APP SOCIAL",
-      "summary": "Gruppi di studio e di interesse per tema, luogo e piattaforma. Un monorepo TypeScript con una propria API Express, PostgreSQL, autenticazione e Docker, in self-hosting su un VPS.",
+      "summary": "I gruppi di studio e di hobby sono sparsi tra WhatsApp, Discord e Telegram. UrConnections li rende cercabili per tema e città, su uno stack che gestisco io stesso.",
       "caseStudy": {
         "title": "UrConnections — Piattaforma full-stack per community",
         "intro": "Permette di trovare gruppi di studio e di interesse per tema, paese, città e piattaforma (WhatsApp, Discord, Telegram…), di crearne di propri e di gestire il proprio profilo. Ricostruita da un prototipo Supabase in uno stack TypeScript interamente in self-hosting.",
         "role": "Sviluppatore full-stack",
-        "overviewTitle": "Panoramica del progetto & sfida",
         "overview": [
           {
             "heading": "Da un prototipo Supabase al mio stack",
@@ -115,18 +108,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
-        "business": "I gruppi di studio e di hobby sono sparsi tra WhatsApp, Discord e Telegram, senza un modo per cercarli per tema o città. Ho trattato UrConnections come un prodotto, non come una demo: le regole di business (solo chi crea un gruppo può modificarlo, controlli dei link per piattaforma) stanno nell’API, e pagine più veloci (Lighthouse mobile da circa 80 a 96) trattengono i visitatori finché non trovano un gruppo."
-      }
+        "problem": "Chi cerca un gruppo di studio o di hobby li trova sparsi tra le app di chat, senza poterli cercare per tema o città. La prima versione ha dimostrato l’idea su Supabase. Per avere in mano il prodotto, le sue regole e i suoi costi, l’ho ricostruito sul mio stack.",
+        "results": [
+          "La versione 2 è online sul mio server da ottobre 2026; la versione Supabase è stata dismessa.",
+          "Punteggio Lighthouse mobile da circa 80 a 96 grazie al caricamento differito di pagine e dati.",
+          "Un ripristino dal backup fuori sede verificato in una prova, non solo dato per scontato."
+        ],
+        "decisions": [
+          {
+            "title": "Sessioni nel database, non token nel browser",
+            "why": "Un token casuale in un cookie httpOnly: gli script non possono leggerlo, e il logout lo revoca davvero."
+          },
+          {
+            "title": "Uno schema per il modulo e l’API",
+            "why": "Schemi zod condivisi validano allo stesso modo il modulo React e la richiesta all’API, e danno a entrambi i loro tipi."
+          },
+          {
+            "title": "Un solo dominio per sito e API",
+            "why": "Caddy invia /api all’API e tutto il resto al sito: niente CORS, cookie semplici."
+          }
+        ],
+        "next": [
+          "Membri dei gruppi: entrare, uscire e numero di membri.",
+          "Ricerca full-text per risultati migliori.",
+          "Segnalare un gruppo, con una semplice verifica da parte di un amministratore."
+        ]
+      },
+      "proofLabel": "punteggio Lighthouse mobile, prima intorno a 80"
     },
     "harmonysmiles": {
       "title": "HarmonySmiles — Sistema di prenotazione per studi",
       "category": "FULL-STACK / PRENOTAZIONI SANITARIE",
-      "summary": "Prenotazione online e dashboard di amministrazione per uno studio dentistico in Svizzera. Ho sviluppato l’API REST in TypeScript con Express e PostgreSQL, il flusso di prenotazione in tempo reale e le pagine di amministrazione, e ho pubblicato tutto su Render.",
+      "summary": "Le doppie prenotazioni costano tempo e pazienti a uno studio. La mia API e il mio database le rendono impossibili, e una dashboard organizza la giornata.",
       "caseStudy": {
         "title": "HarmonySmiles — Sistema di prenotazione per studio dentistico",
         "intro": "Prenotazione online degli appuntamenti per uno studio dentistico in Svizzera, con disponibilità in tempo reale per i pazienti e una dashboard sicura in cui il personale gestisce appuntamenti e cartelle dei pazienti. Un progetto di gruppo: ho sviluppato il back-end, il flusso di prenotazione e la dashboard di amministrazione.",
         "role": "Sviluppatore back-end & full-stack",
-        "overviewTitle": "Panoramica del progetto & aspetti tecnici",
         "overview": [
           {
             "heading": "Prenotazioni senza sovrapposizioni",
@@ -138,18 +155,42 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
-        "business": "Per uno studio, una doppia prenotazione significa un paziente scontento e tempo perso. Ho tradotto le regole dello studio (appuntamenti di 30 minuti, ora di Zurigo, chiuso nel fine settimana, prenotazioni fino a un mese prima) nell’API, ho reso impossibili le doppie prenotazioni nel database e ho dato allo staff una dashboard per confermare, annullare e segnare le visite come completate o mancate."
-      }
+        "problem": "Uno studio dentistico in Svizzera aveva bisogno di prenotazioni online che rispettassero gli orari e non dessero mai lo stesso appuntamento a due pazienti, più un unico posto dove il team gestisce appuntamenti e cartelle dei pazienti.",
+        "results": [
+          "Tutte le route API della specifica costruite e pubblicate su Render, insieme al database e al sito.",
+          "Doppie prenotazioni impossibili a livello di database, mentre un appuntamento annullato torna prenotabile.",
+          "Lo staff conferma, annulla e chiude le visite in un’unica dashboard; gli appuntamenti mancati diventano automaticamente assenze."
+        ],
+        "decisions": [
+          {
+            "title": "Un indice unico parziale contro le doppie prenotazioni",
+            "why": "Solo gli appuntamenti in attesa e confermati bloccano un orario, quindi la regola vale anche quando due richieste arrivano insieme."
+          },
+          {
+            "title": "SQL scritto a mano e parametrizzato",
+            "why": "Niente ORM: ogni query è SQL con parametri, facile da leggere e sicuro contro l’injection."
+          },
+          {
+            "title": "Ora dello studio, non del server",
+            "why": "Ogni regola sulle date è calcolata in Europe/Zurich, così un server in un altro fuso orario non sposta mai un appuntamento di un giorno."
+          }
+        ],
+        "next": [
+          "Test automatici per le regole di prenotazione.",
+          "Un job pianificato per le assenze invece dell’aggiornamento in lettura.",
+          "Collegare il modulo di contatto, ancora statico."
+        ]
+      },
+      "proofLabel": "doppie prenotazioni possibili: il database le rifiuta"
     },
     "freutransfer": {
       "title": "FreuTransfer — Confronto costi di trasferimento",
       "category": "FULL-STACK / FINTECH",
-      "summary": "Mostra cosa arriva davvero quando si invia denaro tra la Svizzera e l’area euro, e quanto del costo si nasconde nel tasso di cambio. Un monorepo TypeScript con Express, PostgreSQL e React, online sul mio VPS.",
+      "summary": "I bonifici nascondono il loro vero costo nel tasso di cambio. FreuTransfer mostra cosa arriva davvero con 5 fornitori, CHF ⇄ EUR, al centesimo.",
       "caseStudy": {
         "title": "FreuTransfer — Confronto dei costi dei trasferimenti di denaro",
         "intro": "Un trasferimento con una commissione visibile bassa o nulla può comunque costare caro, perché il fornitore converte a un tasso peggiore di quello di mercato. FreuTransfer ordina Wise, Revolut, Yuh, PostFinance e Western Union in base a ciò che arriva davvero, per CHF → EUR ed EUR → CHF, e divide ogni costo tra ciò che si vede e ciò che non si vede. In inglese, tedesco, francese e italiano.",
         "role": "Sviluppatore Full-Stack",
-        "overviewTitle": "Panoramica del progetto & punti tecnici",
         "overview": [
           {
             "heading": "Una sola formula, esatta al centesimo",
@@ -161,8 +202,33 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
-        "business": "Quasi tutti confrontano le commissioni di trasferimento, ma il costo vero si nasconde nel margine sul tasso di cambio. La mia formazione in contabilità ha definito la regola centrale: misurare ogni fornitore sullo stesso tasso equo, mantenere ogni importo esatto e arrotondare una sola volta, alla fine. Così il cliente vede, in franchi e in euro, quale fornitore gli lascia davvero più soldi, con fonte e data per ogni prezzo perché i numeri siano affidabili."
-      }
+        "problem": "Si confrontano le commissioni visibili e si perde il ricarico nascosto nel tasso di cambio, che nessuna ricevuta mostra. Volevo uno strumento che mostrasse, in franchi e in euro, quale fornitore ti lascia davvero più soldi, con ogni prezzo collegato alla sua fonte.",
+        "results": [
+          "Online da novembre 2026 in quattro lingue, con un’API pubblica e la sua descrizione OpenAPI.",
+          "Circa 490 test automatici; ogni modifica supera linter, ricerca di codice inutilizzato, controllo dei tipi e test prima di andare online.",
+          "Un controllo quotidiano dall’esterno mi avvisa via e-mail di ogni problema, e i backup vengono copiati fuori sede ogni giorno."
+        ],
+        "decisions": [
+          {
+            "title": "Prezzi verificati, niente scraping",
+            "why": "Il tasso equo arriva dalla Banca centrale europea tramite Frankfurter; i prezzi dei fornitori sono verificati a mano, ognuno con fonte e data."
+          },
+          {
+            "title": "Nessuna porta aperta sul server",
+            "why": "Il sito è raggiungibile solo tramite un Cloudflare Tunnel in uscita, che elimina un’intera categoria di attacchi."
+          },
+          {
+            "title": "Uno schema, tre usi",
+            "why": "Gli schemi Zod validano le richieste, danno alla pagina i suoi tipi TypeScript e generano la descrizione OpenAPI."
+          }
+        ],
+        "next": [
+          "Tassi durante la giornata, non solo il tasso di riferimento quotidiano.",
+          "Una modalità di ricezione: quanto devo inviare perché arrivi un certo importo?",
+          "Altre coppie di valute e avvisi di prezzo."
+        ]
+      },
+      "proofLabel": "test automatici, anche con un vero Postgres in container"
     },
     "personal-portfolio": {
       "title": "Portfolio personale — Dal design al codice",
@@ -172,7 +238,6 @@
         "title": "Portfolio personale — Dal design al codice",
         "intro": "Proprio questo sito. Un design Figma professionale, realizzato come sito React veloce e responsive che resta fedele al design dagli smartphone più piccoli ai monitor più grandi.",
         "role": "Sviluppatore front-end",
-        "overviewTitle": "Panoramica del progetto & aspetti tecnici",
         "overview": [
           {
             "heading": "Fedele al design",
@@ -184,7 +249,26 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
-        "business": "I recruiter dedicano pochi secondi a un portfolio, perciò questo sito mostra subito ciò che controllano: nome, località, permesso, CV e prove di lavoro. È disponibile in inglese e in tre lingue nazionali svizzere, perché è il mercato in cui mi candido."
+        "problem": "I recruiter dedicano pochi secondi a un portfolio. Il sito deve dire chi sono, dove posso lavorare e cosa ho costruito prima di qualsiasi scroll, nelle lingue del mercato svizzero.",
+        "results": [
+          "Nome, permesso, lingue e CV nella prima schermata, anche da telefono.",
+          "Quattro lingue, ognuna con il proprio indirizzo, più sitemap e anteprime dei link.",
+          "Immagini ridotte da circa 1,5 MB a 130 KB in WebP, e una Content Security Policy rigorosa."
+        ],
+        "decisions": [
+          {
+            "title": "Design token in Tailwind v4",
+            "why": "Colori, font e breakpoint sono definiti una sola volta, quindi tema chiaro e scuro nascono dalla stessa fonte."
+          },
+          {
+            "title": "Le lingue si caricano su richiesta",
+            "why": "L’inglese arriva con la pagina; tedesco, francese e italiano si scaricano solo quando qualcuno li apre."
+          },
+          {
+            "title": "Header di sicurezza su ogni risposta",
+            "why": "Una Content Security Policy rigorosa e altri header sono impostati dall’hosting per ogni pagina."
+          }
+        ]
       }
     }
   },

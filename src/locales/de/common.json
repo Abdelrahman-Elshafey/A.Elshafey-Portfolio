@@ -8,7 +8,7 @@
     "home": "Start",
     "projects": "Projekte",
     "experience": "Erfahrung",
-    "about": "Skills & Über mich",
+    "about": "Skills",
     "contact": "Kontakt",
     "homeLink": "{{name}} — Startseite",
     "openMenu": "Menü öffnen",
@@ -32,9 +32,7 @@
     "workTitle": "Berufserfahrung",
     "educationTitle": "Ausbildung & Sprachen",
     "present": "heute",
-    "aboutTitle": "Skills & Über mich",
-    "expertiseTitle": "Skills",
-    "aboutMe": "Über mich",
+    "aboutTitle": "Skills",
     "ctaTitle": "Sie suchen einen Entwickler, der das Geschäft versteht?",
     "ctaText": "Ich bin offen für Stellen in Full-Stack- und Product-Engineering in der Schweiz. Schreiben Sie mir eine E-Mail oder vernetzen Sie sich mit mir auf LinkedIn.",
     "ctaButton": "E-Mail schreiben",
@@ -45,13 +43,17 @@
   },
   "projects": {
     "title": "Projekte",
-    "intro": "Drei Full-Stack-Apps, die ich entwickelt und veröffentlicht habe, eine davon im Team, dazu diese Website. Zwei laufen live auf meinem eigenen Server."
+    "intro": "Drei Full-Stack-Apps, die ich entwickelt und veröffentlicht habe, eine davon im Team, dazu diese Website. Zwei laufen live auf meinem eigenen Server.",
+    "portfolioNote": "Auch diese Website ist ein Projekt: React, Tailwind CSS v4 und vier Sprachen.",
+    "portfolioCase": "Fallstudie",
+    "portfolioCode": "Code"
   },
   "card": {
     "viewCaseStudy": "Fallstudie ansehen",
     "teamProject": "Teamprojekt",
     "codeOnGithub": "{{title}}: Code auf GitHub",
-    "liveApp": "{{title}}: Live-App"
+    "liveApp": "{{title}}: Live-App",
+    "live": "Live"
   },
   "caseStudy": {
     "back": "Zurück zu den Projekten",
@@ -62,7 +64,13 @@
     "repo": "GitHub-Repo",
     "showcase": "Screenshots",
     "next": "Nächste Fallstudie",
-    "businessTitle": "Die geschäftliche Seite"
+    "problemTitle": "Das Problem",
+    "builtTitle": "Was ich gebaut habe",
+    "resultsTitle": "Ergebnisse",
+    "decisionsTitle": "Wichtige Entscheide",
+    "nextTitle": "Nächste Schritte",
+    "architectureTitle": "Architektur",
+    "decisionLink": "Entscheid lesen"
   },
   "aiPage": {
     "back": "Zurück zu «So arbeite ich»",

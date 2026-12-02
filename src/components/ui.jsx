@@ -8,9 +8,9 @@ import LanguageSwitcher from './LanguageSwitcher.jsx';
 const cardBase =
   'relative overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 ease-out-soft';
 const cardQuiet = 'hover:border-line-hover';
-const cardInteractive = 'group hover:-translate-y-[3px] hover:border-accent/30 hover:shadow-glow';
+const cardInteractive = 'group hover:-translate-y-[3px] hover:border-line-strong hover:shadow-glow';
 
-// interactive: the card is clickable (lifts and glows). Otherwise: a quiet border change.
+// interactive: the card is clickable (lifts, with a soft shadow). Otherwise: a quiet border change.
 export function cardClasses({ interactive = false } = {}) {
   return `${cardBase} ${interactive ? cardInteractive : cardQuiet}`;
 }
@@ -26,7 +26,7 @@ export function TagList({ items, large = false, className = 'gap-2' }) {
       {items.map((item) => (
         <li
           key={item}
-          className={`inline-flex whitespace-nowrap rounded-[5px] border border-line px-2 leading-[1.4] transition-colors duration-200 hover:border-accent/30 hover:bg-accent/10 hover:text-white ${size}`}
+          className={`inline-flex whitespace-nowrap rounded-[5px] border border-line px-2 leading-[1.4] transition-colors duration-200 hover:border-line-strong hover:text-fg ${size}`}
         >
           {item}
         </li>
@@ -60,11 +60,12 @@ export function ExternalArrow() {
   );
 }
 
-// A gray icon that turns white when its parent `group` is hovered.
+// A gray icon that turns to the text color (white in dark mode, near-black in light mode)
+// when its parent `group` is hovered. The icon files are gray, so light mode darkens them.
 export function MutedIcon({ src, size }) {
   return (
     <img
-      className="transition-[filter] duration-200 group-hover:brightness-0 group-hover:invert"
+      className="transition-[filter,opacity] duration-200 not-dark:opacity-60 not-dark:brightness-0 group-hover:brightness-0 group-hover:opacity-100 dark:group-hover:invert"
       src={src}
       alt=""
       width={size}
@@ -85,7 +86,7 @@ export function Underline({ children }) {
 const pillVariants = {
   primary:
     'border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button',
-  outline: 'border-line text-soft hover:border-accent/30 hover:bg-white/[0.03] hover:text-white',
+  outline: 'border-line text-soft hover:border-line-strong hover:bg-fg/[0.03] hover:text-fg',
   accent:
     'border-accent bg-accent/10 font-medium text-accent hover:bg-accent/20 hover:text-red-400 hover:shadow-button',
 };
@@ -105,10 +106,10 @@ export function PillLink({ variant = 'primary', size = 'md', className = '', ...
   );
 }
 
-export function IconButton({ label, ...props }) {
+export function IconButton({ label, className = '', ...props }) {
   return (
     <a
-      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:shadow-[0_6px_16px_-6px_rgb(220_38_38/0.6)] active:translate-y-0"
+      className={`inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line-strong hover:bg-fg/[0.04] active:translate-y-0 ${className}`}
       target="_blank"
       rel="noreferrer"
       aria-label={label}
@@ -120,7 +121,7 @@ export function IconButton({ label, ...props }) {
 
 export function BackLink({ to, children }) {
   return (
-    <Link to={to} className="group inline-flex gap-1.5 text-[13px] text-muted transition-colors hover:text-white">
+    <Link to={to} className="group inline-flex gap-1.5 text-[13px] text-muted transition-colors hover:text-fg">
       <span className="transition-[translate,color] duration-200 ease-out-soft group-hover:-translate-x-1 group-hover:text-accent">
         ←
       </span>
@@ -170,7 +171,7 @@ export function PageFooter() {
               href={link.href}
               download={link.download}
               {...(link.external && { target: '_blank', rel: 'noreferrer' })}
-              className="group transition-colors hover:text-white"
+              className="group transition-colors hover:text-fg"
             >
               <Underline>{t(`links.${link.key}`)}</Underline>
             </a>

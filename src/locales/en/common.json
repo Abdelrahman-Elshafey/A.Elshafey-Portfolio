@@ -8,7 +8,7 @@
     "home": "Home",
     "projects": "Projects",
     "experience": "Experience",
-    "about": "Skills & About",
+    "about": "Skills",
     "contact": "Contact",
     "homeLink": "{{name}} — home",
     "openMenu": "Open menu",
@@ -32,9 +32,7 @@
     "workTitle": "Work history",
     "educationTitle": "Education & languages",
     "present": "present",
-    "aboutTitle": "Skills & About",
-    "expertiseTitle": "Skills",
-    "aboutMe": "About me",
+    "aboutTitle": "Skills",
     "ctaTitle": "Need a developer who understands the business?",
     "ctaText": "I’m open to full-stack and product engineering roles in Switzerland. Email me, or connect with me on LinkedIn.",
     "ctaButton": "Email me",
@@ -45,13 +43,17 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Three full-stack apps I built and shipped, one of them in a team, plus this website. Two run live on my own server."
+    "intro": "Three full-stack apps I built and shipped, one of them in a team, plus this website. Two run live on my own server.",
+    "portfolioNote": "This website is a project too: React, Tailwind CSS v4 and four languages.",
+    "portfolioCase": "Case study",
+    "portfolioCode": "Code"
   },
   "card": {
     "viewCaseStudy": "View case study",
     "teamProject": "Team project",
     "codeOnGithub": "{{title}}: code on GitHub",
-    "liveApp": "{{title}}: live app"
+    "liveApp": "{{title}}: live app",
+    "live": "Live"
   },
   "caseStudy": {
     "back": "Back to Projects",
@@ -62,7 +64,13 @@
     "repo": "GitHub Repo",
     "showcase": "Screenshots",
     "next": "Next case study",
-    "businessTitle": "The business side"
+    "problemTitle": "The problem",
+    "builtTitle": "What I built",
+    "resultsTitle": "Results",
+    "decisionsTitle": "Key decisions",
+    "nextTitle": "Next steps",
+    "architectureTitle": "Architecture",
+    "decisionLink": "Read the decision"
   },
   "aiPage": {
     "back": "Back to How I work",

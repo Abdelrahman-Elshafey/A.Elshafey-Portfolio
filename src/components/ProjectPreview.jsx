@@ -4,27 +4,29 @@ import harmonySmilesDesktop from '../assets/images/harmonysmiles-desktop.webp';
 import freutransferDesktop from '../assets/images/freutransfer-desktop.webp';
 import Logo from './Logo.jsx';
 
-function ScreenshotPreview({ src, alt }) {
+// featured: the wide card on the home page, where the screenshot fills its half of the card.
+function ScreenshotPreview({ src, alt, featured }) {
+  const size = featured ? 'md:aspect-auto md:h-full md:min-h-[320px]' : 'sm:aspect-auto sm:h-[208px]';
   return (
-    <div className="aspect-[2.1] shrink-0 overflow-hidden sm:aspect-auto sm:h-[208px]">
+    <div className={`aspect-[2.1] shrink-0 overflow-hidden ${size}`}>
       <img className="size-full object-cover object-top" src={src} alt={alt} loading="lazy" />
     </div>
   );
 }
 
-function UrConnectionPreview() {
+function UrConnectionPreview({ featured }) {
   const { t } = useTranslation('content');
-  return <ScreenshotPreview src={urconnectionDesktop} alt={t('previews.urconnection')} />;
+  return <ScreenshotPreview src={urconnectionDesktop} alt={t('previews.urconnection')} featured={featured} />;
 }
 
-function HarmonySmilesPreview() {
+function HarmonySmilesPreview({ featured }) {
   const { t } = useTranslation('content');
-  return <ScreenshotPreview src={harmonySmilesDesktop} alt={t('previews.harmonysmiles')} />;
+  return <ScreenshotPreview src={harmonySmilesDesktop} alt={t('previews.harmonysmiles')} featured={featured} />;
 }
 
-function FreuTransferPreview() {
+function FreuTransferPreview({ featured }) {
   const { t } = useTranslation('content');
-  return <ScreenshotPreview src={freutransferDesktop} alt={t('previews.freutransfer')} />;
+  return <ScreenshotPreview src={freutransferDesktop} alt={t('previews.freutransfer')} featured={featured} />;
 }
 
 function PortfolioPreview() {
@@ -71,7 +73,7 @@ const previews = {
   portfolio: PortfolioPreview,
 };
 
-export default function ProjectPreview({ type }) {
+export default function ProjectPreview({ type, featured = false }) {
   const Preview = previews[type];
-  return Preview ? <Preview /> : null;
+  return Preview ? <Preview featured={featured} /> : null;
 }

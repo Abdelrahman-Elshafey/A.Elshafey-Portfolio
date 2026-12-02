@@ -8,7 +8,7 @@
     "home": "Accueil",
     "projects": "Projets",
     "experience": "Expérience",
-    "about": "Compétences & profil",
+    "about": "Compétences",
     "contact": "Contact",
     "homeLink": "{{name}} — accueil",
     "openMenu": "Ouvrir le menu",
@@ -32,9 +32,7 @@
     "workTitle": "Parcours professionnel",
     "educationTitle": "Formation & langues",
     "present": "aujourd’hui",
-    "aboutTitle": "Compétences & profil",
-    "expertiseTitle": "Compétences",
-    "aboutMe": "À propos de moi",
+    "aboutTitle": "Compétences",
     "ctaTitle": "Vous cherchez un développeur qui comprend le métier ?",
     "ctaText": "Je suis ouvert à des postes full-stack et product engineering en Suisse. Écrivez-moi par e-mail ou contactez-moi sur LinkedIn.",
     "ctaButton": "M’écrire",
@@ -45,13 +43,17 @@
   },
   "projects": {
     "title": "Projets",
-    "intro": "Trois applications full-stack que j’ai développées et mises en production, dont une en équipe, ainsi que ce site. Deux tournent en ligne sur mon propre serveur."
+    "intro": "Trois applications full-stack que j’ai développées et mises en production, dont une en équipe, ainsi que ce site. Deux tournent en ligne sur mon propre serveur.",
+    "portfolioNote": "Ce site est aussi un projet : React, Tailwind CSS v4 et quatre langues.",
+    "portfolioCase": "Étude de cas",
+    "portfolioCode": "Code"
   },
   "card": {
     "viewCaseStudy": "Voir l’étude de cas",
     "teamProject": "Projet d’équipe",
     "codeOnGithub": "{{title}} : code sur GitHub",
-    "liveApp": "{{title}} : application en ligne"
+    "liveApp": "{{title}} : application en ligne",
+    "live": "En ligne"
   },
   "caseStudy": {
     "back": "Retour aux projets",
@@ -62,7 +64,13 @@
     "repo": "Dépôt GitHub",
     "showcase": "Captures d’écran",
     "next": "Étude de cas suivante",
-    "businessTitle": "Le côté business"
+    "problemTitle": "Le problème",
+    "builtTitle": "Ce que j’ai construit",
+    "resultsTitle": "Résultats",
+    "decisionsTitle": "Décisions clés",
+    "nextTitle": "Prochaines étapes",
+    "architectureTitle": "Architecture",
+    "decisionLink": "Lire la décision"
   },
   "aiPage": {
     "back": "Retour à « Ma façon de travailler »",

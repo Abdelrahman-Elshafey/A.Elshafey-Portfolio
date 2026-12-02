@@ -57,8 +57,8 @@ const socialLinks = [
 
 const navItemBase =
   'group relative flex h-[52px] items-center gap-3.5 rounded-lg px-4 text-[15px] transition-[background-color,color,padding] duration-200 lg:h-12 lg:text-[13px] short:h-[42px]';
-const navItemActive = 'bg-accent/10 font-medium text-white';
-const navItemIdle = 'text-muted hover:bg-white/[0.04] hover:pl-5 hover:text-white';
+const navItemActive = 'bg-accent/10 font-medium text-fg';
+const navItemIdle = 'text-muted hover:bg-fg/[0.04] hover:pl-5 hover:text-fg';
 
 export default function Sidebar() {
   const { t } = useTranslation();
@@ -106,7 +106,7 @@ export default function Sidebar() {
           <Logo className="block aspect-square h-auto w-full" />
         </Link>
         <p className="flex flex-1 flex-col gap-0.5 lg:mt-4 lg:flex-none lg:text-center shorter:mt-2">
-          <span className="text-[14px] font-medium text-white lg:text-[15px]">{profile.name}</span>
+          <span className="text-[14px] font-medium text-fg lg:text-[15px]">{profile.name}</span>
           <span className="text-[12px] text-muted">{t('content:profile.role')}</span>
         </p>
         <button
@@ -117,8 +117,8 @@ export default function Sidebar() {
           className="inline-flex size-[42px] cursor-pointer flex-col justify-center gap-1.5 rounded-lg border border-line bg-surface px-[11px] transition-colors hover:border-accent/30 hover:bg-accent/10 group-data-[open=true]/sidebar:border-accent/30 group-data-[open=true]/sidebar:bg-accent/10 lg:hidden"
         >
           <span className="sr-only">{menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}</span>
-          <span className="block h-[1.5px] bg-white transition-transform duration-250 group-data-[open=true]/sidebar:translate-y-[3.75px] group-data-[open=true]/sidebar:rotate-45" />
-          <span className="block h-[1.5px] bg-white transition-transform duration-250 group-data-[open=true]/sidebar:-translate-y-[3.75px] group-data-[open=true]/sidebar:-rotate-45" />
+          <span className="block h-[1.5px] bg-fg transition-transform duration-250 group-data-[open=true]/sidebar:translate-y-[3.75px] group-data-[open=true]/sidebar:rotate-45" />
+          <span className="block h-[1.5px] bg-fg transition-transform duration-250 group-data-[open=true]/sidebar:-translate-y-[3.75px] group-data-[open=true]/sidebar:-rotate-45" />
         </button>
       </div>
 
@@ -143,7 +143,7 @@ export default function Sidebar() {
                     />
                     {active ? (
                       <img
-                        className={item.activeIcon ? undefined : 'brightness-0 invert'}
+                        className={item.activeIcon ? 'not-dark:brightness-0' : 'brightness-0 dark:invert'}
                         src={item.activeIcon ?? item.icon}
                         alt=""
                         width="20"
@@ -178,7 +178,7 @@ export default function Sidebar() {
                   href={link.href}
                   download={link.download}
                   {...(link.external && { target: '_blank', rel: 'noreferrer' })}
-                  className="group inline-flex items-center gap-2 text-[13px] text-muted transition-[color,translate] duration-200 hover:translate-x-[3px] hover:text-white"
+                  className="group inline-flex items-center gap-2 text-[13px] text-muted transition-[color,translate] duration-200 hover:translate-x-[3px] hover:text-fg"
                 >
                   <MutedIcon src={link.icon} size="19" />
                   <Underline>{t(`links.${link.key}`)}</Underline>

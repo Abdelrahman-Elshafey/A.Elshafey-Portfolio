@@ -7,7 +7,11 @@ import githubIcon from '../assets/icons/github.svg';
 import externalLinkIcon from '../assets/icons/external-link.svg';
 import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
-export default function ProjectCard({ project }) {
+const badge = 'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium';
+
+// A project on the home page: preview, the problem → result line, one proof number and the stack.
+// featured: the first project, shown wide with the preview beside the text.
+export default function ProjectCard({ project, featured = false }) {
   const { t } = useTranslation('content', { keyPrefix: `projects.${project.slug}` });
   const { t: ui } = useTranslation();
   const { to } = useLocale();
@@ -15,24 +19,29 @@ export default function ProjectCard({ project }) {
   const hasCaseStudy = Boolean(project.caseStudy);
 
   return (
-    <article className={`group flex flex-col ${cardClasses({ interactive: hasCaseStudy })}`}>
+    <article
+      className={`group flex flex-col ${featured ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''} ${cardClasses({ interactive: hasCaseStudy })}`}
+    >
       <div className="flex flex-col overflow-hidden">
         <div className="flex flex-1 flex-col transition-[scale] duration-500 ease-out-soft group-hover:scale-[1.03]">
-          <ProjectPreview type={project.preview} />
+          <ProjectPreview type={project.preview} featured={featured} />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 px-5 pt-[18px] pb-5 sm:px-6 sm:pb-[18px]">
+      <div className={`flex flex-1 flex-col gap-4 p-5 sm:p-6 ${featured ? 'md:justify-center md:p-8' : ''}`}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <p className="text-[12px] tracking-wide text-muted">{t('category')}</p>
-          {project.team && (
-            <p className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-soft">
-              {ui('card.teamProject')}
+          {project.live && (
+            <p className={`${badge} border-line text-soft`}>
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
+              {ui('card.live')}
             </p>
           )}
+          {project.team && <p className={`${badge} border-line text-soft`}>{ui('card.teamProject')}</p>}
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <h3 className="font-serif text-[23px] leading-[1.2] sm:text-[25px]">
+
+        <div className="flex items-start justify-between gap-4">
+          <h3 className={`font-semibold leading-[1.25] tracking-[-0.01em] ${featured ? 'text-[22px] sm:text-[24px]' : 'text-[19px]'}`}>
             {hasCaseStudy ? (
               // Stretches over the whole card so the card is clickable.
               <Link
@@ -48,7 +57,7 @@ export default function ProjectCard({ project }) {
           <div className="relative z-10 flex shrink-0 gap-2">
             {project.github && (
               <IconButton href={project.github} label={ui('card.codeOnGithub', { title })}>
-                <img src={githubIcon} alt="" width="16" height="16" />
+                <img className="not-dark:brightness-0" src={githubIcon} alt="" width="16" height="16" />
               </IconButton>
             )}
             {project.live && (
@@ -58,13 +67,23 @@ export default function ProjectCard({ project }) {
             )}
           </div>
         </div>
+
+        <p className="text-[15px] leading-[1.6] text-muted">{t('summary')}</p>
+
+        {project.proof && (
+          <p className="flex items-baseline gap-3 border-t border-line pt-4">
+            <span className="text-[28px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{project.proof}</span>
+            <span className="text-[13px] leading-[1.4] text-muted">{t('proofLabel')}</span>
+          </p>
+        )}
+
         <TagList items={project.tags} />
-        <p className="text-[14px] leading-[1.6] text-muted">{t('summary')}</p>
+
         {hasCaseStudy && (
           // The whole card is already a link (the title's), so this is only a visual cue.
           <span
             aria-hidden="true"
-            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-white"
+            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-fg"
           >
             {ui('card.viewCaseStudy')}
             <ArrowIcon src={arrowUpRight} />
