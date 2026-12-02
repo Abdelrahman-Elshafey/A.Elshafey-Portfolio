@@ -5,7 +5,8 @@
     "availability": "Offen für Stellen in Full-Stack- und Product-Engineering in der Schweiz",
     "location": "Wohlen AG, Schweiz",
     "permit": "Aufenthaltsbewilligung B",
-    "languages": "Englisch B2 · Deutsch A2 (im Aufbau) · Arabisch Muttersprache",
+    "languages": "Englisch B2 · Deutsch A2 (lerne täglich) · Arabisch Muttersprache",
+    "start": "Ab sofort verfügbar · 80–100 %",
     "pitch": "Buchhaltung, Verkauf und eigene Unternehmen haben mir gezeigt, warum es Funktionen gibt. Heute baue ich sie von Anfang bis Ende mit TypeScript, React, Node.js und PostgreSQL – mit KI für Tempo und Tests für Sicherheit.",
     "headline": "Ich mache aus geschäftlichen Problemen funktionierende Software."
   },
@@ -68,7 +69,7 @@
     },
     {
       "name": "Deutsch",
-      "level": "A2 · im Aufbau"
+      "level": "A2 · lerne täglich"
     },
     {
       "name": "Spanisch",
@@ -141,7 +142,7 @@
       "summary": "Doppelbuchungen kosten eine Praxis Zeit und Patienten. Meine API und Datenbank machen sie unmöglich, und ein Dashboard organisiert den Praxisalltag.",
       "caseStudy": {
         "title": "HarmonySmiles — Buchungssystem für eine Zahnarztpraxis",
-        "intro": "Online-Terminbuchung für eine Zahnarztpraxis in der Schweiz – mit Live-Verfügbarkeit für Patientinnen und Patienten und einem sicheren Dashboard, in dem das Praxisteam Termine und Patientendaten verwaltet. Ein Teamprojekt: Ich habe das Backend, den Buchungsablauf und das Admin-Dashboard entwickelt.",
+        "intro": "Ein Teamprojekt nach einem realistischen Auftrag: Online-Terminbuchung für eine Zahnarztpraxis in der Schweiz – mit Live-Verfügbarkeit für Patientinnen und Patienten und einem sicheren Dashboard, in dem das Praxisteam Termine und Patientendaten verwaltet. Ich habe das Backend, den Buchungsablauf und das Admin-Dashboard entwickelt.",
         "role": "Backend- & Full-Stack-Entwickler",
         "overview": [
           {
@@ -154,7 +155,7 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",
-        "problem": "Eine Zahnarztpraxis in der Schweiz brauchte Online-Buchungen, die ihre Öffnungszeiten respektieren und denselben Termin nie zwei Patienten geben, dazu einen Ort, an dem das Team Termine und Patientendaten verwaltet.",
+        "problem": "Der Auftrag: Eine Zahnarztpraxis in der Schweiz braucht Online-Buchungen, die ihre Öffnungszeiten respektieren und denselben Termin nie zwei Patienten geben, dazu einen Ort, an dem das Team Termine und Patientendaten verwaltet.",
         "results": [
           "Jede API-Route der Spezifikation gebaut und auf Render veröffentlicht, zusammen mit Datenbank und Website.",
           "Doppelbuchungen auf Datenbankebene unmöglich, während ein abgesagter Termin wieder buchbar wird.",

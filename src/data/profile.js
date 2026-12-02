@@ -23,7 +23,7 @@ export const highlights = [
 export const experience = [
   { key: 'developer', start: '05/2025', end: null },
   { key: 'seller', start: '03/2024', end: '09/2025' },
-  { key: 'trainer', start: '03/2022', end: null },
+  { key: 'trainer', start: '03/2022', end: '11/2026' },
   { key: 'accounting', start: '03/2020', end: '01/2023' },
 ];
 

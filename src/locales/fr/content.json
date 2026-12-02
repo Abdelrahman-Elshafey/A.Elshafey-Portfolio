@@ -5,7 +5,8 @@
     "availability": "Ouvert à des postes full-stack et product engineering en Suisse",
     "location": "Wohlen AG, Suisse",
     "permit": "Permis de séjour B",
-    "languages": "Anglais B2 · Allemand A2 (en progression) · Arabe langue maternelle",
+    "languages": "Anglais B2 · Allemand A2 (apprentissage quotidien) · Arabe langue maternelle",
+    "start": "Disponible immédiatement · 80–100 %",
     "pitch": "La comptabilité, la vente et mes propres activités m’ont appris pourquoi les fonctionnalités existent. Aujourd’hui, je les construis de bout en bout avec TypeScript, React, Node.js et PostgreSQL, avec l’IA pour la vitesse et des tests pour la fiabilité.",
     "headline": "Je transforme des problèmes métier en logiciels qui fonctionnent."
   },
@@ -68,7 +69,7 @@
     },
     {
       "name": "Allemand",
-      "level": "A2 · en progression"
+      "level": "A2 · apprentissage quotidien"
     },
     {
       "name": "Espagnol",
@@ -141,7 +142,7 @@
       "summary": "Les doubles réservations coûtent du temps et des patients à un cabinet. Mon API et ma base de données les rendent impossibles, et un tableau de bord organise la journée.",
       "caseStudy": {
         "title": "HarmonySmiles — Système de réservation pour cabinet dentaire",
-        "intro": "Réservation de rendez-vous en ligne pour un cabinet dentaire en Suisse, avec disponibilités en temps réel pour les patients et un tableau de bord sécurisé où l’équipe gère les rendez-vous et les dossiers patients. Un projet d’équipe : j’ai développé le back-end, le parcours de réservation et le tableau de bord d’administration.",
+        "intro": "Un projet d’équipe réalisé sur un cahier des charges réaliste : réservation de rendez-vous en ligne pour un cabinet dentaire en Suisse, avec disponibilités en temps réel pour les patients et un tableau de bord sécurisé où l’équipe gère les rendez-vous et les dossiers patients. J’ai développé le back-end, le parcours de réservation et le tableau de bord d’administration.",
         "role": "Développeur back-end & full-stack",
         "overview": [
           {
@@ -154,7 +155,7 @@
           }
         ],
         "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",
-        "problem": "Un cabinet dentaire en Suisse avait besoin de réservations en ligne qui respectent ses horaires et ne donnent jamais le même créneau à deux patients, ainsi que d’un endroit où l’équipe gère rendez-vous et dossiers patients.",
+        "problem": "Le cahier des charges : un cabinet dentaire en Suisse a besoin de réservations en ligne qui respectent ses horaires et ne donnent jamais le même créneau à deux patients, ainsi que d’un endroit où l’équipe gère rendez-vous et dossiers patients.",
         "results": [
           "Toutes les routes API de la spécification construites et déployées sur Render, avec la base de données et le site.",
           "Double réservation impossible au niveau de la base de données, tandis qu’un créneau annulé redevient réservable.",

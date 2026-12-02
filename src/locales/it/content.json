@@ -5,7 +5,8 @@
     "availability": "Aperto a ruoli full-stack e di product engineering in Svizzera",
     "location": "Wohlen AG, Svizzera",
     "permit": "Permesso di dimora B",
-    "languages": "Inglese B2 · Tedesco A2 (in apprendimento) · Arabo madrelingua",
+    "languages": "Inglese B2 · Tedesco A2 (studio quotidiano) · Arabo madrelingua",
+    "start": "Disponibile da subito · 80–100%",
     "pitch": "Contabilità, vendite e attività in proprio mi hanno insegnato perché esistono le funzionalità. Oggi le costruisco dall’inizio alla fine con TypeScript, React, Node.js e PostgreSQL, con l’IA per la velocità e i test per la sicurezza.",
     "headline": "Trasformo problemi aziendali in software che funziona."
   },
@@ -68,7 +69,7 @@
     },
     {
       "name": "Tedesco",
-      "level": "A2 · in apprendimento"
+      "level": "A2 · studio quotidiano"
     },
     {
       "name": "Spagnolo",
@@ -141,7 +142,7 @@
       "summary": "Le doppie prenotazioni costano tempo e pazienti a uno studio. La mia API e il mio database le rendono impossibili, e una dashboard organizza la giornata.",
       "caseStudy": {
         "title": "HarmonySmiles — Sistema di prenotazione per studio dentistico",
-        "intro": "Prenotazione online degli appuntamenti per uno studio dentistico in Svizzera, con disponibilità in tempo reale per i pazienti e una dashboard sicura in cui il personale gestisce appuntamenti e cartelle dei pazienti. Un progetto di gruppo: ho sviluppato il back-end, il flusso di prenotazione e la dashboard di amministrazione.",
+        "intro": "Un progetto di gruppo su un incarico realistico: prenotazione online degli appuntamenti per uno studio dentistico in Svizzera, con disponibilità in tempo reale per i pazienti e una dashboard sicura in cui il personale gestisce appuntamenti e cartelle dei pazienti. Ho sviluppato il back-end, il flusso di prenotazione e la dashboard di amministrazione.",
         "role": "Sviluppatore back-end & full-stack",
         "overview": [
           {
@@ -154,7 +155,7 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",
-        "problem": "Uno studio dentistico in Svizzera aveva bisogno di prenotazioni online che rispettassero gli orari e non dessero mai lo stesso appuntamento a due pazienti, più un unico posto dove il team gestisce appuntamenti e cartelle dei pazienti.",
+        "problem": "L’incarico: uno studio dentistico in Svizzera ha bisogno di prenotazioni online che rispettino gli orari e non diano mai lo stesso appuntamento a due pazienti, più un unico posto dove il team gestisce appuntamenti e cartelle dei pazienti.",
         "results": [
           "Tutte le route API della specifica costruite e pubblicate su Render, insieme al database e al sito.",
           "Doppie prenotazioni impossibili a livello di database, mentre un appuntamento annullato torna prenotabile.",

@@ -77,7 +77,7 @@ function CopySummaryButton() {
 
   async function copy() {
     const site = SITE_URL || window.location.origin;
-    const facts = ['location', 'permit', 'languages'].map((key) => t(`content:profile.${key}`)).join(' · ');
+    const facts = ['location', 'permit', 'languages', 'start'].map((key) => t(`content:profile.${key}`)).join(' · ');
     const summary = [
       `${profile.name} — ${t('content:profile.subtitle')} (${facts})`,
       t('home.summaryLine'),
@@ -208,7 +208,7 @@ function Portrait({ alt }) {
 function Intro() {
   const { t } = useTranslation();
   const portraitAlt = t('home.portraitAlt', { name: profile.name });
-  const facts = ['location', 'permit', 'languages'].map((key) => t(`content:profile.${key}`));
+  const facts = ['location', 'permit', 'languages', 'start'].map((key) => t(`content:profile.${key}`));
 
   return (
     <div className="flex flex-col gap-8 lg:gap-10">

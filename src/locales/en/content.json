@@ -5,7 +5,8 @@
     "availability": "Open to full-stack and product engineering roles in Switzerland",
     "location": "Wohlen AG, Switzerland",
     "permit": "Residence permit B",
-    "languages": "English B2 · German A2 (learning) · Arabic native",
+    "languages": "English B2 · German A2 (learning daily) · Arabic native",
+    "start": "Available immediately · 80–100%",
     "pitch": "Accounting, sales and running my own businesses taught me why features exist. Now I build them end to end with TypeScript, React, Node.js and PostgreSQL, using AI for speed and tests for safety.",
     "headline": "I turn business problems into working software."
   },
@@ -68,7 +69,7 @@
     },
     {
       "name": "German",
-      "level": "A2 · learning"
+      "level": "A2 · learning daily"
     },
     {
       "name": "Spanish",
@@ -141,7 +142,7 @@
       "summary": "Double bookings cost a clinic time and patients. My API and database make them impossible, and a dashboard runs the clinic’s day.",
       "caseStudy": {
         "title": "HarmonySmiles — Dental Clinic Booking System",
-        "intro": "Online appointment booking for a dental clinic in Switzerland, with live availability for patients and a secure dashboard where staff manage appointments and patient records. A team project: I built the backend, the booking flow and the admin dashboard.",
+        "intro": "A team project built on a realistic brief: online appointment booking for a dental clinic in Switzerland, with live availability for patients and a secure dashboard where staff manage appointments and patient records. I built the backend, the booking flow and the admin dashboard.",
         "role": "Backend & Full-Stack Developer",
         "overview": [
           {
@@ -154,7 +155,7 @@
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",
-        "problem": "A dental clinic in Switzerland needed online booking that respects its opening hours and can never give the same slot to two patients, plus one place where the team manages appointments and patient records.",
+        "problem": "The brief: a dental clinic in Switzerland needs online booking that respects its opening hours and can never give the same slot to two patients, plus one place where the team manages appointments and patient records.",
         "results": [
           "Every API route of the specification built and deployed on Render, together with the database and the website.",
           "Double booking impossible at the database level, while a cancelled slot can be booked again.",
