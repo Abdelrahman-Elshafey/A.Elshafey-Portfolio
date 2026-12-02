@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { m, useAnimationFrame, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { animate, m, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
@@ -95,7 +95,7 @@ function CopySummaryButton() {
     <button
       type="button"
       onClick={copy}
-      className="group inline-flex cursor-pointer items-center gap-2 rounded-full text-[13px] font-medium text-muted transition-colors hover:text-fg"
+      className="group inline-flex min-h-6 cursor-pointer items-center gap-2 rounded-full text-[13px] font-medium text-muted transition-colors hover:text-fg"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-[1.8]">
         {copied ? (
@@ -131,32 +131,61 @@ function PortraitPhoto({ alt, className, width }) {
   );
 }
 
-// Degrees per second: one turn a minute, about three times faster while the mouse is over it.
-const RING_SPEED = { idle: 6, hover: 18 };
+// One turn a minute; about three times faster while the mouse is over the portrait.
+const RING_TURN_SECONDS = 60;
+const RING_SPEED = { idle: 1, hover: 3 };
 
-// The portrait inside a slowly turning ring of text (role and location), on a soft crimson glow.
-function Portrait({ alt }) {
-  const { t } = useTranslation();
-  const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
+// The ring's turning: a looping animation whose speed eases up and down on hover. It pauses
+// while the portrait is off screen, so it uses no battery when nobody can see it.
+function useTurningRing(ref) {
   const reduceMotion = useReducedMotion();
+  const inView = useInView(ref);
   const rotate = useMotionValue(0);
   const speed = useSpring(RING_SPEED.idle, { stiffness: 40, damping: 20 });
+  const turning = useRef(null);
 
-  useAnimationFrame((_, delta) => {
-    if (!reduceMotion) rotate.set((rotate.get() + (speed.get() * delta) / 1000) % 360);
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+    const animation = animate(rotate, [0, 360], { duration: RING_TURN_SECONDS, ease: 'linear', repeat: Infinity });
+    turning.current = animation;
+    return () => {
+      animation.stop();
+      turning.current = null;
+    };
+  }, [reduceMotion, rotate]);
+
+  useEffect(() => {
+    if (!turning.current) return;
+    if (inView) turning.current.play();
+    else turning.current.pause();
+  }, [inView, reduceMotion]);
+
+  useMotionValueEvent(speed, 'change', (value) => {
+    if (turning.current) turning.current.speed = value;
   });
 
   const hover = (on) => (event) => {
     if (event.pointerType === 'mouse') speed.set(on ? RING_SPEED.hover : RING_SPEED.idle);
   };
 
+  return { rotate, onPointerEnter: hover(true), onPointerLeave: hover(false) };
+}
+
+// The portrait inside a slowly turning ring of text (role and location), on a soft crimson glow.
+function Portrait({ alt }) {
+  const { t } = useTranslation();
+  const ring = `${t('content:profile.role')} ✦ ${t('content:profile.location')} ✦ `;
+  const box = useRef(null);
+  const { rotate, onPointerEnter, onPointerLeave } = useTurningRing(box);
+
   return (
     <m.div
+      ref={box}
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1, ease: EASE_OUT, delay: 0.25 }}
-      onPointerEnter={hover(true)}
-      onPointerLeave={hover(false)}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
     >
       <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent/25 blur-[64px]" />
@@ -307,7 +336,7 @@ function Approach() {
               aria-hidden="true"
               className="absolute top-0 left-0 h-px w-10 bg-accent transition-[width] duration-500 ease-out-soft group-hover/idea:w-full"
             />
-            <span aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
+            <span aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent-text tabular-nums">
               {String(index + 1).padStart(2, '0')}
             </span>
             <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em] 2xl:text-[21px]">

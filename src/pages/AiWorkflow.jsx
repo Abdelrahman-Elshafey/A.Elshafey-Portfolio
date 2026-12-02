@@ -36,12 +36,16 @@ export default function AiWorkflow() {
         intro={t('content:aiWorkflow.intro')}
       />
 
-      <section aria-label={t('aiPage.stepsLabel')}>
+      {/* A heading only screen readers see, so the steps' titles (h3) sit under an h2. */}
+      <section aria-labelledby="steps-title">
+        <h2 id="steps-title" className="sr-only">
+          {t('aiPage.stepsLabel')}
+        </h2>
         <RevealGroup as="ol" stagger={0.07} className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-2">
           {steps.map((step, index) => (
             <RevealItem as="li" key={step.title} className="flex">
               <Card className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
-                <p aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent tabular-nums">
+                <p aria-hidden="true" className="text-[13px] font-semibold tracking-widest text-accent-text tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 className="text-[19px] font-semibold leading-[1.3] tracking-[-0.01em]">{step.title}</h3>

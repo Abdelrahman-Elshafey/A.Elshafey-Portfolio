@@ -94,7 +94,8 @@ const NUMBER = /^(\D*)(\d+)(.*)$/;
 // Values without a number are shown as they are.
 export function CountUp({ value, duration = 1.4 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, VIEWPORT);
+  // Starts as soon as any part of the number is on screen: it must never sit visible at 0.
+  const inView = useInView(ref, { once: true });
   const reduceMotion = useReducedMotion();
   const match = NUMBER.exec(value);
 

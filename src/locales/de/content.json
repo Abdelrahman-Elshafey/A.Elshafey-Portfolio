@@ -232,19 +232,19 @@
     "personal-portfolio": {
       "title": "Persönliches Portfolio — Vom Design zum Code",
       "category": "FRONTEND / VOM DESIGN ZUM CODE",
-      "summary": "Diese Website: ein professionelles Figma-Design, umgesetzt als schnelle, responsive Website mit React und Tailwind – originalgetreu bis zu Abständen, Typografie und Animationen.",
+      "summary": "Diese Website: ausgehend von einer Figma-Datei eines Designers, danach von mir für die Lesart von Recruitern überarbeitet – die Fakten zuerst, breite Layouts für grosse Bildschirme und Animationen, die nie im Weg stehen.",
       "caseStudy": {
         "title": "Persönliches Portfolio — Vom Design zum Code",
-        "intro": "Die Website, auf der Sie sich gerade befinden. Ein professionelles Figma-Design, umgesetzt als schnelle, responsive React-Website, die dem Design vom kleinen Smartphone bis zum grossen Monitor treu bleibt.",
+        "intro": "Die Website, auf der Sie sich gerade befinden. Sie begann mit der Figma-Datei eines Designers; seither habe ich das Design auf das ausgerichtet, worauf Recruiter achten, und es als schnelle, responsive React-Website in vier Sprachen umgesetzt.",
         "role": "Frontend-Entwickler",
         "overview": [
           {
-            "heading": "Dem Design treu",
-            "body": "Ich habe direkt mit der Figma-Datei gearbeitet und Layout, Abstände, Farben und Typografie aus den Frames übernommen. Die Farbpalette, die beiden Schriften (Cormorant Garamond und Inter) und die Breakpoints wurden zu Design-Tokens in Tailwind v4, sodass jede Seite aus derselben Quelle schöpft. Wiederkehrende Elemente wie Karten, Tags, Buttons und Links wurden zu kleinen React-Komponenten, und alle Projekte stehen in einer einzigen Datendatei – ein neues Projekt verändert das Layout nie. Wo das Design Spielraum liess, etwa bei Hover-Zuständen, dem mobilen Menü und der Navigation zwischen Fallstudien, habe ich es in derselben Bildsprache erweitert: karminrote Akzente, sanftes Anheben und Linien, die sich aufbauen."
+            "heading": "Von der Figma-Datei zum eigenen Design",
+            "body": "Die erste Version folgte der Figma-Datei eines Designers; Layout, Abstände, Farben und Typografie habe ich direkt aus den Frames übernommen. Die Farbpalette, die beiden Schriften (Cormorant Garamond und Inter) und die Breakpoints wurden zu Design-Tokens in Tailwind v4, mit einem hellen und einem dunklen Thema aus derselben Quelle. Danach habe ich das Design selbst auf das ausgerichtet, worauf Recruiter achten: Name, Bewilligung, Sprachen und Lebenslauf auf dem ersten Bildschirm, eine gemeinsame Breite, die grosse Monitore nutzt, und eine feste obere Leiste, deren Markierung dem sichtbaren Abschnitt folgt. Wiederkehrende Elemente wie Karten, Buttons und Links sind kleine React-Komponenten, und alle Projekte stehen in einer einzigen Datendatei – ein neues Projekt verändert das Layout nie."
           },
           {
             "heading": "Responsiv, schnell und produktionsreif",
-            "body": "Die feste Seitenleiste wird auf Smartphones zu einer oberen Leiste mit Vollbildmenü, und jede Seite wurde vom kleinen Smartphone bis zum breiten Monitor geprüft. Bilder werden verkleinert und als WebP ausgeliefert, wodurch ihr Gewicht von etwa 1,5 MB auf 130 KB sinkt; lange zwischengespeicherte Build-Dateien machen wiederholte Besuche sofort schnell. Die Website berücksichtigt Tastaturfokus und die Einstellung für reduzierte Bewegung, wird mit einer strikten Content Security Policy und Sicherheits-Headern ausgeliefert und hat für jede Seite eigene Titel sowie Linkvorschauen zum Teilen. Sie ist auf Deutsch, Französisch, Italienisch und Englisch verfügbar und läuft auf Vercel unter meiner eigenen Domain, mit DNS bei Cloudflare."
+            "body": "Auf Smartphones öffnet die obere Leiste ein Vollbildmenü, und jede Seite wird vom kleinen Smartphone bis zum breiten Monitor geprüft. Die Animationen nutzen die Bibliothek Motion: Der Name steigt auf, Abschnitte blenden beim Erscheinen ein, und die Laufbahn-Zeitleiste zeichnet sich selbst; all das schaltet sich ab, wenn das System des Besuchers reduzierte Bewegung verlangt. Die Funktionen von Motion laden erst nach der ersten Darstellung, die Bibliotheken liegen in eigenen, lange zwischengespeicherten Dateien, und Bilder werden als WebP ausgeliefert – von etwa 1,5 MB auf 130 KB verkleinert. Die Website wird mit einer strikten Content Security Policy und Sicherheits-Headern ausgeliefert, hat eigene Seitentitel und ein Vorschaubild für geteilte Links und läuft auf Vercel unter meiner eigenen Domain, mit DNS bei Cloudflare."
           }
         ],
         "showcaseCaption": "DESKTOP / MOBIL · ECHTE ANSICHTEN",

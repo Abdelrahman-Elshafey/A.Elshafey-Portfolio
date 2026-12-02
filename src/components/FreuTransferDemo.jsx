@@ -145,7 +145,7 @@ export default function FreuTransferDemo({ live }) {
           href={`${live}/${lang}`}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-soft transition-colors hover:text-fg"
+          className="group inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium text-soft transition-colors hover:text-fg"
         >
           {t('demo.open')} <ExternalArrow />
         </a>

@@ -2,7 +2,7 @@
 // - Texts (title, summary, proof label, case study…) are translated in src/locales/*/content.json,
 //   under projects.<slug>. Add a new project's texts there in all four languages.
 // - Projects appear on the home page in this order; the first one is shown large.
-// - `preview` picks the illustration shown on the project's card.
+// - `preview` picks the screenshot shown on the project's card (not needed for `minor` projects).
 // - `proof` is the one number on the card (its label is translated: projects.<slug>.proofLabel).
 // - `caseStudy` (optional) gives the project its own page at /projects/<slug>.
 //   `decisionLinks` go with caseStudy.decisions in content.json, in the same order.
@@ -78,10 +78,11 @@ export const projects = [
         'GitHub Actions',
       ],
       showcase: 'urconnection',
+      // Each decision links to the code that carries it out.
       decisionLinks: [
-        `${github}/UrConnection/blob/main/docs/MASTER_PLAN.md#1-decisions`,
-        `${github}/UrConnection/blob/main/docs/MASTER_PLAN.md#1-decisions`,
-        `${github}/UrConnection/blob/main/docs/MASTER_PLAN.md#1-decisions`,
+        `${github}/UrConnection/blob/main/api/src/modules/auth/sessions.repository.ts`,
+        `${github}/UrConnection/blob/main/packages/shared/src/schemas/group.ts`,
+        `${github}/UrConnection/blob/main/Caddyfile`,
       ],
       architecture: [
         [{ name: 'Browser', note: 'React 19 · TanStack Query' }],
@@ -125,10 +126,9 @@ export const projects = [
     tags: ['React', 'Tailwind CSS', 'Vite', 'i18next', 'Figma to Code'],
     github: `${github}/A.Elshafey-Portofolio`,
     live: 'https://www.aelshafey.com',
-    preview: 'portfolio',
     minor: true,
     caseStudy: {
-      stack: ['React 19', 'React Router 8', 'Vite 8', 'Tailwind CSS v4', 'react-i18next', 'Figma', 'Vercel'],
+      stack: ['React 19', 'React Router 8', 'Vite 8', 'Tailwind CSS v4', 'Motion', 'react-i18next', 'Figma', 'Vercel'],
       showcase: 'portfolio',
       decisionLinks: [
         `${github}/A.Elshafey-Portofolio/blob/main/src/index.css`,

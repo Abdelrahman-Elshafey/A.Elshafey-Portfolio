@@ -232,19 +232,19 @@
     "personal-portfolio": {
       "title": "Portfolio personnel — Du design au code",
       "category": "FRONT-END / DU DESIGN AU CODE",
-      "summary": "Ce site : un design Figma professionnel transformé en un site React et Tailwind rapide et responsive, fidèle au design jusque dans les espacements, la typographie et les animations.",
+      "summary": "Ce site : parti du fichier Figma d’un designer, puis retravaillé par moi pour la façon dont lisent les recruteurs – les faits d’abord, des mises en page larges pour les grands écrans et des animations qui ne gênent jamais.",
       "caseStudy": {
         "title": "Portfolio personnel — Du design au code",
-        "intro": "Le site sur lequel vous vous trouvez. Un design Figma professionnel, réalisé sous forme d’un site React rapide et responsive qui reste fidèle au design, des petits smartphones aux grands écrans.",
+        "intro": "Le site sur lequel vous vous trouvez. Il est parti du fichier Figma d’un designer ; j’ai depuis retravaillé le design autour de ce que cherchent les recruteurs, et je l’ai réalisé sous forme d’un site React rapide et responsive en quatre langues.",
         "role": "Développeur front-end",
         "overview": [
           {
-            "heading": "Fidèle au design",
-            "body": "J’ai travaillé directement à partir du fichier Figma, en reprenant des maquettes la mise en page, les espacements, les couleurs et la typographie. La palette, les deux polices (Cormorant Garamond et Inter) et les points de rupture sont devenus des design tokens Tailwind v4, afin que chaque page s’appuie sur une source unique. Les éléments récurrents comme les cartes, les étiquettes, les boutons et les liens sont devenus de petits composants React, et tous les projets se trouvent dans un seul fichier de données : en ajouter un ne touche jamais à la mise en page. Là où le design laissait de la marge, comme les états au survol, le menu mobile et la navigation entre études de cas, je l’ai prolongé dans le même langage visuel : accents carmin, légers soulèvements et lignes qui se dessinent."
+            "heading": "Du fichier Figma à mon propre design",
+            "body": "La première version suivait le fichier Figma d’un designer, avec la mise en page, les espacements, les couleurs et la typographie repris directement des maquettes. La palette, les deux polices (Cormorant Garamond et Inter) et les points de rupture sont devenus des design tokens Tailwind v4, avec un thème clair et un thème sombre issus de la même source. J’ai ensuite retravaillé le design moi-même autour de ce que cherchent les recruteurs : nom, permis, langues et CV dès le premier écran, une largeur commune qui exploite les grands écrans, et une barre supérieure fixe dont la mise en évidence suit la section visible. Les éléments récurrents comme les cartes, les boutons et les liens sont de petits composants React, et tous les projets se trouvent dans un seul fichier de données : en ajouter un ne touche jamais à la mise en page."
           },
           {
             "heading": "Responsive, rapide et prêt pour la production",
-            "body": "La barre latérale fixe devient une barre supérieure avec un menu plein écran sur mobile, et chaque page a été vérifiée des petits smartphones aux grands écrans. Les images sont redimensionnées et servies en WebP, ce qui réduit leur poids d’environ 1,5 Mo à 130 Ko, et les fichiers de build mis en cache longtemps rendent les visites suivantes instantanées. Le site respecte le focus clavier et le réglage de réduction des animations, est servi avec une Content Security Policy stricte et des en-têtes de sécurité, et dispose de titres par page et d’aperçus de liens pour le partage. Disponible en français, allemand, italien et anglais, il est déployé sur Vercel sous mon propre domaine, avec un DNS chez Cloudflare."
+            "body": "Sur mobile, la barre supérieure ouvre un menu plein écran, et chaque page est vérifiée des petits smartphones aux grands écrans. Les animations utilisent la bibliothèque Motion : le nom apparaît en montant, les sections se dévoilent à leur arrivée et la frise du parcours se dessine d’elle-même ; tout cela se désactive pour les visiteurs dont le système demande moins d’animations. Les fonctions de Motion se chargent après le premier affichage, les bibliothèques sont dans leurs propres fichiers mis en cache longtemps, et les images sont servies en WebP, réduites d’environ 1,5 Mo à 130 Ko. Le site est servi avec une Content Security Policy stricte et des en-têtes de sécurité, des titres par page et une image d’aperçu pour les liens partagés, et il est déployé sur Vercel sous mon propre domaine, avec un DNS chez Cloudflare."
           }
         ],
         "showcaseCaption": "ORDINATEUR / MOBILE · ÉCRANS RÉELS",

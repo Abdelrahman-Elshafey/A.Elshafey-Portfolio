@@ -121,7 +121,7 @@ function DesktopNav({ path, section }) {
   );
 }
 
-// How far down the page the visitor is: a thin crimson line along the bottom of the bar.
+// How far down the page the visitor is: a thin light line along the bottom of the bar.
 // The bar's own border only shows once the page has moved under it.
 function useScrolled() {
   const { scrollY, scrollYProgress } = useScroll();
@@ -184,7 +184,7 @@ export default function TopBar() {
       <m.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 -bottom-px h-px origin-left bg-accent group-data-[open=true]/bar:hidden"
+        className="absolute inset-x-0 -bottom-px h-px origin-left bg-fg/35 group-data-[open=true]/bar:hidden"
       />
       <div className={`${pageContainer} flex h-16 items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]`}>
         <Link

@@ -232,19 +232,19 @@
     "personal-portfolio": {
       "title": "Personal Portfolio — Design to Code",
       "category": "FRONTEND / DESIGN TO CODE",
-      "summary": "This website: a designer’s Figma file built as a fast, responsive React and Tailwind site, faithful to the design down to spacing, type and motion.",
+      "summary": "This website: started from a designer’s Figma file, then reworked by me for how recruiters read: the facts first, wide layouts for big screens and motion that never gets in the way.",
       "caseStudy": {
         "title": "Personal Portfolio — Design to Code",
-        "intro": "The site you are on. A designer’s Figma file, built as a fast, responsive React site that stays faithful to the design from small phones to wide monitors.",
+        "intro": "The site you are on. It started from a designer’s Figma file; I have since reworked the design around what recruiters look for, and built it as a fast, responsive React site in four languages.",
         "role": "Frontend Developer",
         "overview": [
           {
-            "heading": "Faithful to the design",
-            "body": "I worked from the designer’s Figma file, reading layout, spacing, colors and typography directly from the frames. The palette, the two typefaces (Cormorant Garamond and Inter) and the breakpoints became Tailwind v4 design tokens, so every page draws from one source. Repeated pieces such as cards, tags, buttons and links became small React components, and all projects live in a single data file, so adding one never touches the layout. Where the design left room, such as hover states, the mobile menu and the case-study navigation, I extended it in the same visual language: crimson accents, soft lifts and lines that draw in."
+            "heading": "From a Figma file to my own design",
+            "body": "The first version followed a designer’s Figma file, with layout, spacing, colors and type read straight from the frames. Its palette, the two typefaces (Cormorant Garamond and Inter) and the breakpoints became Tailwind v4 design tokens, with a light and a dark theme from the same source. I then reworked the design myself around what recruiters look for: name, permit, languages and the CV on the first screen, one shared width that uses large monitors, and a fixed top bar whose highlight follows the section in view. Repeated pieces such as cards, buttons and links are small React components, and every project lives in one data file, so adding one never touches the layout."
           },
           {
             "heading": "Responsive, fast and production-ready",
-            "body": "The fixed sidebar becomes a top bar with a full-screen menu on phones, and every page was checked from small phones to wide monitors. Images are resized and served as WebP, cutting their weight from about 1.5 MB to 130 KB, and long-cached build files keep repeat visits instant. The site respects keyboard focus and reduced-motion settings, ships with a strict Content Security Policy and security headers, and has per-page titles and link previews for sharing. It is available in English, German, French and Italian, and deployed on Vercel under my own domain, with DNS on Cloudflare."
+            "body": "On phones the top bar opens a full-screen menu, and every page is checked from small phones to wide monitors. Animations use the Motion library: the name rises in, sections fade up as they arrive and the career timeline draws itself; all of it switches off for visitors who ask their system for reduced motion. Motion’s features load after the first paint, the libraries sit in their own long-cached files, and images are served as WebP, cut from about 1.5 MB to 130 KB. The site ships with a strict Content Security Policy and security headers, per-page titles and a link-preview image, and is deployed on Vercel under my own domain, with DNS on Cloudflare."
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · REAL SCREENS",

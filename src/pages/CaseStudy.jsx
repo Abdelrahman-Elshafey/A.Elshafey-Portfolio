@@ -143,7 +143,7 @@ export default function CaseStudy() {
         <ul className="flex flex-col gap-4">
           {results.map((result) => (
             <li key={result} className="flex gap-3.5 text-[16px] leading-[1.6]">
-              <span aria-hidden="true" className="mt-[3px] text-[14px] font-semibold text-accent">
+              <span aria-hidden="true" className="mt-[3px] text-[14px] font-semibold text-accent-text">
                 ✓
               </span>
               {result}
@@ -156,7 +156,7 @@ export default function CaseStudy() {
         <ol className="flex flex-col divide-y divide-line border-y border-line">
           {decisions.map((decision, index) => (
             <li key={decision.title} className="flex flex-col gap-1.5 py-5 md:flex-row md:gap-10">
-              <p className="text-[13px] font-semibold text-accent tabular-nums md:w-8 md:shrink-0 md:pt-0.5">
+              <p className="text-[13px] font-semibold text-accent-text tabular-nums md:w-8 md:shrink-0 md:pt-0.5">
                 {String(index + 1).padStart(2, '0')}
               </p>
               <div className="flex flex-1 flex-col gap-1.5">
@@ -167,7 +167,7 @@ export default function CaseStudy() {
                     href={caseStudy.decisionLinks[index]}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-1.5 self-start pt-1 text-[13px] font-medium text-soft transition-colors hover:text-fg"
+                    className="group inline-flex min-h-6 items-center gap-1.5 self-start pt-1 text-[13px] font-medium text-soft transition-colors hover:text-fg"
                   >
                     {t('caseStudy.decisionLink')} <ExternalArrow />
                   </a>

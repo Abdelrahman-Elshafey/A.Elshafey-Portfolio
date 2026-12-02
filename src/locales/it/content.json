@@ -232,19 +232,19 @@
     "personal-portfolio": {
       "title": "Portfolio personale — Dal design al codice",
       "category": "FRONT-END / DAL DESIGN AL CODICE",
-      "summary": "Questo sito: un design Figma professionale trasformato in un sito React e Tailwind veloce e responsive, fedele al design fin nelle spaziature, nella tipografia e nelle animazioni.",
+      "summary": "Questo sito: partito dal file Figma di un designer, poi rielaborato da me per il modo in cui leggono i recruiter – prima i fatti, layout ampi per i grandi schermi e animazioni che non intralciano mai.",
       "caseStudy": {
         "title": "Portfolio personale — Dal design al codice",
-        "intro": "Proprio questo sito. Un design Figma professionale, realizzato come sito React veloce e responsive che resta fedele al design dagli smartphone più piccoli ai monitor più grandi.",
+        "intro": "Proprio questo sito. È partito dal file Figma di un designer; da allora ho rielaborato il design attorno a ciò che cercano i recruiter e l’ho realizzato come sito React veloce e responsive in quattro lingue.",
         "role": "Sviluppatore front-end",
         "overview": [
           {
-            "heading": "Fedele al design",
-            "body": "Ho lavorato direttamente sul file Figma, riprendendo dai frame layout, spaziature, colori e tipografia. La palette, i due caratteri (Cormorant Garamond e Inter) e i breakpoint sono diventati design token di Tailwind v4, così ogni pagina attinge da un’unica fonte. Gli elementi ricorrenti come schede, tag, pulsanti e link sono diventati piccoli componenti React, e tutti i progetti si trovano in un unico file di dati: aggiungerne uno non tocca mai il layout. Dove il design lasciava spazio, come gli stati al passaggio del mouse, il menu mobile e la navigazione tra i casi studio, l’ho esteso con lo stesso linguaggio visivo: accenti cremisi, leggeri sollevamenti e linee che si disegnano."
+            "heading": "Dal file Figma al mio design",
+            "body": "La prima versione seguiva il file Figma di un designer, con layout, spaziature, colori e tipografia ripresi direttamente dai frame. La palette, i due caratteri (Cormorant Garamond e Inter) e i breakpoint sono diventati design token di Tailwind v4, con un tema chiaro e uno scuro dalla stessa fonte. Poi ho rielaborato io stesso il design attorno a ciò che cercano i recruiter: nome, permesso, lingue e CV nella prima schermata, una larghezza comune che sfrutta i monitor grandi e una barra superiore fissa la cui evidenziazione segue la sezione visibile. Gli elementi ricorrenti come schede, pulsanti e link sono piccoli componenti React, e tutti i progetti si trovano in un unico file di dati: aggiungerne uno non tocca mai il layout."
           },
           {
             "heading": "Responsive, veloce e pronto per la produzione",
-            "body": "Su smartphone la barra laterale fissa diventa una barra superiore con menu a schermo intero, e ogni pagina è stata verificata dagli smartphone più piccoli ai monitor più ampi. Le immagini vengono ridimensionate e servite in WebP, riducendone il peso da circa 1,5 MB a 130 KB, e i file di build memorizzati a lungo nella cache rendono istantanee le visite successive. Il sito rispetta il focus da tastiera e l’impostazione di riduzione del movimento, è servito con una Content Security Policy rigorosa e con header di sicurezza, e offre titoli per ogni pagina e anteprime dei link per la condivisione. Disponibile in italiano, tedesco, francese e inglese, è pubblicato su Vercel con il mio dominio, con DNS su Cloudflare."
+            "body": "Su smartphone la barra superiore apre un menu a schermo intero, e ogni pagina è verificata dagli smartphone più piccoli ai monitor più ampi. Le animazioni usano la libreria Motion: il nome sale in scena, le sezioni compaiono man mano e la linea del percorso professionale si disegna da sola; tutto si disattiva per chi chiede al proprio sistema di ridurre il movimento. Le funzioni di Motion si caricano dopo la prima visualizzazione, le librerie stanno in file propri memorizzati a lungo nella cache, e le immagini sono servite in WebP, ridotte da circa 1,5 MB a 130 KB. Il sito è servito con una Content Security Policy rigorosa e header di sicurezza, titoli per ogni pagina e un’immagine di anteprima per i link condivisi, ed è pubblicato su Vercel con il mio dominio, con DNS su Cloudflare."
           }
         ],
         "showcaseCaption": "DESKTOP / MOBILE · SCHERMATE REALI",

@@ -95,7 +95,7 @@ const pillVariants = {
   primary: `border-transparent bg-accent font-medium text-white hover:bg-accent-hover hover:shadow-button ${sheen}`,
   outline: 'border-line text-soft hover:border-line-strong hover:bg-fg/[0.03] hover:text-fg',
   accent:
-    'border-accent bg-accent/10 font-medium text-accent hover:bg-accent/20 hover:text-red-400 hover:shadow-button',
+    'border-accent bg-accent/10 font-medium text-accent-text hover:bg-accent/20 hover:shadow-button',
 };
 
 const pillSizes = {
@@ -128,8 +128,8 @@ export function IconButton({ label, className = '', ...props }) {
 
 export function BackLink({ to, children }) {
   return (
-    <Link to={to} className="group inline-flex gap-1.5 text-[13px] text-muted transition-colors hover:text-fg">
-      <span className="transition-[translate,color] duration-200 ease-out-soft group-hover:-translate-x-1 group-hover:text-accent">
+    <Link to={to} className="group inline-flex min-h-6 items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-fg">
+      <span className="transition-[translate,color] duration-200 ease-out-soft group-hover:-translate-x-1 group-hover:text-accent-text">
         ←
       </span>
       <Underline>{children}</Underline>
