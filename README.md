@@ -22,6 +22,7 @@ built, how I work with AI, and how to reach me. In English, German, French and I
 |---|---|
 | App | React 19, React Router 8, Vite 8 |
 | Styling | Tailwind CSS v4 (design tokens in `src/index.css`, no other CSS files) |
+| Fonts & icons | Inter and Cormorant Garamond served with the site (Fontsource, no Google requests); inline SVG icons in `src/components/icons.jsx` |
 | Animations | Motion (entrance, scroll reveals, gliding nav, count-ups), helpers in `src/lib/motion.jsx`; off for visitors who prefer reduced motion |
 | Languages | react-i18next; English ships with the page, German, French and Italian load on demand |
 | Hosting | Vercel, DNS on Cloudflare; strict Content Security Policy and security headers in `vercel.json` |

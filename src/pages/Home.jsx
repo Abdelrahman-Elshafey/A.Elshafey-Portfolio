@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, m, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import { ArrowIcon, ExternalArrow, IconButton, MutedIcon, PageFooter, PillLink, Underline } from '../components/ui.jsx';
+import { ArrowIcon, ExternalArrow, IconButton, PageFooter, PillLink, Underline } from '../components/ui.jsx';
 import { approach, businessSkills, coreStack, education, experience, highlights, otherTools, profile } from '../data/profile.js';
 import { projects } from '../data/projects.js';
 import { localizePath, useLocale } from '../lib/locale.js';
@@ -13,10 +12,7 @@ import { useCv } from '../lib/cv.js';
 import { CountUp, EASE_OUT, Magnetic, Reveal, RevealGroup, RevealItem, WordsRise } from '../lib/motion.jsx';
 import portrait from '../assets/images/portrait.webp';
 import portfolioShot from '../assets/images/portfolio-desktop.webp';
-import downloadIcon from '../assets/icons/download.svg';
-import linkedinIcon from '../assets/icons/linkedin.svg';
-import githubIcon from '../assets/icons/github-social.svg';
-import arrowWhite from '../assets/icons/arrow-white.svg';
+import { DownloadIcon, GithubIcon, LinkedinIcon } from '../components/icons.jsx';
 
 // Serif only for the name and the section titles; everything else is Inter.
 const sectionTitle = 'font-serif text-[34px] leading-[1.1] sm:text-[44px] 2xl:text-[56px]';
@@ -184,7 +180,7 @@ function Portrait({ alt }) {
       ref={box}
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 1, ease: EASE_OUT, delay: 0.25 }}
+      transition={{ duration: 1, ease: EASE_OUT, delay: 0.1 }}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       className="relative hidden place-items-center md:grid md:size-[240px] lg:size-[320px] 2xl:size-[400px] 3xl:size-[440px]"
@@ -235,53 +231,50 @@ function Intro() {
         </div>
       </div>
       <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
-        <RevealGroup delay={0.35} className="flex min-w-0 flex-col items-start gap-6">
-          <RevealItem as="p" className="max-w-[22ch] text-[clamp(24px,2.9vw,56px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <div className="flex min-w-0 flex-col items-start gap-6">
+          <p className="max-w-[22ch] text-[clamp(24px,2.9vw,56px)] font-semibold leading-[1.1] tracking-[-0.02em]">
             {t('content:profile.headline')}
-          </RevealItem>
-          <RevealItem as="p" className="max-w-[60ch] text-[16px] leading-[1.7] text-muted 2xl:text-[18px]">
+          </p>
+          <p className="max-w-[60ch] text-[16px] leading-[1.7] text-muted 2xl:text-[18px]">
             {t('content:profile.pitch')}
-          </RevealItem>
-          {/* Each fact wraps as a whole (a long one still wraps inside itself on narrow phones). */}
-          <RevealItem
-            as="p"
+          </p>
+          {/* The facts, separated by dots. Each item's dot sits just before it; a dot that would start
+              a line falls outside the list's left edge and is clipped, so no line begins with "·". */}
+          <ul
             aria-label={t('home.facts')}
-            className="flex flex-wrap gap-x-2 gap-y-1 text-[13px] leading-[1.6] text-muted 2xl:text-[14px]"
+            className="flex flex-wrap gap-x-4 overflow-hidden text-[13px] leading-[1.6] text-muted 2xl:text-[14px]"
           >
-            {facts.map((fact, index) => (
-              <span key={fact}>
-                {index > 0 && (
-                  <span aria-hidden="true" className="pr-2 text-faint">
-                    ·
-                  </span>
-                )}
+            {facts.map((fact) => (
+              <li
+                key={fact}
+                className="-ml-4 before:inline-block before:w-4 before:text-center before:text-faint before:content-['·']"
+              >
                 {fact}
-              </span>
+              </li>
             ))}
-          </RevealItem>
+          </ul>
           {/* Availability on its own line: recruiters look for it first. */}
-          <RevealItem
-            as="p"
+          <p
             className="-mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[13px] font-medium text-fg 2xl:text-[14px]"
           >
             <span aria-hidden="true" className="size-1.5 animate-pulse-soft rounded-full bg-emerald-500" />
             {t('content:profile.start')}
-          </RevealItem>
-          <RevealItem className="flex w-full items-center gap-2.5 sm:w-auto">
+          </p>
+          <div className="flex w-full items-center gap-2.5 sm:w-auto">
             <Magnetic className="flex flex-1 sm:flex-none">
               <PillLink id="hero-cv" size="lg" className="w-full justify-center" href={cv.href} download={cv.download}>
                 {t('links.cv')}
-                <img src={downloadIcon} alt="" width="16" height="16" />
+                <DownloadIcon />
               </PillLink>
             </Magnetic>
-            <IconButton href={profile.links.linkedin} label={t('links.linkedin')} className="group">
-              <MutedIcon src={linkedinIcon} size="18" />
+            <IconButton href={profile.links.linkedin} label={t('links.linkedin')}>
+              <LinkedinIcon size={18} />
             </IconButton>
-            <IconButton href={profile.links.github} label={t('links.github')} className="group">
-              <MutedIcon src={githubIcon} size="18" />
+            <IconButton href={profile.links.github} label={t('links.github')}>
+              <GithubIcon size={18} />
             </IconButton>
-          </RevealItem>
-        </RevealGroup>
+          </div>
+        </div>
         <Portrait alt={portraitAlt} />
       </div>
     </div>
@@ -609,7 +602,7 @@ function Contact() {
         <Magnetic className="flex">
           <PillLink size="lg" className="w-full justify-center" href={`mailto:${profile.email}`}>
             {t('home.ctaButton')}
-            <ArrowIcon src={arrowWhite} />
+            <ArrowIcon />
           </PillLink>
         </Magnetic>
         <PillLink
@@ -650,14 +643,6 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24 2xl:gap-32">
       <div className="flex flex-col gap-10 sm:gap-12">
-        <m.header
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="flex min-h-6 items-center justify-end"
-        >
-          <LanguageSwitcher />
-        </m.header>
 
         <section className="flex flex-col gap-12" aria-labelledby="intro-title">
           <Intro />

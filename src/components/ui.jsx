@@ -3,8 +3,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { profile } from '../data/profile.js';
-import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { useCv } from '../lib/cv.js';
+import { ArrowUpRightIcon } from './icons.jsx';
 
 // The page width shared by the top bar and the content, so their edges line up.
 // The content grows to 1440px (1600px on very large screens); side spacing grows with the window.
@@ -40,15 +40,13 @@ export function TagList({ items, large = false, className = 'gap-2' }) {
   );
 }
 
-// An icon that slides toward the corner its arrow points at, when its parent `group` is hovered.
-export function ArrowIcon({ src, size = 14 }) {
+// The ↗ arrow icon, in the text colour (or `className`), sliding toward its corner when its
+// parent `group` is hovered.
+export function ArrowIcon({ size = 14, className = '' }) {
   return (
-    <img
-      className="transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      src={src}
-      alt=""
-      width={size}
-      height={size}
+    <ArrowUpRightIcon
+      size={size}
+      className={`transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${className}`}
     />
   );
 }
@@ -62,20 +60,6 @@ export function ExternalArrow() {
     >
       ↗
     </span>
-  );
-}
-
-// A gray icon that turns to the text color (white in dark mode, near-black in light mode)
-// when its parent `group` is hovered. The icon files are gray, so light mode darkens them.
-export function MutedIcon({ src, size }) {
-  return (
-    <img
-      className="transition-[filter,opacity] duration-200 not-dark:opacity-60 not-dark:brightness-0 group-hover:brightness-0 group-hover:opacity-100 dark:group-hover:invert"
-      src={src}
-      alt=""
-      width={size}
-      height={size}
-    />
   );
 }
 
@@ -117,7 +101,7 @@ export function PillLink({ variant = 'primary', size = 'md', className = '', ...
 export function IconButton({ label, className = '', ...props }) {
   return (
     <a
-      className={`inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised transition-[background-color,border-color,box-shadow,translate] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line-strong hover:bg-fg/[0.04] active:translate-y-0 ${className}`}
+      className={`inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised text-soft transition-[background-color,border-color,box-shadow,translate,color] duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line-strong hover:bg-fg/4 hover:text-fg active:translate-y-0 ${className}`}
       target="_blank"
       rel="noreferrer"
       aria-label={label}
@@ -144,10 +128,7 @@ export function PageHeader({ backTo, backLabel, meta, title, intro, titleSize = 
     <header className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-muted">
         <BackLink to={backTo}>{backLabel}</BackLink>
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          <p className="text-right text-[12px] tracking-wide">{meta}</p>
-          <LanguageSwitcher />
-        </div>
+        <p className="text-right text-[12px] tracking-wide">{meta}</p>
       </div>
       <div className="flex flex-col gap-3">
         <h1 className={`font-serif font-medium leading-[1.04] ${titleSize}`}>{title}</h1>

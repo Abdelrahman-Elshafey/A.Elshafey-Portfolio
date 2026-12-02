@@ -8,6 +8,8 @@ import { useLocale } from '../lib/locale.js';
 import { useActiveSection } from '../lib/useActiveSection.js';
 import { useCv } from '../lib/cv.js';
 import { pageContainer } from './ui.jsx';
+import LanguageSwitcher from './LanguageSwitcher.jsx';
+import { DownloadIcon } from './icons.jsx';
 
 const DESKTOP_QUERY = '(min-width: 961px)';
 
@@ -20,15 +22,6 @@ const navItems = [
   { key: 'about', to: '/#about', isActive: (_, section) => section === 'about' },
   { key: 'contact', to: '/#contact', isActive: (_, section) => section === 'contact' },
 ];
-
-// The download arrow, drawn in the text color so it works on the outlined and the filled button.
-export function DownloadGlyph({ className = 'size-3.5' }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 fill-none stroke-current stroke-[1.8] ${className}`}>
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 // True once the visitor has scrolled past the home page's own CV button (#hero-cv): the bar's
 // CV button then fills in. Before that it stays quiet, also while the hero's button is still
@@ -202,7 +195,10 @@ export default function TopBar() {
 
         <DesktopNav path={path} section={section} />
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end lg:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end lg:ml-0 lg:gap-3">
+          <div className="hidden lg:block">
+            <LanguageSwitcher />
+          </div>
           <a
             href={cv.href}
             download={cv.download}
@@ -213,7 +209,7 @@ export default function TopBar() {
             }`}
           >
             {t('nav.cv')}
-            <DownloadGlyph className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-y-0.5" />
+            <DownloadIcon size={14} className="transition-transform duration-300 ease-out-soft group-hover:translate-y-0.5" />
           </a>
           <button
             type="button"
@@ -254,13 +250,14 @@ export default function TopBar() {
           </ul>
         </nav>
         <div className="flex flex-col gap-3">
+          <LanguageSwitcher variant="menu" />
           <a
             href={cv.href}
             download={cv.download}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-[15px] font-medium text-white"
           >
             {t('links.cv')}
-            <DownloadGlyph className="size-4" />
+            <DownloadIcon />
           </a>
           <div className="grid grid-cols-2 gap-3">
             {socialLinks.map((link) => (

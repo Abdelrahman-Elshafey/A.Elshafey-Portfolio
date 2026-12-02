@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import ProjectPreview from './ProjectPreview.jsx';
 import { ArrowIcon, IconButton, TagList, cardClasses } from './ui.jsx';
 import { useLocale } from '../lib/locale.js';
-import githubIcon from '../assets/icons/github.svg';
-import externalLinkIcon from '../assets/icons/external-link.svg';
-import arrowUpRight from '../assets/icons/arrow-up-right.svg';
+import { ExternalLinkIcon, GithubIcon } from './icons.jsx';
 
 const badge = 'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium';
 
@@ -70,12 +68,12 @@ export default function ProjectCard({ project, featured = false }) {
           <div className="relative z-10 flex shrink-0 gap-2">
             {project.github && (
               <IconButton href={project.github} label={ui('card.codeOnGithub', { title })}>
-                <img className="not-dark:brightness-0" src={githubIcon} alt="" width="16" height="16" />
+                <GithubIcon size={16} />
               </IconButton>
             )}
             {project.live && (
               <IconButton href={project.live} label={ui('card.liveApp', { title })}>
-                <img src={externalLinkIcon} alt="" width="16" height="16" />
+                <ExternalLinkIcon className="text-accent-text" />
               </IconButton>
             )}
           </div>
@@ -100,7 +98,7 @@ export default function ProjectCard({ project, featured = false }) {
             className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-muted transition-colors group-hover:text-fg pointer-fine:hidden"
           >
             {ui('card.viewCaseStudy')}
-            <ArrowIcon src={arrowUpRight} />
+            <ArrowIcon className="text-accent-text" />
           </span>
         )}
       </div>

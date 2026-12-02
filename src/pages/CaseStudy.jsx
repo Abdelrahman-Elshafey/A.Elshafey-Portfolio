@@ -8,7 +8,6 @@ import { getProject, projects } from '../data/projects.js';
 import { useLocale } from '../lib/locale.js';
 import { usePageMeta } from '../lib/usePageMeta.js';
 import { Reveal } from '../lib/motion.jsx';
-import arrowUpRight from '../assets/icons/arrow-up-right.svg';
 
 const label = 'text-[12px] font-semibold tracking-[0.08em] text-muted uppercase';
 const sectionTitle = 'font-serif text-[28px] leading-[1.15] sm:text-[34px] 2xl:text-[44px]';
@@ -206,7 +205,7 @@ export default function CaseStudy() {
               </p>
             </div>
             <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-raised transition-colors group-hover:border-line-strong">
-              <ArrowIcon src={arrowUpRight} size={16} />
+              <ArrowIcon size={16} className="text-accent-text" />
             </span>
           </Link>
         )}
