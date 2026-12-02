@@ -31,7 +31,10 @@ function useScrollOnNavigate(content) {
       const section = document.getElementById(hash.slice(1));
       if (!section) return;
       section.scrollIntoView({ behavior });
-      if (behavior === 'instant' && content.current) {
+      // Not when the section is too short to reach the top: the page is then scrolled to its
+      // very end, and stepping back would leave it short of the bottom once the content settles.
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (behavior === 'instant' && content.current && !atEnd) {
         const shift = new DOMMatrix(getComputedStyle(content.current).transform).m42;
         if (shift) window.scrollBy({ top: -shift, behavior: 'instant' });
       }

@@ -5,7 +5,6 @@ import Logo from './Logo.jsx';
 import { profile } from '../data/profile.js';
 import { useLocale } from '../lib/locale.js';
 import { useActiveSection } from '../lib/useActiveSection.js';
-import downloadIcon from '../assets/icons/download.svg';
 
 const DESKTOP_QUERY = '(min-width: 961px)';
 const cvFile = 'Abdelrahman-Elshafey-CV.pdf';
@@ -20,12 +19,43 @@ const navItems = [
   { key: 'contact', to: '/#contact', isActive: (_, section) => section === 'contact' },
 ];
 
+// The download arrow, drawn in the text color so it works on the outlined and the filled button.
+export function DownloadGlyph({ className = 'size-3.5' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 fill-none stroke-current stroke-[1.8] ${className}`}>
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// True while the home page's own CV button (#hero-cv) is on screen. The bar's CV button stays
+// quiet then, so the two don't compete, and fills in once the visitor scrolls past it.
+function useHeroCvVisible(path) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const element = document.getElementById('hero-cv');
+    if (!element) {
+      setVisible(false);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: '-64px 0px 0px 0px',
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [path]);
+
+  return visible;
+}
+
 const socialLinks = [
   { key: 'linkedin', href: profile.links.linkedin },
   { key: 'github', href: profile.links.github },
 ];
 
-// A slim bar fixed at the top: name on the left, the sections in the middle, the CV on the right.
+// A slim bar fixed at the top: name on the left, the sections in the true middle (a three-column
+// grid, so the different widths of the name and the CV button can't push them aside), the CV on the right.
 // Below 961px the sections move into a full-screen menu behind the menu button.
 export default function TopBar() {
   const { t } = useTranslation();
@@ -33,6 +63,7 @@ export default function TopBar() {
   const { path, to } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const section = useActiveSection(SECTION_IDS, path === '/');
+  const heroCvVisible = useHeroCvVisible(path);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -64,11 +95,11 @@ export default function TopBar() {
       data-open={menuOpen}
       className="group/bar fixed inset-x-0 top-0 z-20 border-b border-line bg-page/85 backdrop-blur-[14px] data-[open=true]:bottom-0 data-[open=true]:bg-page"
     >
-      <div className="mx-auto flex h-16 max-w-[1144px] items-center gap-4 px-4 sm:px-6 lg:px-8 3xl:max-w-[1304px]">
+      <div className="mx-auto flex h-16 max-w-[1144px] items-center gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8 3xl:max-w-[1304px]">
         <Link
           to={to('/')}
           aria-label={t('nav.homeLink', { name: profile.name })}
-          className="group flex min-w-0 items-center gap-3 rounded-lg"
+          className="group flex min-w-0 items-center gap-3 justify-self-start rounded-lg"
         >
           <Logo className="size-9 shrink-0 transition-[scale] duration-300 ease-out-soft group-hover:scale-[1.05]" />
           <span className="flex min-w-0 flex-col leading-tight">
@@ -77,7 +108,7 @@ export default function TopBar() {
           </span>
         </Link>
 
-        <nav aria-label={t('nav.main')} className="mx-auto hidden lg:block">
+        <nav aria-label={t('nav.main')} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => {
               const active = item.isActive(path, section);
@@ -101,14 +132,18 @@ export default function TopBar() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end lg:ml-0">
           <a
             href={profile.cv}
             download={cvFile}
-            className="group hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-white transition-[background-color,box-shadow] duration-200 hover:bg-accent-hover hover:shadow-button sm:inline-flex"
+            className={`group hidden h-9 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-[background-color,border-color,color,box-shadow] duration-300 ease-out-soft sm:inline-flex ${
+              heroCvVisible
+                ? 'border-line-strong text-fg hover:border-fg/60 hover:bg-fg/[0.04]'
+                : 'border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover hover:shadow-button'
+            }`}
           >
             {t('nav.cv')}
-            <img src={downloadIcon} alt="" width="14" height="14" />
+            <DownloadGlyph className="size-3.5 transition-transform duration-300 ease-out-soft group-hover:translate-y-0.5" />
           </a>
           <button
             type="button"
@@ -155,7 +190,7 @@ export default function TopBar() {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-[15px] font-medium text-white"
           >
             {t('links.cv')}
-            <img src={downloadIcon} alt="" width="16" height="16" />
+            <DownloadGlyph className="size-4" />
           </a>
           <div className="grid grid-cols-2 gap-3">
             {socialLinks.map((link) => (

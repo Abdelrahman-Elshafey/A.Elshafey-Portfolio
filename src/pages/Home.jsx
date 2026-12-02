@@ -149,7 +149,7 @@ function Intro() {
           ))}
         </p>
         <div className="flex w-full items-center gap-2.5 sm:w-auto">
-          <PillLink size="lg" className="flex-1 justify-center sm:flex-none" href={profile.cv} download={cvFile}>
+          <PillLink id="hero-cv" size="lg" className="flex-1 justify-center sm:flex-none" href={profile.cv} download={cvFile}>
             {t('links.cv')}
             <img src={downloadIcon} alt="" width="16" height="16" />
           </PillLink>
